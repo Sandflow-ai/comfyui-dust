@@ -1,8 +1,8 @@
 {
   "id": "00000000-0000-0000-0000-000000000003",
   "revision": 0,
-  "last_node_id": 17,
-  "last_link_id": 19,
+  "last_node_id": 18,
+  "last_link_id": 20,
   "nodes": [
     {
       "id": 1,
@@ -22,10 +22,10 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "## Dust: idea -> local LLM -> sand3d program -> GLB\n\nA local LLM rewrites your idea into the format Dust prefers (purpose, name, shape, style), then Dust\nwrites the program and **Sand3D Execute** builds the GLB.\n\n**Models** (both in `ComfyUI/models/text_encoders/`):\n- **Load Dust**: `dust-research-v1-9b_int8_convrot.safetensors` (~11 GB VRAM) from\n[Sandflow/dust-research-v1-comfyui](https://huggingface.co/Sandflow/dust-research-v1-comfyui). For a smaller GPU, see\n**Which file for my GPU?** in the pack README.\n- **Load LLM**: any instruct LLM that **Generate Text** supports: Qwen 3.5, Qwen3-VL, Gemma 4, Llama or Qwen3.\nDefault: [`gemma4_e2b_it_int8_convrot.safetensors`](https://huggingface.co/Comfy-Org/gemma-4/resolve/main/text_encoders/gemma4_e2b_it_int8_convrot.safetensors) (Gemma 4 E2B, small).\n\nThe two models may not fit in VRAM together: ComfyUI offloads one to load the other. Keep the LLM small.\n\n**Input**: your idea in **Your idea**, in any words. Edit **Rewrite instructions** to change how it is\nrewritten. **Generate Text** is greedy (sampling off) and thinking is off, so the same idea gives the same\nprompt; turn sampling on for variants.\n\n**Weak on** animals, creatures and people, and on very large assemblies.\n\n**Sand3D Execute** runs the program in a separate, confined process. First run installs its environment\n(Python 3.13, bpy, sand3d: ~410 MB download, 1.2 GB on disk). Windows needs the Microsoft Visual C++\nRedistributable x64.\n\n`form`: `parts` for objects, `flat` for single CAD-like parts. Dust temperature 0 is greedy. If execution\nfails, raise it step by step up to 0.6.\n**Previews** (double-click to open): the rewritten prompt, the receipt, the program and the execution log.\n"
+        "## Dust: idea -> local LLM -> sand3d program -> GLB\n\nA local LLM rewrites your idea into the format Dust prefers (purpose, name, shape, style), then Dust\nwrites the program and **Sand3D Execute** builds the GLB.\n\n**Models** (both in `ComfyUI/models/text_encoders/`):\n- **Load Dust**: `dust-research-v1-9b_int8_convrot.safetensors` (~11 GB VRAM) from\n[Sandflow/dust-research-v1-comfyui](https://huggingface.co/Sandflow/dust-research-v1-comfyui). For a smaller GPU, see\n**Which file for my GPU?** in the pack README.\n- **Load LLM**: any instruct LLM that **Generate Text** supports: Qwen 3.5, Qwen3-VL, Gemma 4, Llama or Qwen3.\nDefault: [`gemma4_e2b_it_int8_convrot.safetensors`](https://huggingface.co/Comfy-Org/gemma-4/resolve/main/text_encoders/gemma4_e2b_it_int8_convrot.safetensors) (Gemma 4 E2B, small).\n\nThe two models may not fit in VRAM together: ComfyUI offloads one to load the other. Keep the LLM small.\n\n**Input**: your idea in **Your idea**, in any words. Edit **Rewrite instructions** to change how it is\nrewritten. **Generate Text** is greedy (sampling off) and thinking is off, so the same idea gives the same\nprompt; turn sampling on for variants.\n\n**Weak on** animals, creatures and people, and on very large assemblies.\n\n**Sand3D Execute** runs the program in a separate, confined process. First run installs its environment\n(Python 3.13, bpy, sand3d: ~410 MB download, 1.2 GB on disk). Windows needs the Microsoft Visual C++\nRedistributable x64.\n\n`form`: `parts` for objects, `flat` for single CAD-like parts. Dust temperature 0 is greedy. If execution\nfails, raise it step by step up to 0.6.\n**Rewritten prompt**, under Generate Text: the text the LLM wrote for Dust.\n**Previews** (double-click to open): the receipt, the program and the execution log.\n"
       ],
       "widgets_values_named": {
-        "text": "## Dust: idea -> local LLM -> sand3d program -> GLB\n\nA local LLM rewrites your idea into the format Dust prefers (purpose, name, shape, style), then Dust\nwrites the program and **Sand3D Execute** builds the GLB.\n\n**Models** (both in `ComfyUI/models/text_encoders/`):\n- **Load Dust**: `dust-research-v1-9b_int8_convrot.safetensors` (~11 GB VRAM) from\n[Sandflow/dust-research-v1-comfyui](https://huggingface.co/Sandflow/dust-research-v1-comfyui). For a smaller GPU, see\n**Which file for my GPU?** in the pack README.\n- **Load LLM**: any instruct LLM that **Generate Text** supports: Qwen 3.5, Qwen3-VL, Gemma 4, Llama or Qwen3.\nDefault: [`gemma4_e2b_it_int8_convrot.safetensors`](https://huggingface.co/Comfy-Org/gemma-4/resolve/main/text_encoders/gemma4_e2b_it_int8_convrot.safetensors) (Gemma 4 E2B, small).\n\nThe two models may not fit in VRAM together: ComfyUI offloads one to load the other. Keep the LLM small.\n\n**Input**: your idea in **Your idea**, in any words. Edit **Rewrite instructions** to change how it is\nrewritten. **Generate Text** is greedy (sampling off) and thinking is off, so the same idea gives the same\nprompt; turn sampling on for variants.\n\n**Weak on** animals, creatures and people, and on very large assemblies.\n\n**Sand3D Execute** runs the program in a separate, confined process. First run installs its environment\n(Python 3.13, bpy, sand3d: ~410 MB download, 1.2 GB on disk). Windows needs the Microsoft Visual C++\nRedistributable x64.\n\n`form`: `parts` for objects, `flat` for single CAD-like parts. Dust temperature 0 is greedy. If execution\nfails, raise it step by step up to 0.6.\n**Previews** (double-click to open): the rewritten prompt, the receipt, the program and the execution log.\n"
+        "text": "## Dust: idea -> local LLM -> sand3d program -> GLB\n\nA local LLM rewrites your idea into the format Dust prefers (purpose, name, shape, style), then Dust\nwrites the program and **Sand3D Execute** builds the GLB.\n\n**Models** (both in `ComfyUI/models/text_encoders/`):\n- **Load Dust**: `dust-research-v1-9b_int8_convrot.safetensors` (~11 GB VRAM) from\n[Sandflow/dust-research-v1-comfyui](https://huggingface.co/Sandflow/dust-research-v1-comfyui). For a smaller GPU, see\n**Which file for my GPU?** in the pack README.\n- **Load LLM**: any instruct LLM that **Generate Text** supports: Qwen 3.5, Qwen3-VL, Gemma 4, Llama or Qwen3.\nDefault: [`gemma4_e2b_it_int8_convrot.safetensors`](https://huggingface.co/Comfy-Org/gemma-4/resolve/main/text_encoders/gemma4_e2b_it_int8_convrot.safetensors) (Gemma 4 E2B, small).\n\nThe two models may not fit in VRAM together: ComfyUI offloads one to load the other. Keep the LLM small.\n\n**Input**: your idea in **Your idea**, in any words. Edit **Rewrite instructions** to change how it is\nrewritten. **Generate Text** is greedy (sampling off) and thinking is off, so the same idea gives the same\nprompt; turn sampling on for variants.\n\n**Weak on** animals, creatures and people, and on very large assemblies.\n\n**Sand3D Execute** runs the program in a separate, confined process. First run installs its environment\n(Python 3.13, bpy, sand3d: ~410 MB download, 1.2 GB on disk). Windows needs the Microsoft Visual C++\nRedistributable x64.\n\n`form`: `parts` for objects, `flat` for single CAD-like parts. Dust temperature 0 is greedy. If execution\nfails, raise it step by step up to 0.6.\n**Rewritten prompt**, under Generate Text: the text the LLM wrote for Dust.\n**Previews** (double-click to open): the receipt, the program and the execution log.\n"
       },
       "color": "#432",
       "bgcolor": "#653"
@@ -265,7 +265,7 @@
           "type": "STRING",
           "links": [
             17,
-            18
+            20
           ]
         },
         {
@@ -716,12 +716,6 @@
       },
       "inputs": [
         {
-          "localized_name": "source",
-          "name": "source",
-          "type": "*",
-          "link": 18
-        },
-        {
           "localized_name": "source_1",
           "name": "source_1",
           "type": "*",
@@ -742,6 +736,44 @@
       ],
       "outputs": [],
       "title": "Previews"
+    },
+    {
+      "id": 18,
+      "type": "PreviewAny",
+      "pos": [
+        0,
+        530
+      ],
+      "size": [
+        380,
+        320
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PreviewAny",
+        "cnr_id": "comfy-core"
+      },
+      "inputs": [
+        {
+          "localized_name": "source",
+          "name": "source",
+          "type": "*",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "Rewritten prompt",
+      "widgets_values": [],
+      "widgets_values_named": {}
     }
   ],
   "links": [
@@ -774,7 +806,7 @@
       5,
       1,
       12,
-      1,
+      0,
       "STRING"
     ],
     [
@@ -782,7 +814,7 @@
       5,
       0,
       12,
-      2,
+      1,
       "STRING"
     ],
     [
@@ -790,7 +822,7 @@
       6,
       1,
       12,
-      3,
+      2,
       "STRING"
     ],
     [
@@ -826,10 +858,10 @@
       "STRING"
     ],
     [
-      18,
+      20,
       16,
       0,
-      12,
+      18,
       0,
       "STRING"
     ]
@@ -842,8 +874,8 @@
         "version": 1,
         "state": {
           "lastGroupId": 0,
-          "lastNodeId": 17,
-          "lastLinkId": 19,
+          "lastNodeId": 18,
+          "lastLinkId": 20,
           "lastRerouteId": 0
         },
         "revision": 0,
@@ -869,19 +901,6 @@
         },
         "inputs": [
           {
-            "id": "0b6f8f0e-3c1a-4a52-9d4e-7f1a2c3b4d01",
-            "name": "source",
-            "type": "*",
-            "linkIds": [
-              19
-            ],
-            "localized_name": "source",
-            "pos": [
-              51,
-              24
-            ]
-          },
-          {
             "id": "e70e49d1-e2ab-4c7b-b799-1bbdbb506a5e",
             "name": "source_1",
             "type": "*",
@@ -891,7 +910,7 @@
             "localized_name": "source_1",
             "pos": [
               51,
-              44
+              24
             ]
           },
           {
@@ -904,7 +923,7 @@
             "localized_name": "source_2",
             "pos": [
               51,
-              64
+              44
             ]
           },
           {
@@ -917,51 +936,13 @@
             "localized_name": "source_3",
             "pos": [
               51,
-              84
+              64
             ]
           }
         ],
         "outputs": [],
         "widgets": [],
         "nodes": [
-          {
-            "id": 17,
-            "type": "PreviewAny",
-            "pos": [
-              800,
-              470
-            ],
-            "size": [
-              360,
-              260
-            ],
-            "flags": {},
-            "order": 0,
-            "mode": 0,
-            "properties": {
-              "Node name for S&R": "PreviewAny",
-              "cnr_id": "comfy-core"
-            },
-            "inputs": [
-              {
-                "localized_name": "source",
-                "name": "source",
-                "type": "*",
-                "link": 19
-              }
-            ],
-            "outputs": [
-              {
-                "localized_name": "STRING",
-                "name": "STRING",
-                "type": "STRING",
-                "links": []
-              }
-            ],
-            "title": "Rewritten prompt",
-            "widgets_values": [],
-            "widgets_values_named": {}
-          },
           {
             "id": 9,
             "type": "PreviewAny",
@@ -1082,7 +1063,7 @@
           {
             "id": 8,
             "origin_id": -10,
-            "origin_slot": 1,
+            "origin_slot": 0,
             "target_id": 9,
             "target_slot": 0,
             "type": "STRING"
@@ -1090,7 +1071,7 @@
           {
             "id": 9,
             "origin_id": -10,
-            "origin_slot": 2,
+            "origin_slot": 1,
             "target_id": 10,
             "target_slot": 0,
             "type": "STRING"
@@ -1098,16 +1079,8 @@
           {
             "id": 10,
             "origin_id": -10,
-            "origin_slot": 3,
+            "origin_slot": 2,
             "target_id": 11,
-            "target_slot": 0,
-            "type": "STRING"
-          },
-          {
-            "id": 19,
-            "origin_id": -10,
-            "origin_slot": 0,
-            "target_id": 17,
             "target_slot": 0,
             "type": "STRING"
           }
