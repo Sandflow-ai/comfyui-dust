@@ -58,7 +58,10 @@ Text:                                Dust Generate (Text)  ─► Sand3D Execute
 3. Restart ComfyUI, open **Browse Templates → Extensions → comfyui_dust → dust_image_to_glb**, load an
    image (or `example_workflows/dust_example_teapot.png`) and press **Run**. The GLB lands in
    `ComfyUI/output/3d/`. From a text instead: the **dust_text_to_glb** template. Image and text together
-   (experimental): the **dust_image_text_to_glb** template.
+   (experimental): the **dust_image_text_to_glb** template. From a loose idea:
+   **dust_text_llm_to_glb**, where a local LLM of your choice (default
+   [`gemma4_e2b_it_int8_convrot.safetensors`](https://huggingface.co/Comfy-Org/gemma-4/resolve/main/text_encoders/gemma4_e2b_it_int8_convrot.safetensors),
+   also in `text_encoders/`) rewrites it first.
 
 ### Which file for my GPU?
 
@@ -108,6 +111,9 @@ A round bellied body with a domed lid and knob, a long curved spout on one side 
 
 Chunky rounded forms, simplified proportions and bright flat colours give it a toy-like appearance.
 ```
+
+To get this format from a loose idea in any language, use the **dust_text_llm_to_glb** template: a local
+LLM (Qwen 3.5, Qwen3-VL, Gemma 4, Llama or Qwen3, through **Generate Text**) rewrites it first.
 
 **Images**: one whole object, centred, on a plain light background, seen from three-quarters above. Up
 to four views of the same object help. A sheet with dimensions sets the size by itself.
