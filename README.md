@@ -57,7 +57,8 @@ Text:                                Dust Generate (Text)  ─► Sand3D Execute
    ```
 3. Restart ComfyUI, open **Browse Templates → Extensions → comfyui_dust → dust_image_to_glb**, load an
    image (or `example_workflows/dust_example_teapot.png`) and press **Run**. The GLB lands in
-   `ComfyUI/output/3d/`. From a text instead: the **dust_text_to_glb** template.
+   `ComfyUI/output/3d/`. From a text instead: the **dust_text_to_glb** template. Image and text together
+   (experimental): the **dust_image_text_to_glb** template.
 
 ### Which file for my GPU?
 
@@ -72,7 +73,7 @@ Text:                                Dust Generate (Text)  ─► Sand3D Execute
 The quantised files score within 0.02 of bf16 on Sandflow's benchmarks. If the file does not suit the device,
 `Dust Generate` suggests another one in the console.
 
-Both templates also exist in API format in `example_workflows/api/`, for ComfyUI's `/prompt` endpoint.
+All templates also exist in API format in `example_workflows/api/`, for ComfyUI's `/prompt` endpoint.
 
 ## Nodes
 
@@ -80,7 +81,10 @@ Both templates also exist in API format in `example_workflows/api/`, for ComfyUI
 - **Dust Generate (Image)**: the Dust model from **Load CLIP** and the views from **Dust Views**.
   `order_seed` seeds the shuffle of the views.
 - **Dust Generate (Text)**: the Dust model from **Load CLIP** and a text description.
-- Both Dust Generate nodes: `form`: `parts` for an
+- **Dust Generate (Image + Text)**, experimental: the views from **Dust Views** and a text description,
+  in the same prompt (views first, then the text). Dust was not trained on this combination, so quality
+  is unknown. `order_seed` as in the image node.
+- All Dust Generate nodes: `form`: `parts` for an
   object (default), `flat` for a single CAD-like part. `temperature`: 0 by default; if the program does
   not run, raise it step by step, up to 0.6. `largest_dimension` (advanced): the object's longest side
   in mm, 0 lets Dust choose. Outputs the `program` and a `receipt` (tokens, speed).
@@ -89,7 +93,8 @@ Both templates also exist in API format in `example_workflows/api/`, for ComfyUI
 
 ## Prompting
 
-Text **or** images, not both: each has its own Dust Generate node.
+Text **or** images: each has its own Dust Generate node. Both together go through **Dust Generate
+(Image + Text)**, which is experimental: Dust was trained on one or the other, never both in one prompt.
 
 **Text**: in English, describing shapes. One sentence is enough: "A coffee mug with a thick curved
 handle". For more control, short blocks separated by blank lines: purpose, name, shape, style.
