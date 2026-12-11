@@ -1,8 +1,32 @@
-# Dust for ComfyUI
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/sandflow-symbol-white.svg">
+    <img src="docs/readme/sandflow-symbol-black.svg" alt="Sandflow" height="26">
+  </picture>
+  &nbsp;Dust for ComfyUI
+</h1>
+
+**Images or text in, an editable 3D program out.**
 
 **Dust** (Sandflow) turns one to four images of an object, or a short text, into a
 [sand3d](https://github.com/Sandflow-ai/sand3d) program: editable Python that builds the object. This
 pack runs Dust in ComfyUI and executes the program in a separate, confined process to give you a GLB.
+
+<p align="center"><img src="docs/readme/cover.jpg" alt="Six input images (a desk lamp, a tin toy truck, a fly agaric, a teapot, a succulent, a fire hydrant) and, below each, the 3D object built by the program Dust 9B wrote" width="830"><br>
+<sub>Top: inputs, generated with FLUX.2 [klein] 4B or public-domain photos (truck, teapot). Bottom: the GLB from Dust 9B's program, one greedy run each.</sub></p>
+
+<p align="center">
+  <a href="https://sandflow.ai/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/sandflow-symbol-white.svg"><img src="docs/readme/sandflow-symbol-black.svg" alt="" height="16" align="absmiddle"></picture>&nbsp;Website</a> ·
+  <a href="https://huggingface.co/Sandflow/dust-research-v1-9b"><img src="docs/readme/hf-logo.svg" alt="" height="16" align="absmiddle">&nbsp;Model</a> ·
+  <a href="https://huggingface.co/Sandflow/dust-research-v1-comfyui"><img src="docs/readme/hf-logo.svg" alt="" height="16" align="absmiddle">&nbsp;ComfyUI weights</a> ·
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/lucide-file-text-white.svg"><img src="docs/readme/lucide-file-text.svg" alt="" height="16" align="absmiddle"></picture>&nbsp;Paper (arXiv, coming soon)
+</p>
+
+<p align="center">
+  <img alt="Code: Apache-2.0" src="https://img.shields.io/badge/code-Apache--2.0-793CFF">
+  <img alt="Weights: CC BY-NC 4.0" src="https://img.shields.io/badge/weights-CC%20BY--NC%204.0-793CFF">
+  <img alt="ComfyUI 0.47 or newer" src="https://img.shields.io/badge/ComfyUI-%E2%89%A5%200.47-121117">
+</p>
 
 ```
 Load Image ─► Dust Views ─► Dust Generate ─► Sand3D Execute ─► Save 3D Model (GLB)
