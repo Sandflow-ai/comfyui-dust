@@ -16,7 +16,7 @@ pack runs Dust in ComfyUI and executes the program in a separate, confined proce
 <sub>Top: inputs, generated with FLUX.2 [klein] 4B or public-domain photos (truck, teapot, watering can). Bottom: Cycles render of the GLB from Dust 9B's program, one greedy run each.</sub></p>
 
 <p align="center">
-  <a href="https://sandflow.ai/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/sandflow-symbol-white.svg"><img src="docs/readme/sandflow-symbol-black.svg" alt="" height="16" align="absmiddle"></picture>&nbsp;Website</a> ·
+  <a href="https://sandflow.ai/dust/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/sandflow-symbol-white.svg"><img src="docs/readme/sandflow-symbol-black.svg" alt="" height="16" align="absmiddle"></picture>&nbsp;Website</a> ·
   <a href="https://huggingface.co/collections/Sandflow/dust-6b1bbe646519381be3a9e4d9"><img src="docs/readme/hf-logo.svg" alt="" height="16" align="absmiddle">&nbsp;Models</a> ·
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/lucide-file-text-white.svg"><img src="docs/readme/lucide-file-text.svg" alt="" height="16" align="absmiddle"></picture>&nbsp;Paper (arXiv, coming soon)
 </p>
