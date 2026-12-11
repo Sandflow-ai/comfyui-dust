@@ -34,10 +34,12 @@ def photo_size(width, height):
 
 
 def resize_photo(image):
+    """PIL image -> PIL image at `photo_size`, LANCZOS, as the evaluation harness resizes photos."""
     return image.resize(photo_size(*image.size), Image.Resampling.LANCZOS)
 
 
 def white_background(rgba):
+    """PIL image with alpha -> PIL RGB, transparent pixels white."""
     rgba = rgba.convert("RGBA")
     rgb = Image.new("RGB", rgba.size, "white")
     rgb.paste(rgba, mask=rgba.getchannel("A"))

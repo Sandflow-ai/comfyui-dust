@@ -28,9 +28,10 @@ pack runs Dust in ComfyUI and executes the program in a separate, confined proce
 </p>
 
 ```
-Load Image ─► Dust Views ─► Dust Generate ─► Sand3D Execute ─► Save 3D Model (GLB)
-                                 ▲
-              Load CLIP (dust-research-v1-9b_int8_convrot.safetensors)
+Image:  Load Image ─► Dust Views ─► Dust Generate (Image) ─► Sand3D Execute ─► Save 3D Model (GLB)
+Text:                                Dust Generate (Text)  ─► Sand3D Execute ─► Save 3D Model (GLB)
+                                             ▲
+                     Load CLIP (dust-research-v1-9b_int8_convrot.safetensors)
 ```
 
 ## Requirements
@@ -56,7 +57,7 @@ Load Image ─► Dust Views ─► Dust Generate ─► Sand3D Execute ─► S
    ```
 3. Restart ComfyUI, open **Browse Templates → Extensions → comfyui_dust → dust_image_to_glb**, load an
    image (or `example_workflows/dust_example_teapot.png`) and press **Run**. The GLB lands in
-   `ComfyUI/output/3d/`.
+   `ComfyUI/output/3d/`. From a text instead: the **dust_text_to_glb** template.
 
 ### Which file for my GPU?
 
@@ -71,22 +72,15 @@ Load Image ─► Dust Views ─► Dust Generate ─► Sand3D Execute ─► S
 The quantised files score within 0.02 of bf16 on Sandflow's benchmarks. If the file does not suit the device,
 `Dust Generate` suggests another one in the console.
 
-### Text → image → GLB
-
-The `dust_text_to_image_to_glb` template draws the object with FLUX.2 [klein] 4B first. Its files:
-[`flux-2-klein-4b.safetensors`](https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/diffusion_models/flux-2-klein-4b.safetensors)
-in `models/diffusion_models/`,
-[`qwen_3_4b.safetensors`](https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors)
-in `models/text_encoders/`,
-[`flux2-vae.safetensors`](https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/vae/flux2-vae.safetensors)
-in `models/vae/`. It needs 29–30 GB of system RAM.
-
 Both templates also exist in API format in `example_workflows/api/`, for ComfyUI's `/prompt` endpoint.
 
 ## Nodes
 
 - **Dust Views**: 1 to 4 images of the same object, put on white and resized for Dust (at most 512×512).
-- **Dust Generate**: the Dust model from **Load CLIP**, then views *or* text. `form`: `parts` for an
+- **Dust Generate (Image)**: the Dust model from **Load CLIP** and the views from **Dust Views**.
+  `order_seed` seeds the shuffle of the views.
+- **Dust Generate (Text)**: the Dust model from **Load CLIP** and a text description.
+- Both Dust Generate nodes: `form`: `parts` for an
   object (default), `flat` for a single CAD-like part. `temperature`: 0 by default; if the program does
   not run, raise it step by step, up to 0.6. `largest_dimension` (advanced): the object's longest side
   in mm, 0 lets Dust choose. Outputs the `program` and a `receipt` (tokens, speed).
@@ -95,7 +89,7 @@ Both templates also exist in API format in `example_workflows/api/`, for ComfyUI
 
 ## Prompting
 
-Text **or** images, not both: with views connected, the text is ignored.
+Text **or** images, not both: each has its own Dust Generate node.
 
 **Text**: in English, describing shapes. One sentence is enough: "A coffee mug with a thick curved
 handle". For more control, short blocks separated by blank lines: purpose, name, shape, style.
@@ -145,6 +139,6 @@ It does not protect against a flaw in Blender itself: only run workflows from pe
 ## Licence
 
 Code: Apache-2.0. Dust weights: CC BY-NC 4.0, see the
-[model card](https://huggingface.co/Sandflow/dust-research-v1-comfyui). FLUX.2 [klein] 4B: Apache-2.0.
+[model card](https://huggingface.co/Sandflow/dust-research-v1-comfyui).
 
 Copyright 2026 Sandflow.
