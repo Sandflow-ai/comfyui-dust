@@ -12,8 +12,8 @@
 [sand3d](https://github.com/Sandflow-ai/sand3d) program: editable Python that builds the object. This
 pack runs Dust in ComfyUI and executes the program in a separate, confined process to give you a GLB.
 
-<p align="center"><img src="docs/readme/cover.jpg" alt="Six input images (a desk lamp, a tin toy truck, a fly agaric, a teapot, a succulent, a fire hydrant) and, below each, the 3D object built by the program Dust 9B wrote" width="830"><br>
-<sub>Top: inputs, generated with FLUX.2 [klein] 4B or public-domain photos (truck, teapot). Bottom: Cycles render of the GLB from Dust 9B's program, one greedy run each.</sub></p>
+<p align="center"><img src="docs/readme/cover.jpg" alt="Six input images (a desk lamp, a tin toy truck, a fly agaric, a teapot, a watering can, a fire hydrant) and, below each, the 3D object built by the program Dust 9B wrote" width="830"><br>
+<sub>Top: inputs, generated with FLUX.2 [klein] 4B or public-domain photos (truck, teapot, watering can). Bottom: Cycles render of the GLB from Dust 9B's program, one greedy run each.</sub></p>
 
 <p align="center">
   <a href="https://sandflow.ai/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/sandflow-symbol-white.svg"><img src="docs/readme/sandflow-symbol-black.svg" alt="" height="16" align="absmiddle"></picture>&nbsp;Website</a> ·
