@@ -22,7 +22,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "## Text -> image (FLUX.2 [klein] 4B, Apache-2.0)\n\nModels from [Comfy-Org/flux2-klein](https://huggingface.co/Comfy-Org/flux2-klein) and\n[Comfy-Org/flux2-dev](https://huggingface.co/Comfy-Org/flux2-dev):\n\n- `diffusion_models/flux-2-klein-4b.safetensors` (7.8 GB)\n- `text_encoders/qwen_3_4b.safetensors` (8.0 GB)\n- `vae/flux2-vae.safetensors` (0.3 GB)\n\nPrompt for **one object**: \"A 3D render of <object>. Three-quarter view from slightly above, the whole object\nvisible and centered, plain light grey background, soft studio lighting, no text.\"\n\n**Memory**: with Dust 9B bf16 this workflow peaks at ~22.5 GB of VRAM (fits a 24 GB card, swapping models)\nand 29-30 GB of system RAM whichever Dust file: on a 32 GB machine, close other applications.\n"
+        "## Text -> image (FLUX.2 [klein] 4B, Apache-2.0)\n\nModels from [Comfy-Org/flux2-klein](https://huggingface.co/Comfy-Org/flux2-klein) (Apache-2.0):\n\n- `diffusion_models/flux-2-klein-4b.safetensors` (7.8 GB)\n- `text_encoders/qwen_3_4b.safetensors` (8.0 GB)\n- `vae/flux2-vae.safetensors` (0.3 GB)\n\nPrompt for **one object**: \"A 3D render of <object>. Three-quarter view from slightly above, the whole object\nvisible and centered, plain light grey background, soft studio lighting, no text.\"\n\n**Memory**: with Dust 9B bf16 this workflow peaks at ~22.5 GB of VRAM (fits a 24 GB card, swapping models)\nand 29-30 GB of system RAM whichever Dust file: on a 32 GB machine, close other applications.\n"
       ],
       "color": "#432",
       "bgcolor": "#653"
@@ -162,7 +162,7 @@
         "models": [
           {
             "name": "flux2-vae.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/vae/flux2-vae.safetensors",
             "directory": "vae"
           }
         ]

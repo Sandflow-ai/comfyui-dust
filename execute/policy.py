@@ -1,13 +1,12 @@
 """Static safety policy for Dust programs: what a sand3d program may say before it runs.
 
 A Dust program is model output, hence untrusted code. This module decides, from the program's
-syntax tree alone, whether it stays inside the vocabulary Dust programs actually use (measured on
-4 552 real programs: the 9B Sand3D-Val generations and their targets, see reports/exec/), and
+syntax tree alone, whether it stays inside the vocabulary Dust programs actually use, and
 rejects everything that reaches outside it: imports beyond an allowlist, any name or attribute
 starting with an underscore (dunders, private modules), the builtins that execute, open or
 introspect, and the file, network or process entry points of sand3d, numpy and Blender objects.
 
-It is the first of several layers (see reports/exec/threat-model.md): the worker re-applies it,
+It is the first of several layers: the worker re-applies it,
 then runs the program with restricted builtins, a guarded import and getattr, a patched sand3d,
 an audit hook, in a throwaway sandboxed process. Standard library only, Python 3.10+: it runs both
 in ComfyUI's interpreter and in the executor's.

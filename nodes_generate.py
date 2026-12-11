@@ -23,7 +23,7 @@ LOGGER = logging.getLogger(__name__)
 
 
 class DustViews:
-    """1-4 views -> what Dust was trained on: RGBA over white, <= 512^2 pixels, sides multiple of 32."""
+    """1-4 views -> Dust's input: RGBA over white, <= 512^2 pixels, sides multiple of 32."""
 
     @classmethod
     def INPUT_TYPES(cls):

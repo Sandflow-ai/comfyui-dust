@@ -3,8 +3,7 @@
 # License at http://www.apache.org/licenses/LICENSE-2.0. Distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #
-# Vendored unchanged from Sandflow-ai/sandflow-evals @ ad5bd2e,
-# sandflow_evals/execute/material_glb.py. Runs in the executor environment (bpy), never in ComfyUI's.
+# From Sandflow's evaluation harness (Apache-2.0), unchanged. Runs in the executor environment (bpy), never in ComfyUI's.
 """Export Blender surfaces with their glTF materials and metric transforms."""
 import json
 from pathlib import Path

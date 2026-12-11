@@ -45,7 +45,7 @@ Load Image ─► Dust Views ─► Dust Generate ─► Sand3D Execute ─► S
 | `dust-research-v1-2b_bf16.safetensors` | under 8 GB, Apple Silicon, CPU |
 | `dust-research-v1-9b_bf16.safetensors` | full precision, 24 GB+ |
 
-The quantised files show no measurable quality loss. If the file does not suit the device,
+The quantised files score within 0.02 of bf16 on Sandflow's benchmarks. If the file does not suit the device,
 `Dust Generate` suggests another one in the console.
 
 ### Text → image → GLB
@@ -55,14 +55,14 @@ The `dust_text_to_image_to_glb` template draws the object with FLUX.2 [klein] 4B
 in `models/diffusion_models/`,
 [`qwen_3_4b.safetensors`](https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors)
 in `models/text_encoders/`,
-[`flux2-vae.safetensors`](https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors)
+[`flux2-vae.safetensors`](https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/vae/flux2-vae.safetensors)
 in `models/vae/`. It needs 29–30 GB of system RAM.
 
 Both templates also exist in API format in `example_workflows/api/`, for ComfyUI's `/prompt` endpoint.
 
 ## Nodes
 
-- **Dust Views**: 1 to 4 images of the same object, resized as Dust was trained.
+- **Dust Views**: 1 to 4 images of the same object, put on white and resized for Dust (at most 512×512).
 - **Dust Generate**: the Dust model from **Load CLIP**, then views *or* text. `form`: `parts` for an
   object (default), `flat` for a single CAD-like part. `temperature`: 0 by default; if the program does
   not run, raise it step by step, up to 0.6. `largest_dimension` (advanced): the object's longest side
@@ -109,7 +109,7 @@ The program is code, so the pack treats it as untrusted:
    macOS, steps 1 and 2 are the protection (the log says so). `DUST_EXEC_SANDBOX=require` refuses to
    run without bubblewrap.
 
-Only run workflows from people you trust.
+It does not protect against a flaw in Blender itself: only run workflows from people you trust.
 
 ## Troubleshooting
 

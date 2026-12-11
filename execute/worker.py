@@ -3,8 +3,7 @@
 # License at http://www.apache.org/licenses/LICENSE-2.0. Distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #
-# Adapted from Sandflow-ai/sandflow-evals @ ad5bd2e, sandflow_evals/execute/sand3d_worker.py:
-# same parts/flat contracts, strict booleans, colour bounds, GLB exports and units (`run`,
+# Adapted from Sandflow's evaluation harness (Apache-2.0): same parts/flat contracts, strict booleans, colour bounds, GLB exports and units (`run`,
 # `build`, `export_*` below keep its logic line for line). Added: the static policy re-applied,
 # restricted builtins, a guarded import/getattr, sand3d's own file I/O disabled, an audit hook,
 # and a request/result protocol for the node's sandbox.
@@ -233,7 +232,7 @@ class AuditGuard:
             self.refuse(event, "")
 
 
-# --- Execution (sandflow-evals sand3d_worker logic) --------------------------------------------
+# --- Execution (evaluation harness logic) -----------------------------------------------------
 
 def run(program, destination, soft=False, form="parts", export="materials", guard=None):
     import bpy  # noqa: F401  (imported before the guard, as the reference does at module level)

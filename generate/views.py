@@ -1,9 +1,8 @@
 # Copyright Sandflow. Licensed under the Apache License, Version 2.0.
-# `photo_size` / `resize_photo` vendored from Sandflow-ai/sandflow-evals @ ad5bd2e,
-# sandflow_evals/inputs/photo_resize.py; the white background from sandflow_evals/models/hf.py.
-"""Views as Dust saw them in training: RGBA over white, Qwen rounding capped at 512^2 pixels.
+# `photo_size` / `resize_photo` and the white background from Sandflow's evaluation harness (Apache-2.0).
+"""Views for Dust: RGBA over white, Qwen rounding capped at 512^2 pixels.
 
-Everything runs on 8-bit PIL images, as sandflow-evals does, so a view loaded by ComfyUI
+Everything runs on 8-bit PIL images, as the evaluation harness does, so a view loaded by ComfyUI
 (float IMAGE + MASK) gives byte-identical pixels. `processor_resize` then applies the resize the
 Qwen 3.5 processor would still do (min 256^2 pixels), which ComfyUI's own preprocessing skips.
 """
@@ -87,7 +86,7 @@ def tensor_to_rgba(image, mask=None):
 
 
 def prepare(rgba, preserve_resolution=False):
-    """One view: PIL image -> (PIL RGB as sandflow-evals feeds vLLM, float IMAGE [1, H, W, 3] for ComfyUI)."""
+    """One view: PIL image -> (PIL RGB as the evaluation harness feeds vLLM, float IMAGE [1, H, W, 3] for ComfyUI)."""
     photo = white_background(rgba)
     if not preserve_resolution:
         photo = resize_photo(photo)

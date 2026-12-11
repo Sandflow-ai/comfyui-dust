@@ -4,7 +4,7 @@ Every platform: a fresh temporary work directory, an environment with nothing in
 no ComfyUI variable), `python -I`, a wall-clock timeout after which the whole process (group, job)
 is killed, ComfyUI's interrupt honoured, output captured to a capped log.
 Linux: bubblewrap when it works here (no network, read-only system, only the work directory
-writable, private /tmp, PID namespace), as sandflow-evals runs its benchmark programs; rlimits
+writable, private /tmp, PID namespace); rlimits
 (CPU time, data size, file size, no core) set by the worker on itself before anything untrusted.
 macOS: the same rlimits, no namespace isolation.
 Windows: a Job Object (memory, CPU time, no extra process, UI restrictions, kill on close).
@@ -12,8 +12,7 @@ Every platform but macOS: the worker runs on at most WORKER_CPUS logical CPUs (`
 affinity set by the worker on itself, Windows: the Job Object's affinity), so its CPU time stays under
 WORKER_CPUS x wall time and the CPU-time limit (WORKER_CPUS x timeout + 10 s) never comes first.
 
-`bwrap_command` adapts Sandflow-ai/sandflow-evals @ ad5bd2e sandflow_evals/execute/sandbox.py
-(Apache-2.0): same mounts and interpreter-prefix discovery; `artifact` is copied from it.
+`bwrap_command` adapts Sandflow's evaluation harness (Apache-2.0): same mounts and interpreter-prefix discovery; `artifact` is copied from it.
 """
 from __future__ import annotations
 
@@ -280,7 +279,7 @@ def _poll(proc, usage, block=False):
         return None
     proc.returncode = os.waitstatus_to_exitcode(status)
     # CPU only: ru_maxrss is not used, it counts the pages the child shared with ComfyUI right after the
-    # fork (20 GB seen with a model loaded), not the worker's own peak.
+    # fork, not the worker's own peak.
     usage["cpu_s"] = max(usage.get("cpu_s", 0), round(rusage.ru_utime + rusage.ru_stime, 2))
     return proc.returncode
 

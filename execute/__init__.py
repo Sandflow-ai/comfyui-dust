@@ -3,7 +3,7 @@
     from comfyui_dust.execute import execute
     result = execute(program)          # result.ok, result.glb (bytes), result.log
 
-Layers, in order (reports/exec/threat-model.md): static policy (policy.py) in the caller's
+Layers, in order: static policy (policy.py) in the caller's
 process, which never imports bpy or sand3d; the executor environment built apart (env.py); a
 throwaway confined process (sandbox.py) running worker.py, which re-checks the policy, restricts
 builtins and imports, disables sand3d's own I/O and installs an audit hook before running the

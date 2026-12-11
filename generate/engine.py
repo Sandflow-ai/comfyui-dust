@@ -2,7 +2,7 @@
 
 The model is whatever ComfyUI's own loader built (`CLIPLoader` / `comfy.sd.load_clip`); nothing
 here re-implements it. Text is tokenized chunk by chunk with the tokenizer ComfyUI ships for
-Qwen 3.5, as sandflow-evals does, and handed to `CLIP.generate` as ready-made tokens: ComfyUI's
+Qwen 3.5, as Sandflow's evaluation harness does, and handed to `CLIP.generate` as ready-made tokens: ComfyUI's
 prompt parser (weights in parentheses, `embedding:` names, `\\(` escapes) never touches it.
 """
 import hashlib
@@ -30,7 +30,7 @@ def text_encoder(clip):
 
 
 def build_tokens(clip, item, description, views, head):
-    """Tokens in ComfyUI's format, plus the prompt text, as sandflow-evals' `prompt()` lays them out.
+    """Tokens in ComfyUI's format, plus the prompt text, as the evaluation harness's `prompt()` lays them out.
 
     `views` are float IMAGE tensors [1, H, W, 3] already prepared (`views.prepare`); their order is
     shuffled with `random.Random(item)`, like the benchmark paths.

@@ -1,7 +1,7 @@
 # Copyright Sandflow. Licensed under the Apache License, Version 2.0.
-# Vendored from Sandflow-ai/sandflow-evals @ ad5bd2e, sandflow_evals/models/hf.py (`prompt`,
-# `VISION`, `SYSTEM`, `HEADER`), unchanged except `header()`, added for the node's widgets.
-"""The prompt format of the dust-research-v1 model card, as sandflow-evals builds it."""
+# From Sandflow's evaluation harness (Apache-2.0): `prompt`, `VISION`, `SYSTEM`, `HEADER` unchanged;
+# `header()` added for the node's widgets.
+"""The prompt format of the dust-research-v1 model card."""
 import json
 import random
 
