@@ -17,8 +17,7 @@ pack runs Dust in ComfyUI and executes the program in a separate, confined proce
 
 <p align="center">
   <a href="https://sandflow.ai/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/sandflow-symbol-white.svg"><img src="docs/readme/sandflow-symbol-black.svg" alt="" height="16" align="absmiddle"></picture>&nbsp;Website</a> ·
-  <a href="https://huggingface.co/Sandflow/dust-research-v1-9b"><img src="docs/readme/hf-logo.svg" alt="" height="16" align="absmiddle">&nbsp;Model</a> ·
-  <a href="https://huggingface.co/Sandflow/dust-research-v1-comfyui"><img src="docs/readme/hf-logo.svg" alt="" height="16" align="absmiddle">&nbsp;ComfyUI weights</a> ·
+  <a href="https://huggingface.co/collections/Sandflow/dust-6b1bbe646519381be3a9e4d9"><img src="docs/readme/hf-logo.svg" alt="" height="16" align="absmiddle">&nbsp;Models</a> ·
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/lucide-file-text-white.svg"><img src="docs/readme/lucide-file-text.svg" alt="" height="16" align="absmiddle"></picture>&nbsp;Paper (arXiv, coming soon)
 </p>
 
