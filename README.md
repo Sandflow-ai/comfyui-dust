@@ -1,0 +1,127 @@
+# Dust for ComfyUI
+
+**Dust** (Sandflow) turns one to four images of an object, or a short text, into a
+[sand3d](https://github.com/Sandflow-ai/sand3d) program: editable Python that builds the object. This
+pack runs Dust in ComfyUI and executes the program in a separate, confined process to give you a GLB.
+
+```
+Load Image ─► Dust Views ─► Dust Generate ─► Sand3D Execute ─► Save 3D Model (GLB)
+                                 ▲
+              Load CLIP (dust-research-v1-9b_int8_convrot.safetensors)
+```
+
+## Requirements
+
+- ComfyUI 0.47.0 or newer, NVIDIA GPU (see [Which file](#which-file-for-my-gpu)), **32 GB of system RAM**.
+- Internet the first time `Sand3D Execute` runs: it downloads its own Python environment (about 410 MB).
+- **Linux**: `sudo apt install bubblewrap` for full isolation. On a bare server, also
+  `sudo apt install libgl1 libegl1 libxrender1 libx11-6 libxi6 libxkbcommon0 libsm6 libice6 libxxf86vm1`.
+- **Windows**: the [Visual C++ Redistributable x64](https://aka.ms/vs/17/release/vc_redist.x64.exe).
+- **macOS**: untested.
+
+## Install
+
+1. In `ComfyUI/custom_nodes/`:
+   ```sh
+   git clone https://github.com/Sandflow-ai/comfyui-dust comfyui_dust
+   ```
+   No `pip install`.
+2. Download a model from [Sandflow/dust-research-v1-comfyui](https://huggingface.co/Sandflow/dust-research-v1-comfyui)
+   into `ComfyUI/models/text_encoders/`, for example the default one:
+   ```sh
+   wget https://huggingface.co/Sandflow/dust-research-v1-comfyui/resolve/main/text_encoders/dust-research-v1-9b_int8_convrot.safetensors
+   ```
+3. Restart ComfyUI, open **Browse Templates → Extensions → comfyui_dust → dust_image_to_glb**, load an
+   image (or `example_workflows/dust_example_teapot.png`) and press **Run**. The GLB lands in
+   `ComfyUI/output/3d/`.
+
+### Which file for my GPU?
+
+| File | Pick it for |
+|---|---|
+| `dust-research-v1-9b_int8_convrot.safetensors` | **Default.** 12 GB+ on RTX 30 or newer, 16 GB+ on RTX 20 / GTX 16 / T4 |
+| `dust-research-v1-9b_w4a8_gptq.safetensors` | 10–11 GB, RTX 30 or newer only |
+| `dust-research-v1-4b_int8_convrot.safetensors` | 8–9 GB; up to 15 GB on RTX 20 / GTX 16 / T4 |
+| `dust-research-v1-2b_bf16.safetensors` | under 8 GB, Apple Silicon, CPU |
+| `dust-research-v1-9b_bf16.safetensors` | full precision, 24 GB+ |
+
+The quantised files show no measurable quality loss. If the file does not suit the device,
+`Dust Generate` suggests another one in the console.
+
+### Text → image → GLB
+
+The `dust_text_to_image_to_glb` template draws the object with FLUX.2 [klein] 4B first. Its files:
+[`flux-2-klein-4b.safetensors`](https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/diffusion_models/flux-2-klein-4b.safetensors)
+in `models/diffusion_models/`,
+[`qwen_3_4b.safetensors`](https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors)
+in `models/text_encoders/`,
+[`flux2-vae.safetensors`](https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors)
+in `models/vae/`. It needs 29–30 GB of system RAM.
+
+Both templates also exist in API format in `example_workflows/api/`, for ComfyUI's `/prompt` endpoint.
+
+## Nodes
+
+- **Dust Views**: 1 to 4 images of the same object, resized as Dust was trained.
+- **Dust Generate**: the Dust model from **Load CLIP**, then views *or* text. `form`: `parts` for an
+  object (default), `flat` for a single CAD-like part. `temperature`: 0 by default; if the program does
+  not run, raise it step by step, up to 0.6. `largest_dimension` (advanced): the object's longest side
+  in mm, 0 lets Dust choose. Outputs the `program` and a `receipt` (tokens, speed).
+- **Sand3D Execute**: runs the program, returns the GLB and a log. Advanced: `timeout_s` (240),
+  `memory_mb` (6144), `strict_booleans` (turn it off for mechanical/CAD parts).
+
+## Prompting
+
+Text **or** images, not both: with views connected, the text is ignored.
+
+**Text**: in English, describing shapes. One sentence is enough: "A coffee mug with a thick curved
+handle". For more control, short blocks separated by blank lines: purpose, name, shape, style.
+
+```
+A teapot for brewing tea
+
+Teapot
+
+A round bellied body with a domed lid and knob, a long curved spout on one side and a looped handle on the other.
+
+Chunky rounded forms, simplified proportions and bright flat colours give it a toy-like appearance.
+```
+
+**Images**: one whole object, centred, on a plain light background, seen from three-quarters above. Up
+to four views of the same object help. A sheet with dimensions sets the size by itself.
+
+**Size**: give `largest_dimension` when you know it. It shapes the design; to only resize, scale the GLB.
+
+## Limits
+
+- Animals, creatures and people rarely come out convincing; large assemblies and busy photos fail more
+  often.
+- Colours and materials, no image textures.
+- A few percent of programs do not run: the log says why; try another view or a higher temperature.
+
+## Security
+
+The program is code, so the pack treats it as untrusted:
+
+1. Checked before it runs: only sand3d and maths modules; files, network and processes are refused.
+2. Run in a throwaway process, with an empty environment, a temporary folder, time and memory limits.
+3. On Linux with bubblewrap: no network, read-only system. Without bubblewrap, and on Windows and
+   macOS, steps 1 and 2 are the protection (the log says so). `DUST_EXEC_SANDBOX=require` refuses to
+   run without bubblewrap.
+
+Only run workflows from people you trust.
+
+## Troubleshooting
+
+- *DLL load failed while importing bpy* (Windows): install the Visual C++ Redistributable.
+- Behind a proxy: set `SAND3D_PYTHON` to a Python 3.13 with `pip install bpy==5.2.5 sand3d==1.7.0 trimesh==5.2.2`.
+- Out of GPU memory: pick a smaller file. ComfyUI killed: out of system RAM.
+- To reinstall the executor, delete `~/.cache/comfyui_dust/` (Linux), `%LOCALAPPDATA%\comfyui_dust\`
+  (Windows) or `~/Library/Caches/comfyui_dust/` (macOS).
+
+## Licence
+
+Code: Apache-2.0. Dust weights: CC BY-NC 4.0, see the
+[model card](https://huggingface.co/Sandflow/dust-research-v1-comfyui). FLUX.2 [klein] 4B: Apache-2.0.
+
+Copyright 2026 Sandflow.

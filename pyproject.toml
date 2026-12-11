@@ -1,0 +1,22 @@
+[project]
+name = "sandflow-dust"
+description = "Dust by Sandflow in ComfyUI: one to four images, or a text, become an editable sand3d program, executed in a confined process into a GLB."
+version = "0.1.0rc1"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+# Nothing beyond ComfyUI's own requirements (torch, torchvision, numpy, Pillow). The executor environment
+# (Python 3.13, bpy 5.2.5, sand3d 1.7.0, trimesh) is built apart by uv at first use, from execute/requirements.lock.
+dependencies = []
+classifiers = ["Operating System :: OS Independent"]
+
+[project.urls]
+Repository = "https://github.com/Sandflow-ai/comfyui-dust"
+Documentation = "https://github.com/Sandflow-ai/comfyui-dust#readme"
+"Bug Tracker" = "https://github.com/Sandflow-ai/comfyui-dust/issues"
+
+[tool.comfy]
+PublisherId = "sandflow"
+DisplayName = "Dust (Sandflow): image to 3D program"
+Icon = "https://raw.githubusercontent.com/Sandflow-ai/comfyui-dust/main/icon.png"
+includes = []
+requires-comfyui = ">=0.47.0"

@@ -1,0 +1,143 @@
+{
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "dust_example_teapot.png"
+    },
+    "_meta": {
+      "title": "LoadImage"
+    }
+  },
+  "3": {
+    "class_type": "DustViews",
+    "inputs": {
+      "image_1": [
+        "2",
+        0
+      ],
+      "mask_1": [
+        "2",
+        1
+      ],
+      "preserve_resolution": false
+    },
+    "_meta": {
+      "title": "DustViews"
+    }
+  },
+  "4": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "dust-research-v1-9b_int8_convrot.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Load Dust (Load CLIP)"
+    }
+  },
+  "5": {
+    "class_type": "DustGenerate",
+    "inputs": {
+      "clip": [
+        "4",
+        0
+      ],
+      "form": "parts",
+      "joints": false,
+      "max_tokens": 32768,
+      "order_seed": "0",
+      "views": [
+        "3",
+        0
+      ],
+      "text": "",
+      "temperature": 0.0,
+      "seed": 0,
+      "largest_dimension": 0
+    },
+    "_meta": {
+      "title": "DustGenerate"
+    }
+  },
+  "6": {
+    "class_type": "DustSand3DExecute",
+    "inputs": {
+      "program": [
+        "5",
+        0
+      ],
+      "form": "auto",
+      "joints": false,
+      "export": "materials",
+      "strict_booleans": true,
+      "timeout_s": 240,
+      "memory_mb": 6144,
+      "fail_on_error": true
+    },
+    "_meta": {
+      "title": "DustSand3DExecute"
+    }
+  },
+  "7": {
+    "class_type": "SaveGLB",
+    "inputs": {
+      "mesh": [
+        "6",
+        0
+      ],
+      "filename_prefix": "3d/dust"
+    },
+    "_meta": {
+      "title": "SaveGLB"
+    }
+  },
+  "8": {
+    "class_type": "PreviewImage",
+    "inputs": {
+      "images": [
+        "3",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "What Dust sees"
+    }
+  },
+  "9": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "5",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Receipt"
+    }
+  },
+  "10": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Program"
+    }
+  },
+  "11": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "6",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Execution log"
+    }
+  }
+}
