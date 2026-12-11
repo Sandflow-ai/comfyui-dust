@@ -1,4 +1,4 @@
-"""ComfyUI node pack for Sandflow's Dust: image(s) or text -> sand3d program -> GLB."""
+"""ComfyUI node pack for Sandflow's Dust: image(s), text or both -> sand3d program -> GLB."""
 from importlib import import_module
 import logging
 

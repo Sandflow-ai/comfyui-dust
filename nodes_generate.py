@@ -1,18 +1,21 @@
-"""Dust generation nodes: from images or from a text to a sand3d program.
+"""Dust generation nodes: from images, from a text, or from both, to a sand3d program.
 
-Two pipelines, one per input. The Dust model is loaded with ComfyUI's own `Load CLIP` node.
+Three pipelines, one per input. The Dust model is loaded with ComfyUI's own `Load CLIP` node.
 
-    Load Image (1 to 4) -> Dust Views -> Dust Generate (Image) -> program
-    text --------------------------------> Dust Generate (Text)  -> program
+    Load Image (1 to 4) -> Dust Views -> Dust Generate (Image)        -> program
+    text --------------------------------> Dust Generate (Text)         -> program
+    Load Image (1 to 4) -> Dust Views -+-> Dust Generate (Image + Text) -> program
+    text ------------------------------+
 
-Both Generate nodes do the same three steps:
+All Generate nodes do the same three steps:
     1. build the prompt header (`form`, `joints`, size) with `header()`;
     2. turn the prompt into tokens with `engine.build_tokens()`;
     3. let Dust write the program with `engine.generate()`.
-Only step 2 differs: the image node passes views, the text node passes a description.
+Only step 2 differs: the image node passes views, the text node passes a description, the image + text
+node passes both. Image + text is experimental: Dust was not trained on prompts that combine them.
 
-The node ids (`DustViews`, `DustGenerate`, `DustGenerateText`) are stored in saved workflows:
-renaming one breaks every workflow that uses it.
+The node ids (`DustViews`, `DustGenerate`, `DustGenerateText`, `DustGenerateImageText`) are stored in
+saved workflows: renaming one breaks every workflow that uses it.
 """
 from __future__ import annotations
 
@@ -29,7 +32,8 @@ from .generate.prompt import FORMS, MAX_VIEWS, header
 CATEGORY = "Sandflow/Dust"
 LOGGER = logging.getLogger(__name__)
 
-# Socket type for the prepared views (a list of IMAGE tensors), so they only plug into Dust Generate (Image).
+# Socket type for the prepared views (a list of IMAGE tensors), so they only plug into the Dust Generate
+# nodes that take views: (Image) and (Image + Text).
 DustViewsType = IO.Custom("DUST_VIEWS")
 
 
@@ -92,7 +96,7 @@ def _preview(prepared: list[torch.Tensor]) -> torch.Tensor:
     return prepared[0]
 
 
-# --- Inputs shared by both Dust Generate nodes ---------------------------------------------------------
+# --- Inputs shared by the Dust Generate nodes ---------------------------------------------------------
 
 
 def _model_inputs() -> list:
@@ -152,7 +156,7 @@ def _device_warning(clip) -> str | None:
     return warning
 
 
-# --- Dust Generate (Image) and Dust Generate (Text) -------------------------------------------------------
+# --- Dust Generate (Image), (Text) and (Image + Text) ------------------------------------------------------
 
 
 class DustGenerateImage(IO.ComfyNode):
@@ -218,13 +222,59 @@ class DustGenerateText(IO.ComfyNode):
                               views=[], text=text, order_seed="0")
 
 
+_EXPERIMENTAL_NOTE = "Experimental: Dust was trained on images or text, never both; quality is unknown."
+
+
+class DustGenerateImageText(IO.ComfyNode):
+    """Views from Dust Views and a text description, in the same prompt -> sand3d program.
+
+    Experimental: Dust was trained on images or text, never both, so this prompt is out of its training format.
+    """
+
+    @classmethod
+    def define_schema(cls) -> IO.Schema:
+        return IO.Schema(
+            node_id="DustGenerateImageText",
+            display_name="Dust Generate (Image + Text)",
+            category=CATEGORY,
+            search_aliases=["dust", "image and text to 3d", "image text to program", "sand3d"],
+            description=("Generates a sand3d program from 1 to 4 views of an object and a text description, "
+                         f"given together in one prompt. {_EXPERIMENTAL_NOTE}"),
+            inputs=[
+                *_model_inputs(),
+                DustViewsType.Input("views", tooltip="1 to 4 views from Dust Views."),
+                IO.String.Input(
+                    "text", multiline=True, default="",
+                    tooltip=("Short English description of the object, placed after the views in the prompt. "
+                             f"{_EXPERIMENTAL_NOTE}")),
+                IO.String.Input("order_seed", default="0",
+                                tooltip="Seeds the shuffle of the views, as in Sandflow's evaluations."),
+                *_sampling_inputs(),
+            ],
+            outputs=_generate_outputs(),
+        )
+
+    @classmethod
+    def execute(cls, clip, form, joints, max_tokens, views, text, order_seed, temperature=0.0, seed=0,
+                largest_dimension=0) -> IO.NodeOutput:
+        if not views:
+            raise ValueError("Dust Generate (Image + Text) needs 1 to 4 views from Dust Views")
+        if not text.strip():
+            raise ValueError("Dust Generate (Image + Text) needs a text description; "
+                             "without one, use Dust Generate (Image)")
+        return _write_program(clip, form, joints, largest_dimension, max_tokens, temperature, seed,
+                              views=views, text=text, order_seed=order_seed)
+
+
 NODE_CLASS_MAPPINGS = {
     "DustViews": DustViews,
     "DustGenerate": DustGenerateImage,
     "DustGenerateText": DustGenerateText,
+    "DustGenerateImageText": DustGenerateImageText,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
     "DustViews": "Dust Views",
     "DustGenerate": "Dust Generate (Image)",
     "DustGenerateText": "Dust Generate (Text)",
+    "DustGenerateImageText": "Dust Generate (Image + Text)",
 }

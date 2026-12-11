@@ -8,7 +8,7 @@ prompt parser (weights in parentheses, `embedding:` names, `\\(` escapes) never 
 import hashlib
 from time import monotonic
 
-from .prompt import prompt
+from .prompt import prompt, prompt_with_text
 
 IMAGE_PAD = "<|image_pad|>"
 MAX_TOKENS = 32768
@@ -33,10 +33,11 @@ def build_tokens(clip, item, description, views, head):
     """Tokens in ComfyUI's format, plus the prompt text, as the evaluation harness's `prompt()` lays them out.
 
     `views` are float IMAGE tensors [1, H, W, 3] already prepared (`views.prepare`); their order is
-    shuffled with `random.Random(item)`, like the benchmark paths.
+    shuffled with `random.Random(item)`, like the benchmark paths. Views and a description together use
+    the experimental `prompt_with_text()`; anything else uses the harness's `prompt()` unchanged.
     """
     _, tokenizer, key = text_encoder(clip)
-    chunks, ordered = prompt(item, description, list(views), head)
+    chunks, ordered = prompt_chunks(item, description, list(views), head)
     pad = tokenizer.convert_tokens_to_ids(IMAGE_PAD)
     pending = list(ordered)
     row = []
@@ -49,6 +50,14 @@ def build_tokens(clip, item, description, views, head):
     if pending:
         raise ValueError("more views than image placeholders in the prompt")
     return {key: [row]}, "".join(chunks)
+
+
+def prompt_chunks(item, description, views, head):
+    """(prompt chunks, shuffled views): `prompt_with_text()` when both views and a description are given,
+    otherwise the harness's `prompt()`, so image-only and text-only prompts stay exactly as evaluated."""
+    if views and description.strip():
+        return prompt_with_text(item, description, views, head)
+    return prompt(item, description, views, head)
 
 
 def fed_token_ids(clip, tokens):
