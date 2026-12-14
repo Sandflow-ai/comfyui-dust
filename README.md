@@ -27,12 +27,7 @@ pack runs Dust in ComfyUI and executes the program in a separate, confined proce
   <img alt="ComfyUI 0.47 or newer" src="https://img.shields.io/badge/ComfyUI-%E2%89%A5%200.47-121117">
 </p>
 
-```
-Image:  Load Image ─► Dust Views ─► Dust Generate (Image) ─► Sand3D Execute ─► Save 3D Model (GLB)
-Text:                                Dust Generate (Text)  ─► Sand3D Execute ─► Save 3D Model (GLB)
-                                             ▲
-                     Load CLIP (dust-research-v1-9b_int8_convrot.safetensors)
-```
+<p align="center"><img src="docs/readme/pipeline.png" alt="From images: Load Image, Dust Views, Dust Generate (Image). From text: a prompt typed in Dust Generate (Text). One Load CLIP feeds both Dust Generate nodes, then Sand3D Execute and Save 3D Model (GLB)." width="830"></p>
 
 ## Requirements
 
