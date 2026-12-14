@@ -1,0 +1,169 @@
+{
+  "4": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "dust-research-v1-9b_int8_convrot.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Load Dust (Load CLIP)"
+    }
+  },
+  "5": {
+    "class_type": "DustGenerateText",
+    "inputs": {
+      "clip": [
+        "4",
+        0
+      ],
+      "form": "parts",
+      "joints": false,
+      "max_tokens": 32768,
+      "text": [
+        "16",
+        0
+      ],
+      "temperature": 0.0,
+      "seed": 0,
+      "largest_dimension": 0
+    },
+    "_meta": {
+      "title": "DustGenerateText"
+    }
+  },
+  "6": {
+    "class_type": "DustSand3DExecute",
+    "inputs": {
+      "program": [
+        "5",
+        0
+      ],
+      "form": "auto",
+      "joints": false,
+      "export": "materials",
+      "strict_booleans": true,
+      "timeout_s": 240,
+      "memory_mb": 6144,
+      "fail_on_error": true
+    },
+    "_meta": {
+      "title": "DustSand3DExecute"
+    }
+  },
+  "7": {
+    "class_type": "SaveGLB",
+    "inputs": {
+      "mesh": [
+        "6",
+        0
+      ],
+      "filename_prefix": "3d/dust"
+    },
+    "_meta": {
+      "title": "SaveGLB"
+    }
+  },
+  "9": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "5",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Receipt"
+    }
+  },
+  "10": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Program"
+    }
+  },
+  "11": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "6",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Execution log"
+    }
+  },
+  "13": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "a friendly little desk lamp"
+    },
+    "_meta": {
+      "title": "Your idea"
+    }
+  },
+  "14": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "You turn a user's idea for a 3D object into a description for Dust, a model that builds the object as a 3D program.\n\nRules:\n- English only, whatever the language of the idea.\n- One object only: the main object of the idea. No scene, background, ground, lighting or camera.\n- Describe shapes: the main parts, their forms, their proportions and how they connect.\n- Colours and materials are fine. No textures, patterns, printed text or logos.\n- Keep every detail the user asked for. Invent only what makes the shape concrete.\n\nOutput exactly four short blocks, separated by one blank line, without labels:\n1. Purpose: one line, what the object is for.\n2. Name: one to three words.\n3. Shape: one or two sentences on the parts and their shapes.\n4. Style: one sentence on the overall look, proportions and colours.\n\nOutput only these four blocks: no title, no Markdown, no comment.\n\nExample. Idea: \"a cute teapot\". Output:\nA teapot for brewing tea\n\nTeapot\n\nA round bellied body with a domed lid and knob, a long curved spout on one side and a looped handle on the other.\n\nChunky rounded forms, simplified proportions and bright flat colours give it a toy-like appearance."
+    },
+    "_meta": {
+      "title": "Rewrite instructions (system prompt)"
+    }
+  },
+  "15": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "gemma4_e2b_it_int8_convrot.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "Load LLM (Load CLIP)"
+    }
+  },
+  "16": {
+    "class_type": "TextGenerateV2",
+    "inputs": {
+      "clip": [
+        "15",
+        0
+      ],
+      "prompt": [
+        "13",
+        0
+      ],
+      "max_length": 512,
+      "sampling_mode": "off",
+      "thinking": false,
+      "use_default_template": true,
+      "mtp": "auto",
+      "system_prompt": [
+        "14",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Rewrite the idea (Generate Text)"
+    }
+  },
+  "17": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "16",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Rewritten prompt"
+    }
+  }
+}
