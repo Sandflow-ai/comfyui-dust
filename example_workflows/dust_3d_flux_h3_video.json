@@ -1,8 +1,8 @@
 {
   "id": "dust-3d-flux-h3-video",
   "revision": 0,
-  "last_node_id": 18,
-  "last_link_id": 19,
+  "last_node_id": 45,
+  "last_link_id": 37,
   "nodes": [
     {
       "id": 1,
@@ -592,7 +592,7 @@
           "name": "image",
           "type": "IMAGE",
           "links": [
-            17
+            21
           ],
           "slot_index": 0
         },
@@ -632,7 +632,7 @@
           "name": "STRING",
           "type": "STRING",
           "links": [
-            16
+            18
           ],
           "slot_index": 0
         }
@@ -645,58 +645,10 @@
       ]
     },
     {
-      "id": 16,
-      "type": "Flux2ImageNode",
-      "pos": [
-        2580,
-        0
-      ],
-      "size": [
-        380,
-        200
-      ],
-      "flags": {},
-      "order": 16,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "prompt",
-          "type": "STRING",
-          "link": 16
-        },
-        {
-          "name": "model.images.image_1",
-          "type": "IMAGE",
-          "link": 17
-        }
-      ],
-      "outputs": [
-        {
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            18
-          ],
-          "slot_index": 0
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "Flux2ImageNode"
-      },
-      "widgets_values": [
-        "",
-        "Flux.2 [pro]",
-        1024,
-        1024,
-        0,
-        "fixed"
-      ]
-    },
-    {
       "id": 17,
       "type": "MinimaxHailuo03FirstLastFrameNode",
       "pos": [
-        3010,
+        5160,
         0
       ],
       "size": [
@@ -710,7 +662,7 @@
         {
           "name": "first_frame",
           "type": "IMAGE",
-          "link": 18
+          "link": 16
         }
       ],
       "outputs": [
@@ -718,7 +670,7 @@
           "name": "VIDEO",
           "type": "VIDEO",
           "links": [
-            19
+            17
           ],
           "slot_index": 0
         }
@@ -740,7 +692,7 @@
       "id": 18,
       "type": "SaveVideo",
       "pos": [
-        3440,
+        5590,
         0
       ],
       "size": [
@@ -754,7 +706,7 @@
         {
           "name": "video",
           "type": "VIDEO",
-          "link": 19
+          "link": 17
         }
       ],
       "outputs": [
@@ -773,6 +725,634 @@
         "auto",
         "auto"
       ]
+    },
+    {
+      "id": 30,
+      "type": "UNETLoader",
+      "pos": [
+        0,
+        2100
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            28
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "flux3-image-klein-base-int8-convrot.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 31,
+      "type": "CLIPLoader",
+      "pos": [
+        0,
+        2400
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            19
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_4b_int8_convrot.safetensors",
+        "flux3",
+        "default"
+      ]
+    },
+    {
+      "id": 32,
+      "type": "VAELoader",
+      "pos": [
+        0,
+        2700
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            23,
+            37
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ]
+    },
+    {
+      "id": 33,
+      "type": "CLIPTextEncode",
+      "pos": [
+        430,
+        600
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 18
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            20,
+            24
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 34,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        860,
+        600
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            26
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 35,
+      "type": "ImageScaleToTotalPixels",
+      "pos": [
+        2580,
+        0
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            22
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScaleToTotalPixels"
+      },
+      "widgets_values": [
+        "nearest-exact",
+        1.0,
+        1
+      ]
+    },
+    {
+      "id": 36,
+      "type": "VAEEncode",
+      "pos": [
+        3010,
+        0
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 22
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            25,
+            27
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 37,
+      "type": "ReferenceLatent",
+      "pos": [
+        3440,
+        0
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 24
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            29
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ReferenceLatent"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 38,
+      "type": "ReferenceLatent",
+      "pos": [
+        3440,
+        300
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 26
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            30
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ReferenceLatent"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 39,
+      "type": "EmptyFlux2LatentImage",
+      "pos": [
+        0,
+        3000
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            35
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyFlux2LatentImage"
+      },
+      "widgets_values": [
+        1024,
+        1024,
+        1
+      ]
+    },
+    {
+      "id": 40,
+      "type": "Flux2Scheduler",
+      "pos": [
+        0,
+        3300
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            34
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Flux2Scheduler"
+      },
+      "widgets_values": [
+        20,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": 41,
+      "type": "CFGGuider",
+      "pos": [
+        3870,
+        0
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 28
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 29
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            32
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CFGGuider"
+      },
+      "widgets_values": [
+        4.0
+      ]
+    },
+    {
+      "id": 42,
+      "type": "KSamplerSelect",
+      "pos": [
+        0,
+        3600
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            33
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "euler"
+      ]
+    },
+    {
+      "id": 43,
+      "type": "RandomNoise",
+      "pos": [
+        0,
+        3900
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            31
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        0,
+        "fixed"
+      ]
+    },
+    {
+      "id": 44,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        4300,
+        0
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 44,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 31
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 32
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 33
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 34
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            36
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 45,
+      "type": "VAEDecode",
+      "pos": [
+        4730,
+        0
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 36
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 37
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            16
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
     }
   ],
   "links": [
@@ -898,35 +1478,179 @@
     ],
     [
       16,
-      15,
-      0,
-      16,
-      0,
-      "STRING"
-    ],
-    [
-      17,
-      14,
-      0,
-      16,
-      1,
-      "IMAGE"
-    ],
-    [
-      18,
-      16,
+      45,
       0,
       17,
       0,
       "IMAGE"
     ],
     [
-      19,
+      17,
       17,
       0,
       18,
       0,
       "VIDEO"
+    ],
+    [
+      18,
+      15,
+      0,
+      33,
+      0,
+      "STRING"
+    ],
+    [
+      19,
+      31,
+      0,
+      33,
+      1,
+      "CLIP"
+    ],
+    [
+      20,
+      33,
+      0,
+      34,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      21,
+      14,
+      0,
+      35,
+      0,
+      "IMAGE"
+    ],
+    [
+      22,
+      35,
+      0,
+      36,
+      0,
+      "IMAGE"
+    ],
+    [
+      23,
+      32,
+      0,
+      36,
+      1,
+      "VAE"
+    ],
+    [
+      24,
+      33,
+      0,
+      37,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      25,
+      36,
+      0,
+      37,
+      1,
+      "LATENT"
+    ],
+    [
+      26,
+      34,
+      0,
+      38,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      27,
+      36,
+      0,
+      38,
+      1,
+      "LATENT"
+    ],
+    [
+      28,
+      30,
+      0,
+      41,
+      0,
+      "MODEL"
+    ],
+    [
+      29,
+      37,
+      0,
+      41,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      30,
+      38,
+      0,
+      41,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      31,
+      43,
+      0,
+      44,
+      0,
+      "NOISE"
+    ],
+    [
+      32,
+      41,
+      0,
+      44,
+      1,
+      "GUIDER"
+    ],
+    [
+      33,
+      42,
+      0,
+      44,
+      2,
+      "SAMPLER"
+    ],
+    [
+      34,
+      40,
+      0,
+      44,
+      3,
+      "SIGMAS"
+    ],
+    [
+      35,
+      39,
+      0,
+      44,
+      4,
+      "LATENT"
+    ],
+    [
+      36,
+      44,
+      0,
+      45,
+      0,
+      "LATENT"
+    ],
+    [
+      37,
+      32,
+      0,
+      45,
+      1,
+      "VAE"
     ]
   ],
   "groups": [],
