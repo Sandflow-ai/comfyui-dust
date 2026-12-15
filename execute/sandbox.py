@@ -110,7 +110,7 @@ def bwrap_status():
     return bwrap, None
 
 
-def bwrap_command(bwrap, python, work, env):
+def bwrap_command(bwrap, python, work, env, script=WORKER):
     # Leave the venv symlink intact. Its actual interpreter may be managed outside /usr.
     exe = Path(shutil.which(python) or python).absolute()
     if not exe.exists():
@@ -134,7 +134,7 @@ def bwrap_command(bwrap, python, work, env):
             "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", *mounts,
             "--bind", str(Path(work).resolve()), "/work", "--chdir", "/work",
             "--setenv", "HOME", "/work", "--setenv", "TMPDIR", "/work", *setenv,
-            "--", str(exe), "-I", "-B", str(WORKER), "/work"]
+            "--", str(exe), "-I", "-B", str(script), "/work"]
 
 
 def describe():
@@ -147,7 +147,7 @@ def describe():
     return f"rlimits only ({reason})"
 
 
-def run(python, work, *, timeout, interrupted=None):
+def run(python, work, *, timeout, interrupted=None, script=WORKER):
     """Run the worker on `work` (request.json, program.py already there). Returns
     (returncode or None, why it was stopped or None, log tail, usage), where usage is
     {"cpu_s": CPU seconds of the worker, "peak_mb": peak memory, ...} as far as the OS reports it, else
@@ -161,15 +161,15 @@ def run(python, work, *, timeout, interrupted=None):
     creationflags = 0
     if IS_WINDOWS:
         creationflags = subprocess.CREATE_NEW_PROCESS_GROUP | getattr(subprocess, "CREATE_NO_WINDOW", 0)
-        cmd = [str(python), "-I", "-B", str(WORKER), str(work)]
+        cmd = [str(python), "-I", "-B", str(script), str(work)]
     else:
         bwrap, reason = bwrap_status()
         if bwrap:
-            cmd = bwrap_command(bwrap, python, work, env)
+            cmd = bwrap_command(bwrap, python, work, env, script)
         elif os.environ.get("DUST_EXEC_SANDBOX", "auto").lower() == "require":
             raise RuntimeError(f"DUST_EXEC_SANDBOX=require but {reason}")
         else:
-            cmd = [str(python), "-I", "-B", str(WORKER), str(work)]
+            cmd = [str(python), "-I", "-B", str(script), str(work)]
     job = None
     stopped = None
     usage = {}

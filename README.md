@@ -84,6 +84,8 @@ All templates also exist in API format in `example_workflows/api/`, for ComfyUI'
   in mm, 0 lets Dust choose. Outputs the `program` and a `receipt` (tokens, speed).
 - **Sand3D Execute**: runs the program, returns the GLB and a log. Advanced: `timeout_s` (240),
   `memory_mb` (6144), `strict_booleans` (turn it off for mechanical/CAD parts).
+- **Dust Render GLB**: renders the GLB to one image (three-quarters view, white background) in the same
+  confined executor, for FLUX reference images or previews. `size` (512), `timeout_s` (180).
 
 ## Prompting
 
