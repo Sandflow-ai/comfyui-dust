@@ -175,23 +175,6 @@
       "value": "Product photo of this object on a plain light table, soft daylight, centred, sharp focus, white background."
     }
   },
-  "16": {
-    "class_type": "Flux2ImageNode",
-    "inputs": {
-      "prompt": [
-        "15",
-        0
-      ],
-      "model": "Flux.2 [pro]",
-      "model.width": 1024,
-      "model.height": 1024,
-      "model.images.image_1": [
-        "14",
-        0
-      ],
-      "seed": 0
-    }
-  },
   "17": {
     "class_type": "MinimaxHailuo03FirstLastFrameNode",
     "inputs": {
@@ -200,7 +183,7 @@
       "model.resolution": "768P",
       "model.duration": 6,
       "first_frame": [
-        "16",
+        "45",
         0
       ],
       "seed": 42,
@@ -217,6 +200,183 @@
       "filename_prefix": "video/dust_h3",
       "format": "auto",
       "format.codec": "auto"
+    }
+  },
+  "30": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux3-image-klein-base-int8-convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "31": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_4b_int8_convrot.safetensors",
+      "type": "flux3",
+      "device": "default"
+    }
+  },
+  "32": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    }
+  },
+  "33": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "31",
+        0
+      ],
+      "text": [
+        "15",
+        0
+      ]
+    }
+  },
+  "34": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "33",
+        0
+      ]
+    }
+  },
+  "35": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "image": [
+        "14",
+        0
+      ],
+      "upscale_method": "nearest-exact",
+      "megapixels": 1.0
+    }
+  },
+  "36": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "35",
+        0
+      ],
+      "vae": [
+        "32",
+        0
+      ]
+    }
+  },
+  "37": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "33",
+        0
+      ],
+      "latent": [
+        "36",
+        0
+      ]
+    }
+  },
+  "38": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "34",
+        0
+      ],
+      "latent": [
+        "36",
+        0
+      ]
+    }
+  },
+  "39": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "40": {
+    "class_type": "Flux2Scheduler",
+    "inputs": {
+      "steps": 20,
+      "width": 1024,
+      "height": 1024
+    }
+  },
+  "41": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "model": [
+        "30",
+        0
+      ],
+      "positive": [
+        "37",
+        0
+      ],
+      "negative": [
+        "38",
+        0
+      ],
+      "cfg": 4.0
+    }
+  },
+  "42": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    }
+  },
+  "43": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 0
+    }
+  },
+  "44": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "43",
+        0
+      ],
+      "guider": [
+        "41",
+        0
+      ],
+      "sampler": [
+        "42",
+        0
+      ],
+      "sigmas": [
+        "40",
+        0
+      ],
+      "latent_image": [
+        "39",
+        0
+      ]
+    }
+  },
+  "45": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "44",
+        0
+      ],
+      "vae": [
+        "32",
+        0
+      ]
     }
   }
 }
