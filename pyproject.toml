@@ -1,7 +1,7 @@
 [project]
 name = "sandflow-dust"
 description = "Dust by Sandflow in ComfyUI: one to four images, or a text, become an editable sand3d program, executed in a confined process into a GLB."
-version = "0.1.0rc1"
+version = "0.1.0"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 # Nothing beyond ComfyUI's own requirements (torch, torchvision, numpy, Pillow). The executor environment
