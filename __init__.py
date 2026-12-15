@@ -9,7 +9,7 @@ _log = logging.getLogger(__name__)
 
 # One module per node family. A module that fails to import (missing dependency, bug) is logged
 # and skipped, so the other family still registers.
-for _name in ("nodes_generate", "nodes_execute"):
+for _name in ("nodes_generate", "nodes_execute", "nodes_render"):
     try:
         _module = import_module(f".{_name}", __name__)
     except ModuleNotFoundError as error:

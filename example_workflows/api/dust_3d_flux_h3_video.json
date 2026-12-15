@@ -1,0 +1,222 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "dust_example_teapot.png"
+    }
+  },
+  "2": {
+    "class_type": "DustViews",
+    "inputs": {
+      "image_1": [
+        "1",
+        0
+      ],
+      "mask_1": [
+        "1",
+        1
+      ],
+      "preserve_resolution": false
+    }
+  },
+  "3": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "dust-research-v1-9b_int8_convrot.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    }
+  },
+  "4": {
+    "class_type": "DustGenerate",
+    "inputs": {
+      "clip": [
+        "3",
+        0
+      ],
+      "views": [
+        "2",
+        0
+      ],
+      "form": "parts",
+      "joints": false,
+      "max_tokens": 32768,
+      "order_seed": "0",
+      "temperature": 0.0,
+      "seed": 0,
+      "largest_dimension": 0
+    }
+  },
+  "5": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "a friendly little desk lamp"
+    }
+  },
+  "6": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "You turn a user's idea for a 3D object into a description for Dust, a model that builds the object as a 3D program.\n\nRules:\n- English only, whatever the language of the idea.\n- One object only: the main object of the idea. No scene, background, ground, lighting or camera.\n- Describe shapes: the main parts, their forms, their proportions and how they connect.\n- Colours and materials are fine. No textures, patterns, printed text or logos.\n- Keep every detail the user asked for. Invent only what makes the shape concrete.\n\nOutput exactly four short blocks, separated by one blank line, without labels:\n1. Purpose: one line, what the object is for.\n2. Name: one to three words.\n3. Shape: one or two sentences on the parts and their shapes.\n4. Style: one sentence on the overall look, proportions and colours.\n\nOutput only these four blocks: no title, no Markdown, no comment.\n\nExample. Idea: \"a cute teapot\". Output:\nA teapot for brewing tea\n\nTeapot\n\nA round bellied body with a domed lid and knob, a long curved spout on one side and a looped handle on the other.\n\nChunky rounded forms, simplified proportions and bright flat colours give it a toy-like appearance."
+    }
+  },
+  "7": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "gemma4_e2b_it_int8_convrot.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    }
+  },
+  "8": {
+    "class_type": "TextGenerateV2",
+    "inputs": {
+      "clip": [
+        "7",
+        0
+      ],
+      "prompt": [
+        "5",
+        0
+      ],
+      "max_length": 512,
+      "sampling_mode": "off",
+      "thinking": false,
+      "use_default_template": true,
+      "mtp": "auto",
+      "system_prompt": [
+        "6",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "DustGenerateText",
+    "inputs": {
+      "clip": [
+        "3",
+        0
+      ],
+      "text": [
+        "8",
+        0
+      ],
+      "form": "parts",
+      "joints": false,
+      "max_tokens": 32768,
+      "temperature": 0.0,
+      "seed": 0,
+      "largest_dimension": 0
+    }
+  },
+  "10": {
+    "class_type": "PrimitiveBoolean",
+    "inputs": {
+      "value": true
+    }
+  },
+  "11": {
+    "class_type": "ComfySwitchNode",
+    "inputs": {
+      "switch": [
+        "10",
+        0
+      ],
+      "on_true": [
+        "4",
+        0
+      ],
+      "on_false": [
+        "9",
+        0
+      ]
+    }
+  },
+  "12": {
+    "class_type": "DustSand3DExecute",
+    "inputs": {
+      "program": [
+        "11",
+        0
+      ],
+      "form": "auto",
+      "joints": false,
+      "export": "materials",
+      "strict_booleans": true,
+      "timeout_s": 240,
+      "memory_mb": 6144,
+      "fail_on_error": true
+    }
+  },
+  "13": {
+    "class_type": "SaveGLB",
+    "inputs": {
+      "mesh": [
+        "12",
+        0
+      ],
+      "filename_prefix": "3d/dust"
+    }
+  },
+  "14": {
+    "class_type": "DustRenderGLB",
+    "inputs": {
+      "GLB": [
+        "12",
+        0
+      ],
+      "size": 512,
+      "timeout_s": 180,
+      "fail_on_error": true
+    }
+  },
+  "15": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "Product photo of this object on a plain light table, soft daylight, centred, sharp focus, white background."
+    }
+  },
+  "16": {
+    "class_type": "Flux2ImageNode",
+    "inputs": {
+      "prompt": [
+        "15",
+        0
+      ],
+      "model": "Flux.2 [pro]",
+      "model.width": 1024,
+      "model.height": 1024,
+      "model.images.image_1": [
+        "14",
+        0
+      ],
+      "seed": 0
+    }
+  },
+  "17": {
+    "class_type": "MinimaxHailuo03FirstLastFrameNode",
+    "inputs": {
+      "model": "MiniMax H3",
+      "model.prompt": "The object turns slowly on the table, camera steady.",
+      "model.resolution": "768P",
+      "model.duration": 6,
+      "first_frame": [
+        "16",
+        0
+      ],
+      "seed": 42,
+      "watermark": false
+    }
+  },
+  "18": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "17",
+        0
+      ],
+      "filename_prefix": "video/dust_h3",
+      "format": "auto",
+      "format.codec": "auto"
+    }
+  }
+}
