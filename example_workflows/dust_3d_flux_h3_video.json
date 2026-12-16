@@ -1,8 +1,8 @@
 {
   "id": "dust-3d-flux-h3-video",
   "revision": 0,
-  "last_node_id": 45,
-  "last_link_id": 37,
+  "last_node_id": 62,
+  "last_link_id": 52,
   "nodes": [
     {
       "id": 1,
@@ -592,7 +592,7 @@
           "name": "image",
           "type": "IMAGE",
           "links": [
-            21
+            20
           ],
           "slot_index": 0
         },
@@ -632,7 +632,7 @@
           "name": "STRING",
           "type": "STRING",
           "links": [
-            18
+            17
           ],
           "slot_index": 0
         }
@@ -645,54 +645,10 @@
       ]
     },
     {
-      "id": 17,
-      "type": "MinimaxHailuo03FirstLastFrameNode",
-      "pos": [
-        5160,
-        0
-      ],
-      "size": [
-        380,
-        200
-      ],
-      "flags": {},
-      "order": 17,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "first_frame",
-          "type": "IMAGE",
-          "link": 16
-        }
-      ],
-      "outputs": [
-        {
-          "name": "VIDEO",
-          "type": "VIDEO",
-          "links": [
-            17
-          ],
-          "slot_index": 0
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "MinimaxHailuo03FirstLastFrameNode"
-      },
-      "widgets_values": [
-        "MiniMax H3",
-        "The object turns slowly on the table, camera steady.",
-        "768P",
-        6,
-        42,
-        "fixed",
-        false
-      ]
-    },
-    {
       "id": 18,
       "type": "SaveVideo",
       "pos": [
-        5590,
+        7310,
         0
       ],
       "size": [
@@ -706,7 +662,7 @@
         {
           "name": "video",
           "type": "VIDEO",
-          "link": 17
+          "link": 16
         }
       ],
       "outputs": [
@@ -746,7 +702,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            28
+            27
           ],
           "slot_index": 0
         }
@@ -779,7 +735,7 @@
           "name": "CLIP",
           "type": "CLIP",
           "links": [
-            19
+            18
           ],
           "slot_index": 0
         }
@@ -813,8 +769,8 @@
           "name": "VAE",
           "type": "VAE",
           "links": [
-            23,
-            37
+            22,
+            36
           ],
           "slot_index": 0
         }
@@ -844,12 +800,12 @@
         {
           "name": "text",
           "type": "STRING",
-          "link": 18
+          "link": 17
         },
         {
           "name": "clip",
           "type": "CLIP",
-          "link": 19
+          "link": 18
         }
       ],
       "outputs": [
@@ -857,8 +813,8 @@
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "links": [
-            20,
-            24
+            19,
+            23
           ],
           "slot_index": 0
         }
@@ -888,7 +844,7 @@
         {
           "name": "conditioning",
           "type": "CONDITIONING",
-          "link": 20
+          "link": 19
         }
       ],
       "outputs": [
@@ -896,7 +852,7 @@
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "links": [
-            26
+            25
           ],
           "slot_index": 0
         }
@@ -924,7 +880,7 @@
         {
           "name": "image",
           "type": "IMAGE",
-          "link": 21
+          "link": 20
         }
       ],
       "outputs": [
@@ -932,7 +888,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            22
+            21
           ],
           "slot_index": 0
         }
@@ -964,12 +920,12 @@
         {
           "name": "pixels",
           "type": "IMAGE",
-          "link": 22
+          "link": 21
         },
         {
           "name": "vae",
           "type": "VAE",
-          "link": 23
+          "link": 22
         }
       ],
       "outputs": [
@@ -977,8 +933,8 @@
           "name": "LATENT",
           "type": "LATENT",
           "links": [
-            25,
-            27
+            24,
+            26
           ],
           "slot_index": 0
         }
@@ -1006,12 +962,12 @@
         {
           "name": "conditioning",
           "type": "CONDITIONING",
-          "link": 24
+          "link": 23
         },
         {
           "name": "latent",
           "type": "LATENT",
-          "link": 25
+          "link": 24
         }
       ],
       "outputs": [
@@ -1019,7 +975,7 @@
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "links": [
-            29
+            28
           ],
           "slot_index": 0
         }
@@ -1047,12 +1003,12 @@
         {
           "name": "conditioning",
           "type": "CONDITIONING",
-          "link": 26
+          "link": 25
         },
         {
           "name": "latent",
           "type": "LATENT",
-          "link": 27
+          "link": 26
         }
       ],
       "outputs": [
@@ -1060,7 +1016,7 @@
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "links": [
-            30
+            29
           ],
           "slot_index": 0
         }
@@ -1090,7 +1046,7 @@
           "name": "LATENT",
           "type": "LATENT",
           "links": [
-            35
+            34
           ],
           "slot_index": 0
         }
@@ -1124,7 +1080,7 @@
           "name": "SIGMAS",
           "type": "SIGMAS",
           "links": [
-            34
+            33
           ],
           "slot_index": 0
         }
@@ -1156,17 +1112,17 @@
         {
           "name": "model",
           "type": "MODEL",
-          "link": 28
+          "link": 27
         },
         {
           "name": "positive",
           "type": "CONDITIONING",
-          "link": 29
+          "link": 28
         },
         {
           "name": "negative",
           "type": "CONDITIONING",
-          "link": 30
+          "link": 29
         }
       ],
       "outputs": [
@@ -1174,7 +1130,7 @@
           "name": "GUIDER",
           "type": "GUIDER",
           "links": [
-            32
+            31
           ],
           "slot_index": 0
         }
@@ -1206,7 +1162,7 @@
           "name": "SAMPLER",
           "type": "SAMPLER",
           "links": [
-            33
+            32
           ],
           "slot_index": 0
         }
@@ -1238,7 +1194,7 @@
           "name": "NOISE",
           "type": "NOISE",
           "links": [
-            31
+            30
           ],
           "slot_index": 0
         }
@@ -1269,27 +1225,27 @@
         {
           "name": "noise",
           "type": "NOISE",
-          "link": 31
+          "link": 30
         },
         {
           "name": "guider",
           "type": "GUIDER",
-          "link": 32
+          "link": 31
         },
         {
           "name": "sampler",
           "type": "SAMPLER",
-          "link": 33
+          "link": 32
         },
         {
           "name": "sigmas",
           "type": "SIGMAS",
-          "link": 34
+          "link": 33
         },
         {
           "name": "latent_image",
           "type": "LATENT",
-          "link": 35
+          "link": 34
         }
       ],
       "outputs": [
@@ -1297,7 +1253,7 @@
           "name": "output",
           "type": "LATENT",
           "links": [
-            36
+            35
           ],
           "slot_index": 0
         },
@@ -1331,12 +1287,12 @@
         {
           "name": "samples",
           "type": "LATENT",
-          "link": 36
+          "link": 35
         },
         {
           "name": "vae",
           "type": "VAE",
-          "link": 37
+          "link": 36
         }
       ],
       "outputs": [
@@ -1344,7 +1300,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            16
+            39
           ],
           "slot_index": 0
         }
@@ -1353,6 +1309,527 @@
         "Node name for S&R": "VAEDecode"
       },
       "widgets_values": []
+    },
+    {
+      "id": 50,
+      "type": "UNETLoader",
+      "pos": [
+        0,
+        4200
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 50,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            40
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "minimax_h3_fl2va_pruned_w6a8.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 51,
+      "type": "CLIPLoader",
+      "pos": [
+        0,
+        4500
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 51,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            37
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "minimax",
+        "default"
+      ]
+    },
+    {
+      "id": 52,
+      "type": "VAELoader",
+      "pos": [
+        0,
+        4800
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 52,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            38,
+            48
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_int8_convrot.safetensors"
+      ]
+    },
+    {
+      "id": 53,
+      "type": "VAELoader",
+      "pos": [
+        0,
+        5100
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            50
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ]
+    },
+    {
+      "id": 54,
+      "type": "MiniMaxH3ImageToVideo",
+      "pos": [
+        5160,
+        0
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 54,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 37
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 38
+        },
+        {
+          "name": "first_frame",
+          "type": "IMAGE",
+          "link": 39
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            41
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            46
+          ],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3ImageToVideo"
+      },
+      "widgets_values": [
+        "The object turns slowly on the table, camera steady.",
+        768,
+        768,
+        141
+      ]
+    },
+    {
+      "id": 55,
+      "type": "KSamplerSelect",
+      "pos": [
+        0,
+        5400
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 55,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            44
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "lcm"
+      ]
+    },
+    {
+      "id": 56,
+      "type": "ManualSigmas",
+      "pos": [
+        0,
+        5700
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 56,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            45
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ManualSigmas"
+      },
+      "widgets_values": [
+        "1.0, 0.972973, 0.923077, 0.8, 0.571429, 0.333333, 0.0"
+      ]
+    },
+    {
+      "id": 57,
+      "type": "RandomNoise",
+      "pos": [
+        0,
+        6000
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 57,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            42
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        42,
+        "fixed"
+      ]
+    },
+    {
+      "id": 58,
+      "type": "BasicGuider",
+      "pos": [
+        5590,
+        0
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 58,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 40
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 41
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            43
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 59,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        6020,
+        0
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 59,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 42
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 43
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 44
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 45
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 46
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            47,
+            49
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 60,
+      "type": "VAEDecode",
+      "pos": [
+        6450,
+        0
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 60,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 47
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 48
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            51
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 61,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        6450,
+        300
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 61,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 49
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 50
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            52
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudio"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 62,
+      "type": "CreateVideo",
+      "pos": [
+        6880,
+        0
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {},
+      "order": 62,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 51
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 52
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            16
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24.0,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ]
     }
   ],
   "links": [
@@ -1478,22 +1955,14 @@
     ],
     [
       16,
-      45,
-      0,
-      17,
-      0,
-      "IMAGE"
-    ],
-    [
-      17,
-      17,
+      62,
       0,
       18,
       0,
       "VIDEO"
     ],
     [
-      18,
+      17,
       15,
       0,
       33,
@@ -1501,7 +1970,7 @@
       "STRING"
     ],
     [
-      19,
+      18,
       31,
       0,
       33,
@@ -1509,7 +1978,7 @@
       "CLIP"
     ],
     [
-      20,
+      19,
       33,
       0,
       34,
@@ -1517,7 +1986,7 @@
       "CONDITIONING"
     ],
     [
-      21,
+      20,
       14,
       0,
       35,
@@ -1525,7 +1994,7 @@
       "IMAGE"
     ],
     [
-      22,
+      21,
       35,
       0,
       36,
@@ -1533,7 +2002,7 @@
       "IMAGE"
     ],
     [
-      23,
+      22,
       32,
       0,
       36,
@@ -1541,7 +2010,7 @@
       "VAE"
     ],
     [
-      24,
+      23,
       33,
       0,
       37,
@@ -1549,7 +2018,7 @@
       "CONDITIONING"
     ],
     [
-      25,
+      24,
       36,
       0,
       37,
@@ -1557,7 +2026,7 @@
       "LATENT"
     ],
     [
-      26,
+      25,
       34,
       0,
       38,
@@ -1565,7 +2034,7 @@
       "CONDITIONING"
     ],
     [
-      27,
+      26,
       36,
       0,
       38,
@@ -1573,7 +2042,7 @@
       "LATENT"
     ],
     [
-      28,
+      27,
       30,
       0,
       41,
@@ -1581,7 +2050,7 @@
       "MODEL"
     ],
     [
-      29,
+      28,
       37,
       0,
       41,
@@ -1589,7 +2058,7 @@
       "CONDITIONING"
     ],
     [
-      30,
+      29,
       38,
       0,
       41,
@@ -1597,7 +2066,7 @@
       "CONDITIONING"
     ],
     [
-      31,
+      30,
       43,
       0,
       44,
@@ -1605,7 +2074,7 @@
       "NOISE"
     ],
     [
-      32,
+      31,
       41,
       0,
       44,
@@ -1613,7 +2082,7 @@
       "GUIDER"
     ],
     [
-      33,
+      32,
       42,
       0,
       44,
@@ -1621,7 +2090,7 @@
       "SAMPLER"
     ],
     [
-      34,
+      33,
       40,
       0,
       44,
@@ -1629,7 +2098,7 @@
       "SIGMAS"
     ],
     [
-      35,
+      34,
       39,
       0,
       44,
@@ -1637,7 +2106,7 @@
       "LATENT"
     ],
     [
-      36,
+      35,
       44,
       0,
       45,
@@ -1645,12 +2114,140 @@
       "LATENT"
     ],
     [
-      37,
+      36,
       32,
       0,
       45,
       1,
       "VAE"
+    ],
+    [
+      37,
+      51,
+      0,
+      54,
+      0,
+      "CLIP"
+    ],
+    [
+      38,
+      52,
+      0,
+      54,
+      1,
+      "VAE"
+    ],
+    [
+      39,
+      45,
+      0,
+      54,
+      2,
+      "IMAGE"
+    ],
+    [
+      40,
+      50,
+      0,
+      58,
+      0,
+      "MODEL"
+    ],
+    [
+      41,
+      54,
+      0,
+      58,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      42,
+      57,
+      0,
+      59,
+      0,
+      "NOISE"
+    ],
+    [
+      43,
+      58,
+      0,
+      59,
+      1,
+      "GUIDER"
+    ],
+    [
+      44,
+      55,
+      0,
+      59,
+      2,
+      "SAMPLER"
+    ],
+    [
+      45,
+      56,
+      0,
+      59,
+      3,
+      "SIGMAS"
+    ],
+    [
+      46,
+      54,
+      1,
+      59,
+      4,
+      "LATENT"
+    ],
+    [
+      47,
+      59,
+      0,
+      60,
+      0,
+      "LATENT"
+    ],
+    [
+      48,
+      52,
+      0,
+      60,
+      1,
+      "VAE"
+    ],
+    [
+      49,
+      59,
+      0,
+      61,
+      0,
+      "LATENT"
+    ],
+    [
+      50,
+      53,
+      0,
+      61,
+      1,
+      "VAE"
+    ],
+    [
+      51,
+      60,
+      0,
+      62,
+      0,
+      "IMAGE"
+    ],
+    [
+      52,
+      61,
+      0,
+      62,
+      1,
+      "AUDIO"
     ]
   ],
   "groups": [],
