@@ -1,0 +1,511 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "dust_example_teapot.png"
+    }
+  },
+  "2": {
+    "class_type": "DustViews",
+    "inputs": {
+      "image_1": [
+        "1",
+        0
+      ],
+      "mask_1": [
+        "1",
+        1
+      ],
+      "preserve_resolution": false
+    }
+  },
+  "3": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "dust-research-v1-9b_int8_convrot.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    }
+  },
+  "4": {
+    "class_type": "DustGenerate",
+    "inputs": {
+      "clip": [
+        "3",
+        0
+      ],
+      "views": [
+        "2",
+        0
+      ],
+      "form": "parts",
+      "joints": false,
+      "max_tokens": 32768,
+      "order_seed": "0",
+      "temperature": 0.0,
+      "seed": 0,
+      "largest_dimension": 0
+    }
+  },
+  "5": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "a friendly little desk lamp"
+    }
+  },
+  "6": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "You turn a user's idea for a 3D object into a description for Dust, a model that builds the object as a 3D program.\n\nRules:\n- English only, whatever the language of the idea.\n- One object only: the main object of the idea. No scene, background, ground, lighting or camera.\n- Describe shapes: the main parts, their forms, their proportions and how they connect.\n- Colours and materials are fine. No textures, patterns, printed text or logos.\n- Keep every detail the user asked for. Invent only what makes the shape concrete.\n\nOutput exactly four short blocks, separated by one blank line, without labels:\n1. Purpose: one line, what the object is for.\n2. Name: one to three words.\n3. Shape: one or two sentences on the parts and their shapes.\n4. Style: one sentence on the overall look, proportions and colours.\n\nOutput only these four blocks: no title, no Markdown, no comment.\n\nExample. Idea: \"a cute teapot\". Output:\nA teapot for brewing tea\n\nTeapot\n\nA round bellied body with a domed lid and knob, a long curved spout on one side and a looped handle on the other.\n\nChunky rounded forms, simplified proportions and bright flat colours give it a toy-like appearance."
+    }
+  },
+  "7": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "gemma4_e2b_it_int8_convrot.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    }
+  },
+  "8": {
+    "class_type": "TextGenerateV2",
+    "inputs": {
+      "clip": [
+        "7",
+        0
+      ],
+      "prompt": [
+        "5",
+        0
+      ],
+      "max_length": 512,
+      "sampling_mode": "off",
+      "thinking": false,
+      "use_default_template": true,
+      "mtp": "auto",
+      "system_prompt": [
+        "6",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "DustGenerateText",
+    "inputs": {
+      "clip": [
+        "3",
+        0
+      ],
+      "text": [
+        "8",
+        0
+      ],
+      "form": "parts",
+      "joints": false,
+      "max_tokens": 32768,
+      "temperature": 0.0,
+      "seed": 0,
+      "largest_dimension": 0
+    }
+  },
+  "10": {
+    "class_type": "PrimitiveBoolean",
+    "inputs": {
+      "value": true
+    }
+  },
+  "11": {
+    "class_type": "ComfySwitchNode",
+    "inputs": {
+      "switch": [
+        "10",
+        0
+      ],
+      "on_true": [
+        "4",
+        0
+      ],
+      "on_false": [
+        "9",
+        0
+      ]
+    }
+  },
+  "12": {
+    "class_type": "DustSand3DExecute",
+    "inputs": {
+      "program": [
+        "11",
+        0
+      ],
+      "form": "auto",
+      "joints": false,
+      "export": "materials",
+      "strict_booleans": true,
+      "timeout_s": 240,
+      "memory_mb": 6144,
+      "fail_on_error": true
+    }
+  },
+  "13": {
+    "class_type": "SaveGLB",
+    "inputs": {
+      "mesh": [
+        "12",
+        0
+      ],
+      "filename_prefix": "3d/dust"
+    }
+  },
+  "14": {
+    "class_type": "DustRenderGLB",
+    "inputs": {
+      "GLB": [
+        "12",
+        0
+      ],
+      "size": 512,
+      "timeout_s": 180,
+      "fail_on_error": true
+    }
+  },
+  "15": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "Product photo of this object on a plain light table, soft daylight, centred, sharp focus, white background."
+    }
+  },
+  "18": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "62",
+        0
+      ],
+      "filename_prefix": "video/dust_h3",
+      "format": "auto",
+      "format.codec": "auto"
+    }
+  },
+  "30": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux-2-klein-4b-fp8.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "31": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "flux2",
+      "device": "default"
+    }
+  },
+  "32": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    }
+  },
+  "33": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "31",
+        0
+      ],
+      "text": [
+        "15",
+        0
+      ]
+    }
+  },
+  "34": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "33",
+        0
+      ]
+    }
+  },
+  "35": {
+    "class_type": "ImageScaleToTotalPixels",
+    "inputs": {
+      "image": [
+        "14",
+        0
+      ],
+      "upscale_method": "nearest-exact",
+      "megapixels": 1.0
+    }
+  },
+  "36": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "35",
+        0
+      ],
+      "vae": [
+        "32",
+        0
+      ]
+    }
+  },
+  "37": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "33",
+        0
+      ],
+      "latent": [
+        "36",
+        0
+      ]
+    }
+  },
+  "38": {
+    "class_type": "ReferenceLatent",
+    "inputs": {
+      "conditioning": [
+        "34",
+        0
+      ],
+      "latent": [
+        "36",
+        0
+      ]
+    }
+  },
+  "39": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "40": {
+    "class_type": "Flux2Scheduler",
+    "inputs": {
+      "steps": 4,
+      "width": 1024,
+      "height": 1024
+    }
+  },
+  "41": {
+    "class_type": "CFGGuider",
+    "inputs": {
+      "model": [
+        "30",
+        0
+      ],
+      "positive": [
+        "37",
+        0
+      ],
+      "negative": [
+        "38",
+        0
+      ],
+      "cfg": 1.0
+    }
+  },
+  "42": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    }
+  },
+  "43": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 0
+    }
+  },
+  "44": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "43",
+        0
+      ],
+      "guider": [
+        "41",
+        0
+      ],
+      "sampler": [
+        "42",
+        0
+      ],
+      "sigmas": [
+        "40",
+        0
+      ],
+      "latent_image": [
+        "39",
+        0
+      ]
+    }
+  },
+  "45": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "44",
+        0
+      ],
+      "vae": [
+        "32",
+        0
+      ]
+    }
+  },
+  "50": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "minimax_h3_fl2va_pruned_w6a8.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "51": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "52": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    }
+  },
+  "53": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "54": {
+    "class_type": "MiniMaxH3ImageToVideo",
+    "inputs": {
+      "clip": [
+        "51",
+        0
+      ],
+      "vae": [
+        "52",
+        0
+      ],
+      "prompt": "The object turns slowly on the table, camera steady.",
+      "width": 768,
+      "height": 768,
+      "length": 141,
+      "first_frame": [
+        "45",
+        0
+      ]
+    }
+  },
+  "55": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "lcm"
+    }
+  },
+  "56": {
+    "class_type": "ManualSigmas",
+    "inputs": {
+      "sigmas": "1.0, 0.972973, 0.923077, 0.8, 0.571429, 0.333333, 0.0"
+    }
+  },
+  "57": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 42
+    }
+  },
+  "58": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "50",
+        0
+      ],
+      "conditioning": [
+        "54",
+        0
+      ]
+    }
+  },
+  "59": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "57",
+        0
+      ],
+      "guider": [
+        "58",
+        0
+      ],
+      "sampler": [
+        "55",
+        0
+      ],
+      "sigmas": [
+        "56",
+        0
+      ],
+      "latent_image": [
+        "54",
+        1
+      ]
+    }
+  },
+  "60": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "59",
+        0
+      ],
+      "vae": [
+        "52",
+        0
+      ]
+    }
+  },
+  "61": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "59",
+        0
+      ],
+      "vae": [
+        "53",
+        0
+      ]
+    }
+  },
+  "62": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "60",
+        0
+      ],
+      "fps": 24.0,
+      "audio": [
+        "61",
+        0
+      ]
+    }
+  }
+}
