@@ -755,7 +755,7 @@
         "Node name for S&R": "UNETLoader"
       },
       "widgets_values": [
-        "flux3-image-klein-base-int8-convrot.safetensors",
+        "flux-2-klein-4b-fp8.safetensors",
         "default"
       ]
     },
@@ -788,8 +788,8 @@
         "Node name for S&R": "CLIPLoader"
       },
       "widgets_values": [
-        "qwen3vl_4b_int8_convrot.safetensors",
-        "flux3",
+        "qwen_3_4b.safetensors",
+        "flux2",
         "default"
       ]
     },
@@ -1133,7 +1133,7 @@
         "Node name for S&R": "Flux2Scheduler"
       },
       "widgets_values": [
-        20,
+        4,
         1024,
         1024
       ]
@@ -1183,7 +1183,7 @@
         "Node name for S&R": "CFGGuider"
       },
       "widgets_values": [
-        4.0
+        1.0
       ]
     },
     {
