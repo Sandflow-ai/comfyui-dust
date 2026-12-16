@@ -1,12 +1,13 @@
 [project]
 name = "sandflow-dust"
 description = "Dust by Sandflow in ComfyUI: one to four images, or a text, become an editable sand3d program, executed in a confined process into a GLB."
-version = "0.1.0"
+version = "0.1.1"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
-# Nothing beyond ComfyUI's own requirements (torch, torchvision, numpy, Pillow). The executor environment
+# Beyond ComfyUI's own requirements (torch, torchvision, numpy, Pillow), only uv. The executor environment
 # (Python 3.13, bpy 5.2.5, sand3d 1.7.0, trimesh) is built apart by uv at first use, from execute/requirements.lock.
-dependencies = []
+# Same list as requirements.txt, which ComfyUI Manager installs.
+dependencies = ["uv>=0.12.12"]
 classifiers = ["Operating System :: OS Independent"]
 
 [project.urls]

@@ -40,11 +40,12 @@ pack runs Dust in ComfyUI and executes the program in a separate, confined proce
 
 ## Install
 
-1. In `ComfyUI/custom_nodes/`:
+1. Install **Dust (Sandflow)** from ComfyUI Manager, or in `ComfyUI/custom_nodes/`, with ComfyUI's Python:
    ```sh
    git clone https://github.com/Sandflow-ai/comfyui-dust comfyui_dust
+   pip install -r comfyui_dust/requirements.txt
    ```
-   No `pip install`.
+   The only requirement is uv, which builds the executor environment at first use.
 2. Download a model from [Sandflow/dust-research-v1-comfyui](https://huggingface.co/Sandflow/dust-research-v1-comfyui)
    into `ComfyUI/models/text_encoders/`, for example the default one:
    ```sh

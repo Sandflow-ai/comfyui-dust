@@ -1,7 +1,7 @@
 """The executor environment: Python 3.13 with pinned bpy 5.2.5 and sand3d 1.7.0, outside ComfyUI's.
 
 ComfyUI's own Python never imports bpy or sand3d. At first use, `interpreter()` builds a private
-virtual environment with uv (installing uv itself, privately, if it is missing) from the hashed lock
+virtual environment with uv (a dependency of the pack, installed with ComfyUI's requirements) from the hashed lock
 `requirements.lock`, under the pack's cache directory:
 
 - `DUST_EXEC_HOME` if set;
@@ -29,9 +29,8 @@ HERE = Path(__file__).resolve().parent
 LOCK = HERE / "requirements.lock"
 PINS = {"bpy": "5.2.5", "sand3d": "1.7.0", "trimesh": "5.2.2"}
 # Exact CPython patch release (uv-managed build). Without a patch number, uv picks the newest 3.13 it
-# knows, which differs between uv releases (3.13.15 with UV_PIN, 3.13.18 with a newer uv).
+# knows, which differs between uv releases (3.13.15 with uv 0.12.12, 3.13.18 with a newer uv).
 PYTHON_VERSION = "3.13.15"
-UV_PIN = "uv==0.12.12"
 IS_WINDOWS = os.name == "nt"
 log = logging.getLogger("comfyui_dust.execute")
 
@@ -125,24 +124,23 @@ def build(directory: Path, say) -> dict:
         except EnvError as error:
             if "Visual C++" in str(error):
                 raise
-    uv = find_uv(say)
+    uvs = find_uvs()
     if directory.exists():
         shutil.rmtree(directory)  # A previous, interrupted build.
     env = {**_quiet_env(), "UV_PYTHON_INSTALL_DIR": str(home() / "python"),
            "UV_CACHE_DIR": str(home() / "uv-cache"), "UV_PYTHON_PREFERENCE": "only-managed",
            "UV_NO_PROGRESS": "1"}
     venv = ["venv", "--python", PYTHON_VERSION, str(directory)]
-    try:
-        _stream([uv, *venv], env, say, f"creating the venv (Python {PYTHON_VERSION})")
-    except EnvError:
-        private = private_uv(say)
-        if private == uv:
-            raise
-        # An older uv on PATH may not know this exact Python release: retry with the pinned uv.
-        say(f"Dust executor: {uv} could not provide Python {PYTHON_VERSION}, retrying with {UV_PIN}")
-        uv = private
-        shutil.rmtree(directory, ignore_errors=True)
-        _stream([uv, *venv], env, say, f"creating the venv (Python {PYTHON_VERSION})")
+    for i, uv in enumerate(uvs):
+        try:
+            _stream([uv, *venv], env, say, f"creating the venv (Python {PYTHON_VERSION})")
+            break
+        except EnvError:
+            if i == len(uvs) - 1:
+                raise
+            # An older uv may not know this exact Python release: retry with the next one.
+            say(f"Dust executor: {uv} could not provide Python {PYTHON_VERSION}, retrying with {uvs[i + 1]}")
+            shutil.rmtree(directory, ignore_errors=True)
     _stream([uv, "pip", "install", "--python", str(env_python(directory)), "--require-hashes",
              "--no-deps", "-r", str(LOCK)], env, say, "installing bpy and sand3d")
     versions = probe(env_python(directory))
@@ -154,46 +152,23 @@ def build(directory: Path, say) -> dict:
     return versions
 
 
-def find_uv(say) -> str:
-    """uv on PATH, uv installed as a module in ComfyUI's env, or uv installed privately with pip."""
-    found = shutil.which("uv")
-    if found:
-        return found
+def find_uvs() -> list[str]:
+    """The uv binaries to try: the pack's dependency (`uv` in ComfyUI's environment) first, then PATH."""
+    found = []
     try:
         import uv  # noqa: PLC0415  (the `uv` wheel ships the binary and this locator)
-        return uv.find_uv_bin()
+        found.append(uv.find_uv_bin())
     except Exception:  # noqa: BLE001
         pass
-    return private_uv(say)
-
-
-def private_uv(say) -> str:
-    """The pinned uv (UV_PIN), installed with pip in the pack's cache directory if needed."""
-    target = home() / "uv-tool"
-    binary = _uv_in(target)
-    if binary:
-        return binary
-    say(f"Dust executor: installing {UV_PIN} privately in {target} (ComfyUI's environment is untouched)")
-    out = subprocess.run([sys.executable, "-m", "pip", "install", "--disable-pip-version-check",
-                          "--target", str(target), UV_PIN], capture_output=True, text=True)
-    binary = _uv_in(target)
-    if out.returncode or not binary:
-        raise EnvError("uv is needed to build the executor environment and could not be installed "
-                       f"with pip:\n{(out.stderr or out.stdout)[-1500:]}\nInstall uv "
-                       "(https://docs.astral.sh/uv/) or set SAND3D_PYTHON to a Python 3.13 with "
-                       f"bpy=={PINS['bpy']} and sand3d=={PINS['sand3d']}.")
-    return binary
-
-
-def _uv_in(target: Path):
-    name = "uv.exe" if IS_WINDOWS else "uv"
-    for candidate in (target / "bin" / name, target / "Scripts" / name, target / "uv" / name):
-        if candidate.exists():
-            return str(candidate)
-    for candidate in target.rglob(name) if target.exists() else ():
-        if candidate.is_file():
-            return str(candidate)
-    return None
+    on_path = shutil.which("uv")
+    if on_path and on_path not in found:
+        found.append(on_path)
+    if not found:
+        raise EnvError("uv is needed to build the executor environment and was not found. Install the "
+                       "pack's requirements (`pip install -r requirements.txt` in its folder; ComfyUI "
+                       "Manager does it), install uv (https://docs.astral.sh/uv/), or set SAND3D_PYTHON "
+                       f"to a Python 3.13 with bpy=={PINS['bpy']} and sand3d=={PINS['sand3d']}.")
+    return found
 
 
 def _quiet_env():
