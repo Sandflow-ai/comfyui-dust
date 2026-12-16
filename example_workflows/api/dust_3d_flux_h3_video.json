@@ -205,15 +205,15 @@
   "30": {
     "class_type": "UNETLoader",
     "inputs": {
-      "unet_name": "flux3-image-klein-base-int8-convrot.safetensors",
+      "unet_name": "flux-2-klein-4b-fp8.safetensors",
       "weight_dtype": "default"
     }
   },
   "31": {
     "class_type": "CLIPLoader",
     "inputs": {
-      "clip_name": "qwen3vl_4b_int8_convrot.safetensors",
-      "type": "flux3",
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "flux2",
       "device": "default"
     }
   },
@@ -306,7 +306,7 @@
   "40": {
     "class_type": "Flux2Scheduler",
     "inputs": {
-      "steps": 20,
+      "steps": 4,
       "width": 1024,
       "height": 1024
     }
@@ -326,7 +326,7 @@
         "38",
         0
       ],
-      "cfg": 4.0
+      "cfg": 1.0
     }
   },
   "42": {
