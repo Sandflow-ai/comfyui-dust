@@ -82,7 +82,8 @@ All templates also exist in API format in `example_workflows/api/`, for ComfyUI'
 - Both Dust Generate nodes: `form`: `parts` for an
   object (default), `flat` for a single CAD-like part. `temperature`: 0 by default; if the program does
   not run, raise it step by step, up to 0.6. `largest_dimension` (advanced): the object's longest side
-  in mm, 0 lets Dust choose. Outputs the `program` and a `receipt` (tokens, speed).
+  in mm. The three advanced `bbox_*` inputs set a target size on each axis. See **Size** below.
+  Outputs the `program` and a `receipt` (tokens, speed).
 - **Sand3D Execute**: runs the program, returns the GLB and a log. Advanced: `timeout_s` (240),
   `memory_mb` (6144), `strict_booleans` (turn it off for mechanical/CAD parts).
 
@@ -109,7 +110,15 @@ LLM (Qwen 3.5, Qwen3-VL, Gemma 4, Llama or Qwen3, through **Generate Text**) rew
 **Images**: one whole object, centred, on a plain light background, seen from three-quarters above. Up
 to four views of the same object help. A sheet with dimensions sets the size by itself.
 
-**Size**: give `largest_dimension` when you know it. It shapes the design; to only resize, scale the GLB.
+**Size**
+
+Both generation nodes accept optional dimensions in millimetres. Leave all four
+size inputs at zero to let Dust choose. Use `largest_dimension` by itself for the longest side,
+or specify all three of `bbox_width` (X), `bbox_depth` (Y) and `bbox_height` (Z) with
+`largest_dimension` set to zero. For example, 65 × 70 × 110 requests a box centred at the origin
+with corners `[-32.5,-35,-55]` and `[32.5,35,55]` in the [Dust prompt](https://huggingface.co/Sandflow/dust-research-v1-9b#prompt).
+This guides generation. Check the exported model for actual dimensions. To resize an existing
+object, scale the GLB.
 
 ## Limits
 
