@@ -117,8 +117,13 @@ def _sampling_inputs() -> list:
                      optional=True, tooltip="Sampling seed, used only when temperature is above zero."),
         IO.Int.Input(
             "largest_dimension", default=0, min=0, max=0x7fffffff, optional=True, advanced=True,
-            tooltip=("Longest side of the object's bounding box, in millimetres. 0 lets Dust choose. It can "
-                     "change the shape; a drawing with its own dimensions keeps its scale.")),
+            tooltip=("Longest side in millimetres. Leave at zero for automatic sizing or when specifying "
+                     "all three sides. A drawing with its own dimensions keeps its scale.")),
+        *[IO.Float.Input(
+            f"bbox_{side}", default=0.0, min=0.0, max=0x7fffffff, step=0.01, optional=True, advanced=True,
+            tooltip=(f"Target {side} ({axis}) in mm. Set all three sides and leave largest_dimension at zero. "
+                     "Leave all three at zero to disable the bounding box."))
+          for side, axis in (("width", "X"), ("depth", "Y"), ("height", "Z"))],
     ]
 
 
@@ -128,9 +133,9 @@ def _generate_outputs() -> list:
 
 
 def _write_program(clip, form, joints, largest_dimension, max_tokens, temperature, seed, *,
-                   views: list, text: str, order_seed: str) -> IO.NodeOutput:
+                   views: list, text: str, order_seed: str, dimensions: tuple) -> IO.NodeOutput:
     """Steps 1 to 3 of the module docstring -> (program, receipt as JSON)."""
-    head = header(form, joints, largest_dimension)
+    head = header(form, joints, largest_dimension, dimensions)
     tokens, prompt_text = engine.build_tokens(clip, order_seed, text, views, head)
     warning = _device_warning(clip)
     program, receipt = engine.generate(clip, tokens, prompt_text, head, max_tokens,
@@ -181,11 +186,12 @@ class DustGenerateImage(IO.ComfyNode):
 
     @classmethod
     def execute(cls, clip, form, joints, max_tokens, views, order_seed, temperature=0.0, seed=0,
-                largest_dimension=0) -> IO.NodeOutput:
+                largest_dimension=0, bbox_width=0.0, bbox_depth=0.0, bbox_height=0.0) -> IO.NodeOutput:
         if not views:
             raise ValueError("Dust Generate (Image) needs 1 to 4 views from Dust Views")
         return _write_program(clip, form, joints, largest_dimension, max_tokens, temperature, seed,
-                              views=views, text="", order_seed=order_seed)
+                              views=views, text="", order_seed=order_seed,
+                              dimensions=(bbox_width, bbox_depth, bbox_height))
 
 
 class DustGenerateText(IO.ComfyNode):
@@ -210,12 +216,13 @@ class DustGenerateText(IO.ComfyNode):
 
     @classmethod
     def execute(cls, clip, form, joints, max_tokens, text, temperature=0.0, seed=0,
-                largest_dimension=0) -> IO.NodeOutput:
+                largest_dimension=0, bbox_width=0.0, bbox_depth=0.0, bbox_height=0.0) -> IO.NodeOutput:
         if not text.strip():
             raise ValueError("Dust Generate (Text) needs a text description")
         # order_seed only shuffles views; a text has none, so any value gives the same prompt.
         return _write_program(clip, form, joints, largest_dimension, max_tokens, temperature, seed,
-                              views=[], text=text, order_seed="0")
+                              views=[], text=text, order_seed="0",
+                              dimensions=(bbox_width, bbox_depth, bbox_height))
 
 
 NODE_CLASS_MAPPINGS = {
