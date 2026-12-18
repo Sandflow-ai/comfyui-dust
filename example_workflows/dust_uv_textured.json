@@ -2,7 +2,7 @@
  "id": "00000000-0000-0000-0000-000000000002",
  "revision": 0,
  "last_node_id": 3003,
- "last_link_id": 1236,
+ "last_link_id": 1237,
  "nodes": [
   {
    "id": 1,
@@ -343,7 +343,13 @@
    "order": 0,
    "mode": 0,
    "title": "GLB Load (sortie SaveGLB, chemin relatif)",
-   "inputs": [],
+   "inputs": [
+    {
+     "name": "glb",
+     "type": "FILE_3D_GLB",
+     "link": 1237
+    }
+   ],
    "outputs": [
     {
      "name": "STRING",
@@ -543,7 +549,8 @@
      "name": "out_1",
      "type": "FILE_3D_GLB",
      "links": [
-      6
+      6,
+      1237
      ]
     },
     {
@@ -750,6 +757,14 @@
    2005,
    0,
    "STRING"
+  ],
+  [
+   1237,
+   3001,
+   1,
+   2001,
+   0,
+   "FILE_3D_GLB"
   ]
  ],
  "groups": [
