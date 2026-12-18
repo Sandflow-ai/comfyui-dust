@@ -1,8 +1,8 @@
 {
  "id": "00000000-0000-0000-0000-000000000002",
  "revision": 0,
- "last_node_id": 2004,
- "last_link_id": 1223,
+ "last_node_id": 2005,
+ "last_link_id": 1224,
  "nodes": [
   {
    "id": 1,
@@ -3047,7 +3047,8 @@
      "name": "STRING",
      "type": "STRING",
      "links": [
-      1219
+      1219,
+      1224
      ]
     }
    ],
@@ -3156,7 +3157,7 @@
    ],
    "size": [
     480,
-    260
+    420
    ],
    "flags": {},
    "order": 0,
@@ -3166,7 +3167,43 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "# Dust + Tatami + dépliage par pièce\n\n1. **Dust** génère la géométrie (prompt en haut). **SaveGLB** l'écrit dans `output/3d/`.\n2. **GLB Load** lit ce fichier (ou un GLB déplié à la main : changer le chemin).\n3. **GLB Unwrap Parts** déplie chaque pièce selon sa forme : cylindre pour les pièces allongées (pieds, bras, bec), cube pour les panneaux.\n4. **Tatami** (bas) génère basecolor, normal, roughness à partir de son prompt.\n5. **GLB Apply PBR Maps** pose les maps sur les UV.\n\nLe pack `comfyui-glb-uv` est requis. Variable `GLB_UV_PYTHON` = un Python avec bpy."
+    "# Dust + Tatami + dépliage par pièce\n\n1. **Dust** génère la géométrie (prompt en haut). **SaveGLB** l'écrit dans `output/3d/`.\n2. **GLB Load** lit ce fichier (ou un GLB déplié à la main : changer le chemin).\n3. **GLB Unwrap Parts** déplie chaque pièce selon sa forme : cylindre pour les pièces allongées (pieds, bras, bec), cube pour les panneaux.\n4. **Tatami** (bas) génère basecolor, normal, roughness à partir de son prompt.\n5. **GLB Apply PBR Maps** pose les maps sur les UV.\n\nLe pack `comfyui-glb-uv` est requis. Variable `GLB_UV_PYTHON` = un Python avec bpy.\n\n## Nommage des pièces (facultatif)\n\nLe node **GLB Name Parts** lit les noms des pièces et propose un matériau par pièce (bois, tissu, métal, feuillage). Il est **désactivé** par défaut (mode bypass).\n\n- Sans configuration : règles de mots-clés (`leg`, `rail`, `frame`… → bois, le reste → tissu).\n- Avec un LLM compatible OpenAI : variables `GLB_UV_LLM_URL`, `GLB_UV_LLM_MODEL`, `GLB_UV_LLM_KEY` (facultatif), puis activer le node.\n- Le résultat est un JSON nom → matériau. **Il n'est pas encore utilisé** par GLB Apply PBR Maps, qui applique une seule texture à toutes les pièces."
+   ]
+  },
+  {
+   "id": 2005,
+   "type": "GLBNameParts",
+   "pos": [
+    1980,
+    560
+   ],
+   "size": [
+    320,
+    100
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 4,
+   "title": "GLB Name Parts (LLM optionnel, désactivé)",
+   "inputs": [
+    {
+     "name": "glb_path",
+     "type": "STRING",
+     "link": 1224
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GLBNameParts"
+   },
+   "widgets_values": [
+    false
    ]
   }
  ],
@@ -3906,6 +3943,14 @@
    2003,
    3,
    "IMAGE"
+  ],
+  [
+   1224,
+   2001,
+   0,
+   2005,
+   0,
+   "STRING"
   ]
  ],
  "groups": [],
