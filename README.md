@@ -78,6 +78,33 @@ The quantised files score within 0.02 of bf16 on Sandflow's benchmarks. If the f
 
 All templates also exist in API format in `example_workflows/api/`, for ComfyUI's `/prompt` endpoint.
 
+## Workflows
+
+Every workflow in `example_workflows/`, with the custom node packs it needs.
+
+| Workflow | What it does | Needs |
+|---|---|---|
+| [`dust_text_to_glb.json`](example_workflows/dust_text_to_glb.json) | Text → GLB (Dust program, executed in the sandbox). | This repo |
+| [`dust_text_llm_to_glb.json`](example_workflows/dust_text_llm_to_glb.json) | Same, with the LLM writing the prompt. | This repo + ComfyUI core |
+| [`dust_image_to_glb.json`](example_workflows/dust_image_to_glb.json) | Image → GLB. | This repo + ComfyUI core |
+| [`dust_image_text_to_glb.json`](example_workflows/dust_image_text_to_glb.json) | Image + text → GLB. | This repo + ComfyUI core |
+| [`dust_3d_flux_h3_video.json`](example_workflows/dust_3d_flux_h3_video.json) | Image or text → GLB → render → image-to-video (MiniMax H3). | This repo + ComfyUI core (MiniMax H3 models) |
+| [`dust_uv_textured.json`](example_workflows/dust_uv_textured.json) | Text → GLB (Dust) → per-part UV unwrap → PBR texture (Tatami) → textured GLB. Blocks are subgraphs. | This repo + [comfyui-glb-uv](https://github.com/maepopi/comfyui-glb-uv) + ComfyUI core (Tatami) |
+
+### Repos to install
+
+- **This repo** (Dust nodes): <https://github.com/Sandflow-ai/comfyui-dust>
+- **comfyui-glb-uv** (unwrap per part, apply PBR maps, load GLB, optional part naming): <https://github.com/maepopi/comfyui-glb-uv>
+- **ComfyUI core** (nodes such as CLIPLoader, KSampler, SaveImage, LoadImage): <https://github.com/comfyanonymous/ComfyUI>, version 0.49 or newer for the Tatami and MiniMax H3 templates.
+
+### Models
+
+- **Tatami** (PBR maps, LoRAs and Marigold conditioning): <https://huggingface.co/Comfy-Org/Comfy-Tatami> (about 32 GB).
+- **MiniMax H3 Image** (texture generation, used by the Tatami text-to-material chain): <https://huggingface.co/Comfy-Org/MiniMax-H3-Image> (about 21 GB, custom licence).
+- **MiniMax H3** (video, text encoder): <https://huggingface.co/Comfy-Org/MiniMax-H3>.
+
+The `dust_uv_textured` workflow reads the GLB from `output/3d/` by default. Change the `GLB Load` path to use a GLB unwrapped by hand instead.
+
 ## Nodes
 
 - **Dust Views**: 1 to 4 images of the same object, put on white and resized for Dust (at most 512×512).
