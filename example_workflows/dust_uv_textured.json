@@ -1,8 +1,8 @@
 {
  "id": "00000000-0000-0000-0000-000000000002",
  "revision": 0,
- "last_node_id": 3004,
- "last_link_id": 1234,
+ "last_node_id": 3003,
+ "last_link_id": 1236,
  "nodes": [
   {
    "id": 1,
@@ -29,6 +29,192 @@
    },
    "color": "#432",
    "bgcolor": "#653"
+  },
+  {
+   "id": 5,
+   "type": "DustGenerateText",
+   "pos": [
+    940,
+    0
+   ],
+   "size": [
+    360,
+    410
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "DustGenerateText",
+    "cnr_id": "sandflow-dust"
+   },
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 3
+    },
+    {
+     "localized_name": "form",
+     "name": "form",
+     "type": "COMBO",
+     "widget": {
+      "name": "form"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "joints",
+     "name": "joints",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "joints"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "max_tokens",
+     "name": "max_tokens",
+     "type": "INT",
+     "widget": {
+      "name": "max_tokens"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "temperature",
+     "name": "temperature",
+     "shape": 7,
+     "type": "FLOAT",
+     "widget": {
+      "name": "temperature"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "largest_dimension",
+     "name": "largest_dimension",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "largest_dimension"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "program",
+     "name": "program",
+     "type": "STRING",
+     "links": [
+      5,
+      12
+     ]
+    },
+    {
+     "localized_name": "receipt",
+     "name": "receipt",
+     "type": "STRING",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "widgets_values": [
+    "parts",
+    false,
+    32768,
+    "A ceramic teapot with a round body, a curved spout, a loop handle and a lid with a knob.",
+    0,
+    0,
+    "fixed",
+    0
+   ],
+   "widgets_values_named": {
+    "form": "parts",
+    "joints": false,
+    "max_tokens": 32768,
+    "text": "A white ceramic teapot with a round body, a curved spout, a loop handle and a lid with a knob.",
+    "temperature": 0,
+    "seed": 0,
+    "control_after_generate": "fixed",
+    "largest_dimension": 0
+   }
+  },
+  {
+   "id": 7,
+   "type": "SaveGLB",
+   "pos": [
+    2160,
+    0
+   ],
+   "size": [
+    440,
+    480
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SaveGLB",
+    "cnr_id": "comfy-core"
+   },
+   "inputs": [
+    {
+     "localized_name": "mesh",
+     "name": "mesh",
+     "type": "MESH,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_FBX,FILE_3D_STL,FILE_3D_USDZ,FILE_3D_PLY,FILE_3D_SPLAT,FILE_3D_SPZ,FILE_3D_KSPLAT,FILE_3D_SPLAT_ANY,FILE_3D_POINT_CLOUD_ANY,FILE_3D",
+     "link": 6
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "PREVIEW_3D",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [],
+   "widgets_values": [
+    "3d/dust",
+    ""
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "3d/dust",
+    "image": ""
+   }
   },
   {
    "id": 12,
@@ -71,6 +257,200 @@
    "title": "Previews"
   },
   {
+   "id": 1115,
+   "type": "MiniMaxH3ImageConditioning",
+   "pos": [
+    987.7118518062796,
+    969.7477170193548
+   ],
+   "size": [
+    310.28429167769445,
+    243.83681359734908
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MiniMaxH3ImageConditioning",
+    "widgetHeights": {
+     "prompt": 110
+    }
+   },
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 1203
+    },
+    {
+     "name": "vae",
+     "shape": 7,
+     "type": "VAE",
+     "link": null
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image_0",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      1206,
+      1209
+     ]
+    },
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      1208
+     ]
+    }
+   ],
+   "widgets_values": [
+    "Seamless tileable texture, flat top-down orthographic view of blue and white Chinese porcelain glaze, hand-painted cobalt blue floral motifs on white ceramic, subtle raised relief, glossy, even soft lighting, no vignette, no perspective, photorealistic.",
+    2048,
+    2048
+   ],
+   "widgets_values_named": {
+    "prompt": "Seamless tileable texture, flat top-down orthographic view of a lush tropical forest floor completely covered in dense low vegetation with no bare ground showing, short tufts of fine grass, small fern fronds 10 to 25 cm long with finely divided leaflets and broad glossy tropical leaves 5 to 20 cm across in rounded, heart-shaped and split forms, all overlapping at different angles over cushions of velvety moss, in deep emerald, bright lime and dark bluish green with yellow-green new growth, with visible leaf veins, a few fallen brown leaves and thin twigs caught between the plants, small clusters of tiny mushrooms 1 to 3 cm across with pale cream and tan caps poking through the moss, fine water droplets on some leaves and deep dark shadowed gaps between the foliage, even soft lighting, no vignette, no perspective, photorealistic, highly detailed.",
+    "width": 2048,
+    "height": 2048
+   }
+  },
+  {
+   "id": 2001,
+   "type": "GLBLoad",
+   "pos": [
+    2760,
+    0
+   ],
+   "size": [
+    320,
+    120
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "title": "GLB Load (sortie SaveGLB, chemin relatif)",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      1219,
+      1224
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GLBLoad"
+   },
+   "widgets_values": [
+    "3d/dust_00001_.glb"
+   ]
+  },
+  {
+   "id": 2002,
+   "type": "GLBUnwrapParts",
+   "pos": [
+    3100,
+    0
+   ],
+   "size": [
+    320,
+    120
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "title": "GLB Unwrap Parts",
+   "inputs": [
+    {
+     "name": "glb_path",
+     "type": "STRING",
+     "link": 1219
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      1220
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GLBUnwrapParts"
+   },
+   "widgets_values": [
+    "unwrapped"
+   ]
+  },
+  {
+   "id": 2003,
+   "type": "GLBApplyPBRMaps",
+   "pos": [
+    3440,
+    0
+   ],
+   "size": [
+    320,
+    120
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "title": "GLB Apply PBR Maps",
+   "inputs": [
+    {
+     "name": "glb_path",
+     "type": "STRING",
+     "link": 1220
+    },
+    {
+     "name": "basecolor",
+     "type": "IMAGE",
+     "link": 1221
+    },
+    {
+     "name": "normal",
+     "type": "IMAGE",
+     "link": 1222
+    },
+    {
+     "name": "roughness",
+     "type": "IMAGE",
+     "link": 1223
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GLBApplyPBRMaps"
+   },
+   "widgets_values": [
+    "textured"
+   ]
+  },
+  {
    "id": 2004,
    "type": "MarkdownNote",
    "pos": [
@@ -93,8 +473,44 @@
    ]
   },
   {
+   "id": 2005,
+   "type": "GLBNameParts",
+   "pos": [
+    3100,
+    260
+   ],
+   "size": [
+    320,
+    100
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 4,
+   "title": "GLB Name Parts (LLM optionnel, désactivé)",
+   "inputs": [
+    {
+     "name": "glb_path",
+     "type": "STRING",
+     "link": 1224
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "GLBNameParts"
+   },
+   "widgets_values": [
+    false
+   ]
+  },
+  {
    "id": 3001,
-   "type": "0b6057f4-5afd-46f6-9cef-0a7767239038",
+   "type": "16926af2-1bdb-4ddf-aebf-8dc141fa6a98",
    "pos": [
     520,
     0
@@ -107,21 +523,27 @@
    "order": 0,
    "mode": 0,
    "properties": {},
-   "title": "Génération Dust",
-   "inputs": [],
+   "title": "Détails Dust (CLIP + exécution)",
+   "inputs": [
+    {
+     "name": "in_0",
+     "type": "STRING",
+     "link": 5
+    }
+   ],
    "outputs": [
     {
      "name": "out_0",
-     "type": "STRING",
+     "type": "CLIP",
      "links": [
-      11
+      3
      ]
     },
     {
      "name": "out_1",
-     "type": "STRING",
+     "type": "FILE_3D_GLB",
      "links": [
-      12
+      6
      ]
     },
     {
@@ -136,7 +558,7 @@
   },
   {
    "id": 3002,
-   "type": "dca1ac21-50be-4a45-b6fd-bf8949210700",
+   "type": "89e0aa7a-3798-4879-8dce-d37d1450c5e4",
    "pos": [
     0,
     750
@@ -149,25 +571,48 @@
    "order": 0,
    "mode": 0,
    "properties": {},
-   "title": "Texture Tatami",
-   "inputs": [],
+   "title": "Chaîne Tatami (détails)",
+   "inputs": [
+    {
+     "name": "in_0",
+     "type": "CONDITIONING",
+     "link": 1209
+    },
+    {
+     "name": "in_1",
+     "type": "CONDITIONING",
+     "link": 1206
+    },
+    {
+     "name": "in_2",
+     "type": "LATENT",
+     "link": 1208
+    }
+   ],
    "outputs": [
     {
      "name": "out_0",
-     "type": "IMAGE",
+     "type": "CLIP",
      "links": [
-      1221
+      1203
      ]
     },
     {
      "name": "out_1",
      "type": "IMAGE",
      "links": [
-      1222
+      1221
      ]
     },
     {
      "name": "out_2",
+     "type": "IMAGE",
+     "links": [
+      1222
+     ]
+    },
+    {
+     "name": "out_3",
      "type": "IMAGE",
      "links": [
       1223
@@ -175,57 +620,45 @@
     }
    ],
    "widgets_values": []
-  },
-  {
-   "id": 3003,
-   "type": "ef809958-40e3-4870-88ef-1b5c327d67ce",
-   "pos": [
-    2760,
-    0
-   ],
-   "size": [
-    320,
-    140
-   ],
-   "flags": {},
-   "order": 0,
-   "mode": 0,
-   "properties": {},
-   "title": "Dépliage et pose (comfyui-glb-uv)",
-   "inputs": [
-    {
-     "name": "in_0",
-     "type": "IMAGE",
-     "link": 1221
-    },
-    {
-     "name": "in_1",
-     "type": "IMAGE",
-     "link": 1222
-    },
-    {
-     "name": "in_2",
-     "type": "IMAGE",
-     "link": 1223
-    }
-   ],
-   "outputs": [],
-   "widgets_values": []
   }
  ],
  "links": [
   [
-   11,
+   3,
    3001,
    0,
+   5,
+   0,
+   "CLIP"
+  ],
+  [
+   5,
+   5,
+   0,
+   3001,
+   0,
+   "STRING"
+  ],
+  [
+   6,
+   3001,
+   1,
+   7,
+   0,
+   "FILE_3D_GLB"
+  ],
+  [
+   11,
+   5,
+   1,
    12,
    0,
    "STRING"
   ],
   [
    12,
-   3001,
-   1,
+   5,
+   0,
    12,
    1,
    "STRING"
@@ -239,28 +672,84 @@
    "STRING"
   ],
   [
-   1221,
+   1209,
+   1115,
+   0,
    3002,
    0,
-   3003,
+   "CONDITIONING"
+  ],
+  [
+   1206,
+   1115,
    0,
+   3002,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   1208,
+   1115,
+   1,
+   3002,
+   2,
+   "LATENT"
+  ],
+  [
+   1203,
+   3002,
+   0,
+   1115,
+   0,
+   "CLIP"
+  ],
+  [
+   1219,
+   2001,
+   0,
+   2002,
+   0,
+   "STRING"
+  ],
+  [
+   1220,
+   2002,
+   0,
+   2003,
+   0,
+   "STRING"
+  ],
+  [
+   1221,
+   3002,
+   1,
+   2003,
+   1,
    "IMAGE"
   ],
   [
    1222,
    3002,
-   1,
-   3003,
-   1,
+   2,
+   2003,
+   2,
    "IMAGE"
   ],
   [
    1223,
    3002,
-   2,
-   3003,
-   2,
+   3,
+   2003,
+   3,
    "IMAGE"
+  ],
+  [
+   1224,
+   2001,
+   0,
+   2005,
+   0,
+   "STRING"
   ]
  ],
  "groups": [
@@ -312,16 +801,16 @@
  "definitions": {
   "subgraphs": [
    {
-    "id": "0b6057f4-5afd-46f6-9cef-0a7767239038",
+    "id": "16926af2-1bdb-4ddf-aebf-8dc141fa6a98",
     "version": 1,
     "state": {
      "lastGroupId": 0,
-     "lastNodeId": 7,
-     "lastLinkId": 1228
+     "lastNodeId": 6,
+     "lastLinkId": 1229
     },
     "revision": 0,
     "config": {},
-    "name": "Génération Dust",
+    "name": "Détails Dust (CLIP + exécution)",
     "inputNode": {
      "id": -10,
      "bounding": [
@@ -340,14 +829,28 @@
       48
      ]
     },
-    "inputs": [],
-    "outputs": [
+    "inputs": [
      {
-      "id": "7b49a67e-9afd-4989-9873-2de4867be127",
-      "name": "out_0",
+      "id": "24de932a-2f18-4f0b-a40a-6458838dcd28",
+      "name": "in_0",
       "type": "STRING",
       "linkIds": [
        1226
+      ],
+      "localized_name": "in_0",
+      "pos": [
+       0,
+       24
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "id": "c5ca37fd-5094-496e-a9d9-fb5a563cca8f",
+      "name": "out_0",
+      "type": "CLIP",
+      "linkIds": [
+       1227
       ],
       "localized_name": "out_0",
       "pos": [
@@ -356,11 +859,11 @@
       ]
      },
      {
-      "id": "42d406ce-9e0b-4933-8098-e403de9aa7b3",
+      "id": "6fbb16d2-9b5c-4954-aa6c-92fa775319d6",
       "name": "out_1",
-      "type": "STRING",
+      "type": "FILE_3D_GLB",
       "linkIds": [
-       1227
+       1228
       ],
       "localized_name": "out_1",
       "pos": [
@@ -369,11 +872,11 @@
       ]
      },
      {
-      "id": "c27bc15b-0a73-4cce-afbc-cc13abb527f5",
+      "id": "78b2a6c0-53f7-4bca-9f25-21c1c0dcdb5f",
       "name": "out_2",
       "type": "STRING",
       "linkIds": [
-       1228
+       1229
       ],
       "localized_name": "out_2",
       "pos": [
@@ -459,138 +962,6 @@
        "clip_name": "dust-research-v1-9b_int8_convrot.safetensors",
        "type": "stable_diffusion",
        "device": "default"
-      }
-     },
-     {
-      "id": 5,
-      "type": "DustGenerateText",
-      "pos": [
-       940,
-       0
-      ],
-      "size": [
-       360,
-       410
-      ],
-      "flags": {},
-      "order": 3,
-      "mode": 0,
-      "properties": {
-       "Node name for S&R": "DustGenerateText",
-       "cnr_id": "sandflow-dust"
-      },
-      "inputs": [
-       {
-        "localized_name": "clip",
-        "name": "clip",
-        "type": "CLIP",
-        "link": 3
-       },
-       {
-        "localized_name": "form",
-        "name": "form",
-        "type": "COMBO",
-        "widget": {
-         "name": "form"
-        },
-        "link": null
-       },
-       {
-        "localized_name": "joints",
-        "name": "joints",
-        "type": "BOOLEAN",
-        "widget": {
-         "name": "joints"
-        },
-        "link": null
-       },
-       {
-        "localized_name": "max_tokens",
-        "name": "max_tokens",
-        "type": "INT",
-        "widget": {
-         "name": "max_tokens"
-        },
-        "link": null
-       },
-       {
-        "localized_name": "text",
-        "name": "text",
-        "type": "STRING",
-        "widget": {
-         "name": "text"
-        },
-        "link": null
-       },
-       {
-        "localized_name": "temperature",
-        "name": "temperature",
-        "shape": 7,
-        "type": "FLOAT",
-        "widget": {
-         "name": "temperature"
-        },
-        "link": null
-       },
-       {
-        "localized_name": "seed",
-        "name": "seed",
-        "shape": 7,
-        "type": "INT",
-        "widget": {
-         "name": "seed"
-        },
-        "link": null
-       },
-       {
-        "localized_name": "largest_dimension",
-        "name": "largest_dimension",
-        "shape": 7,
-        "type": "INT",
-        "widget": {
-         "name": "largest_dimension"
-        },
-        "link": null
-       }
-      ],
-      "outputs": [
-       {
-        "localized_name": "program",
-        "name": "program",
-        "type": "STRING",
-        "links": [
-         5,
-         12
-        ]
-       },
-       {
-        "localized_name": "receipt",
-        "name": "receipt",
-        "type": "STRING",
-        "links": [
-         11
-        ]
-       }
-      ],
-      "widgets_values": [
-       "parts",
-       false,
-       32768,
-       "A ceramic teapot with a round body, a curved spout, a loop handle and a lid with a knob.",
-       0,
-       0,
-       "fixed",
-       0
-      ],
-      "widgets_values_named": {
-       "form": "parts",
-       "joints": false,
-       "max_tokens": 32768,
-       "text": "A white ceramic teapot with a round body, a curved spout, a loop handle and a lid with a knob.",
-       "temperature": 0,
-       "seed": 0,
-       "control_after_generate": "fixed",
-       "largest_dimension": 0
       }
      },
      {
@@ -727,106 +1098,36 @@
        "memory_mb": 6144,
        "fail_on_error": true
       }
-     },
-     {
-      "id": 7,
-      "type": "SaveGLB",
-      "pos": [
-       2160,
-       0
-      ],
-      "size": [
-       440,
-       480
-      ],
-      "flags": {},
-      "order": 5,
-      "mode": 0,
-      "properties": {
-       "Node name for S&R": "SaveGLB",
-       "cnr_id": "comfy-core"
-      },
-      "inputs": [
-       {
-        "localized_name": "mesh",
-        "name": "mesh",
-        "type": "MESH,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_FBX,FILE_3D_STL,FILE_3D_USDZ,FILE_3D_PLY,FILE_3D_SPLAT,FILE_3D_SPZ,FILE_3D_KSPLAT,FILE_3D_SPLAT_ANY,FILE_3D_POINT_CLOUD_ANY,FILE_3D",
-        "link": 6
-       },
-       {
-        "localized_name": "filename_prefix",
-        "name": "filename_prefix",
-        "type": "STRING",
-        "widget": {
-         "name": "filename_prefix"
-        },
-        "link": null
-       },
-       {
-        "localized_name": "image",
-        "name": "image",
-        "type": "PREVIEW_3D",
-        "widget": {
-         "name": "image"
-        },
-        "link": null
-       }
-      ],
-      "outputs": [],
-      "widgets_values": [
-       "3d/dust",
-       ""
-      ],
-      "widgets_values_named": {
-       "filename_prefix": "3d/dust",
-       "image": ""
-      }
      }
     ],
     "groups": [],
     "links": [
      {
-      "id": 3,
-      "origin_id": 4,
-      "origin_slot": 0,
-      "target_id": 5,
-      "target_slot": 0,
-      "type": "CLIP"
-     },
-     {
-      "id": 5,
-      "origin_id": 5,
+      "id": 1226,
+      "origin_id": -10,
       "origin_slot": 0,
       "target_id": 6,
       "target_slot": 0,
       "type": "STRING"
      },
      {
-      "id": 6,
-      "origin_id": 6,
-      "origin_slot": 0,
-      "target_id": 7,
-      "target_slot": 0,
-      "type": "FILE_3D_GLB"
-     },
-     {
-      "id": 1226,
-      "origin_id": 5,
-      "origin_slot": 1,
-      "target_id": -20,
-      "target_slot": 0,
-      "type": "STRING"
-     },
-     {
       "id": 1227,
-      "origin_id": 5,
+      "origin_id": 4,
       "origin_slot": 0,
       "target_id": -20,
-      "target_slot": 1,
-      "type": "STRING"
+      "target_slot": 0,
+      "type": "CLIP"
      },
      {
       "id": 1228,
+      "origin_id": 6,
+      "origin_slot": 0,
+      "target_id": -20,
+      "target_slot": 1,
+      "type": "FILE_3D_GLB"
+     },
+     {
+      "id": 1229,
       "origin_id": 6,
       "origin_slot": 1,
       "target_id": -20,
@@ -837,16 +1138,16 @@
     "extra": {}
    },
    {
-    "id": "dca1ac21-50be-4a45-b6fd-bf8949210700",
+    "id": "89e0aa7a-3798-4879-8dce-d37d1450c5e4",
     "version": 1,
     "state": {
      "lastGroupId": 0,
      "lastNodeId": 1125,
-     "lastLinkId": 1231
+     "lastLinkId": 1236
     },
     "revision": 0,
     "config": {},
-    "name": "Texture Tatami",
+    "name": "Chaîne Tatami (détails)",
     "inputNode": {
      "id": -10,
      "bounding": [
@@ -865,14 +1166,54 @@
       48
      ]
     },
-    "inputs": [],
+    "inputs": [
+     {
+      "id": "76c5ee91-ab30-4b82-b93a-2b69db874bad",
+      "name": "in_0",
+      "type": "CONDITIONING",
+      "linkIds": [
+       1230
+      ],
+      "localized_name": "in_0",
+      "pos": [
+       0,
+       24
+      ]
+     },
+     {
+      "id": "3a3716d3-657c-48cd-a0b4-76437aa0ccf0",
+      "name": "in_1",
+      "type": "CONDITIONING",
+      "linkIds": [
+       1231
+      ],
+      "localized_name": "in_1",
+      "pos": [
+       0,
+       44
+      ]
+     },
+     {
+      "id": "51f5eec9-9e7b-4fc9-bcc0-fdbee0534709",
+      "name": "in_2",
+      "type": "LATENT",
+      "linkIds": [
+       1232
+      ],
+      "localized_name": "in_2",
+      "pos": [
+       0,
+       64
+      ]
+     }
+    ],
     "outputs": [
      {
-      "id": "569a9ff0-9dc3-4e77-8ba5-533da11b1c04",
+      "id": "4bd05829-ac9d-4461-9d2f-714d902bd4b2",
       "name": "out_0",
-      "type": "IMAGE",
+      "type": "CLIP",
       "linkIds": [
-       1229
+       1233
       ],
       "localized_name": "out_0",
       "pos": [
@@ -881,11 +1222,11 @@
       ]
      },
      {
-      "id": "1456a778-1cca-4f12-93f5-023ba3578315",
+      "id": "9a137458-9967-4b94-86a5-dca29278a65e",
       "name": "out_1",
       "type": "IMAGE",
       "linkIds": [
-       1230
+       1234
       ],
       "localized_name": "out_1",
       "pos": [
@@ -894,16 +1235,29 @@
       ]
      },
      {
-      "id": "f3ae7fc5-ebac-4218-a708-e04cc8c441fd",
+      "id": "68f2aa73-ea3d-41d3-8c4d-00df430ff044",
       "name": "out_2",
       "type": "IMAGE",
       "linkIds": [
-       1231
+       1235
       ],
       "localized_name": "out_2",
       "pos": [
        0,
        64
+      ]
+     },
+     {
+      "id": "31801aae-e7ac-47d9-b808-e3776a651259",
+      "name": "out_3",
+      "type": "IMAGE",
+      "linkIds": [
+       1236
+      ],
+      "localized_name": "out_3",
+      "pos": [
+       0,
+       84
       ]
      }
     ],
@@ -3015,78 +3369,6 @@
       }
      },
      {
-      "id": 1115,
-      "type": "MiniMaxH3ImageConditioning",
-      "pos": [
-       987.7118518062796,
-       969.7477170193548
-      ],
-      "size": [
-       310.28429167769445,
-       243.83681359734908
-      ],
-      "flags": {},
-      "order": 19,
-      "mode": 0,
-      "properties": {
-       "Node name for S&R": "MiniMaxH3ImageConditioning",
-       "widgetHeights": {
-        "prompt": 110
-       }
-      },
-      "inputs": [
-       {
-        "name": "clip",
-        "type": "CLIP",
-        "link": 1203
-       },
-       {
-        "name": "vae",
-        "shape": 7,
-        "type": "VAE",
-        "link": null
-       },
-       {
-        "name": "images",
-        "type": "COMFY_AUTOGROW_V3",
-        "link": null
-       },
-       {
-        "name": "images.image_0",
-        "shape": 7,
-        "type": "IMAGE",
-        "link": null
-       }
-      ],
-      "outputs": [
-       {
-        "name": "positive",
-        "type": "CONDITIONING",
-        "links": [
-         1206,
-         1209
-        ]
-       },
-       {
-        "name": "LATENT",
-        "type": "LATENT",
-        "links": [
-         1208
-        ]
-       }
-      ],
-      "widgets_values": [
-       "Seamless tileable texture, flat top-down orthographic view of blue and white Chinese porcelain glaze, hand-painted cobalt blue floral motifs on white ceramic, subtle raised relief, glossy, even soft lighting, no vignette, no perspective, photorealistic.",
-       2048,
-       2048
-      ],
-      "widgets_values_named": {
-       "prompt": "Seamless tileable texture, flat top-down orthographic view of a lush tropical forest floor completely covered in dense low vegetation with no bare ground showing, short tufts of fine grass, small fern fronds 10 to 25 cm long with finely divided leaflets and broad glossy tropical leaves 5 to 20 cm across in rounded, heart-shaped and split forms, all overlapping at different angles over cushions of velvety moss, in deep emerald, bright lime and dark bluish green with yellow-green new growth, with visible leaf veins, a few fallen brown leaves and thin twigs caught between the plants, small clusters of tiny mushrooms 1 to 3 cm across with pale cream and tan caps poking through the moss, fine water droplets on some leaves and deep dark shadowed gaps between the foliage, even soft lighting, no vignette, no perspective, photorealistic, highly detailed.",
-       "width": 2048,
-       "height": 2048
-      }
-     },
-     {
       "id": 1116,
       "type": "SeamlessTiling",
       "pos": [
@@ -3975,14 +4257,6 @@
       "type": "MODEL"
      },
      {
-      "id": 1209,
-      "origin_id": 1115,
-      "origin_slot": 0,
-      "target_id": 1119,
-      "target_slot": 0,
-      "type": "CONDITIONING"
-     },
-     {
       "id": 1210,
       "origin_id": 1120,
       "origin_slot": 0,
@@ -4039,28 +4313,12 @@
       "type": "IMAGE"
      },
      {
-      "id": 1206,
-      "origin_id": 1115,
-      "origin_slot": 0,
-      "target_id": 1117,
-      "target_slot": 1,
-      "type": "CONDITIONING"
-     },
-     {
       "id": 1207,
       "origin_id": 1119,
       "origin_slot": 0,
       "target_id": 1117,
       "target_slot": 2,
       "type": "CONDITIONING"
-     },
-     {
-      "id": 1208,
-      "origin_id": 1115,
-      "origin_slot": 1,
-      "target_id": 1117,
-      "target_slot": 3,
-      "type": "LATENT"
      },
      {
       "id": 1178,
@@ -4103,14 +4361,6 @@
       "type": "IMAGE"
      },
      {
-      "id": 1203,
-      "origin_id": 1114,
-      "origin_slot": 0,
-      "target_id": 1115,
-      "target_slot": 0,
-      "type": "CLIP"
-     },
-     {
       "id": 1215,
       "origin_id": 1124,
       "origin_slot": 0,
@@ -4119,311 +4369,58 @@
       "type": "IMAGE"
      },
      {
-      "id": 1229,
-      "origin_id": 1067,
-      "origin_slot": 0,
-      "target_id": -20,
-      "target_slot": 0,
-      "type": "IMAGE"
-     },
-     {
       "id": 1230,
-      "origin_id": 1090,
+      "origin_id": -10,
       "origin_slot": 0,
-      "target_id": -20,
-      "target_slot": 1,
-      "type": "IMAGE"
+      "target_id": 1119,
+      "target_slot": 0,
+      "type": "CONDITIONING"
      },
      {
       "id": 1231,
-      "origin_id": 1103,
-      "origin_slot": 0,
-      "target_id": -20,
-      "target_slot": 2,
-      "type": "IMAGE"
-     }
-    ],
-    "extra": {}
-   },
-   {
-    "id": "ef809958-40e3-4870-88ef-1b5c327d67ce",
-    "version": 1,
-    "state": {
-     "lastGroupId": 0,
-     "lastNodeId": 2005,
-     "lastLinkId": 1234
-    },
-    "revision": 0,
-    "config": {},
-    "name": "Dépliage et pose (comfyui-glb-uv)",
-    "inputNode": {
-     "id": -10,
-     "bounding": [
-      0,
-      0,
-      128,
-      108
-     ]
-    },
-    "outputNode": {
-     "id": -20,
-     "bounding": [
-      400,
-      0,
-      128,
-      48
-     ]
-    },
-    "inputs": [
-     {
-      "id": "47b691a7-b1ef-4a77-96fc-8da4dfeb8811",
-      "name": "in_0",
-      "type": "IMAGE",
-      "linkIds": [
-       1232
-      ],
-      "localized_name": "in_0",
-      "pos": [
-       0,
-       24
-      ]
-     },
-     {
-      "id": "a091aabc-cea1-499e-8025-24b37060b0d4",
-      "name": "in_1",
-      "type": "IMAGE",
-      "linkIds": [
-       1233
-      ],
-      "localized_name": "in_1",
-      "pos": [
-       0,
-       44
-      ]
-     },
-     {
-      "id": "a416368a-8de8-4b31-84c1-9a3e540eb153",
-      "name": "in_2",
-      "type": "IMAGE",
-      "linkIds": [
-       1234
-      ],
-      "localized_name": "in_2",
-      "pos": [
-       0,
-       64
-      ]
-     }
-    ],
-    "outputs": [],
-    "widgets": [],
-    "nodes": [
-     {
-      "id": 2001,
-      "type": "GLBLoad",
-      "pos": [
-       2760,
-       0
-      ],
-      "size": [
-       320,
-       120
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "title": "GLB Load (sortie SaveGLB, chemin relatif)",
-      "inputs": [],
-      "outputs": [
-       {
-        "name": "STRING",
-        "type": "STRING",
-        "links": [
-         1219,
-         1224
-        ]
-       }
-      ],
-      "properties": {
-       "Node name for S&R": "GLBLoad"
-      },
-      "widgets_values": [
-       "3d/dust_00001_.glb"
-      ]
-     },
-     {
-      "id": 2002,
-      "type": "GLBUnwrapParts",
-      "pos": [
-       3100,
-       0
-      ],
-      "size": [
-       320,
-       120
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "title": "GLB Unwrap Parts",
-      "inputs": [
-       {
-        "name": "glb_path",
-        "type": "STRING",
-        "link": 1219
-       }
-      ],
-      "outputs": [
-       {
-        "name": "STRING",
-        "type": "STRING",
-        "links": [
-         1220
-        ]
-       }
-      ],
-      "properties": {
-       "Node name for S&R": "GLBUnwrapParts"
-      },
-      "widgets_values": [
-       "unwrapped"
-      ]
-     },
-     {
-      "id": 2003,
-      "type": "GLBApplyPBRMaps",
-      "pos": [
-       3440,
-       0
-      ],
-      "size": [
-       320,
-       120
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "title": "GLB Apply PBR Maps",
-      "inputs": [
-       {
-        "name": "glb_path",
-        "type": "STRING",
-        "link": 1220
-       },
-       {
-        "name": "basecolor",
-        "type": "IMAGE",
-        "link": 1221
-       },
-       {
-        "name": "normal",
-        "type": "IMAGE",
-        "link": 1222
-       },
-       {
-        "name": "roughness",
-        "type": "IMAGE",
-        "link": 1223
-       }
-      ],
-      "outputs": [
-       {
-        "name": "STRING",
-        "type": "STRING",
-        "links": []
-       }
-      ],
-      "properties": {
-       "Node name for S&R": "GLBApplyPBRMaps"
-      },
-      "widgets_values": [
-       "textured"
-      ]
-     },
-     {
-      "id": 2005,
-      "type": "GLBNameParts",
-      "pos": [
-       3100,
-       260
-      ],
-      "size": [
-       320,
-       100
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 4,
-      "title": "GLB Name Parts (LLM optionnel, désactivé)",
-      "inputs": [
-       {
-        "name": "glb_path",
-        "type": "STRING",
-        "link": 1224
-       }
-      ],
-      "outputs": [
-       {
-        "name": "STRING",
-        "type": "STRING",
-        "links": []
-       }
-      ],
-      "properties": {
-       "Node name for S&R": "GLBNameParts"
-      },
-      "widgets_values": [
-       false
-      ]
-     }
-    ],
-    "groups": [],
-    "links": [
-     {
-      "id": 1219,
-      "origin_id": 2001,
-      "origin_slot": 0,
-      "target_id": 2002,
-      "target_slot": 0,
-      "type": "STRING"
-     },
-     {
-      "id": 1220,
-      "origin_id": 2002,
-      "origin_slot": 0,
-      "target_id": 2003,
-      "target_slot": 0,
-      "type": "STRING"
-     },
-     {
-      "id": 1224,
-      "origin_id": 2001,
-      "origin_slot": 0,
-      "target_id": 2005,
-      "target_slot": 0,
-      "type": "STRING"
+      "origin_id": -10,
+      "origin_slot": 1,
+      "target_id": 1117,
+      "target_slot": 1,
+      "type": "CONDITIONING"
      },
      {
       "id": 1232,
       "origin_id": -10,
+      "origin_slot": 2,
+      "target_id": 1117,
+      "target_slot": 3,
+      "type": "LATENT"
+     },
+     {
+      "id": 1233,
+      "origin_id": 1114,
       "origin_slot": 0,
-      "target_id": 2003,
+      "target_id": -20,
+      "target_slot": 0,
+      "type": "CLIP"
+     },
+     {
+      "id": 1234,
+      "origin_id": 1067,
+      "origin_slot": 0,
+      "target_id": -20,
       "target_slot": 1,
       "type": "IMAGE"
      },
      {
-      "id": 1233,
-      "origin_id": -10,
-      "origin_slot": 1,
-      "target_id": 2003,
+      "id": 1235,
+      "origin_id": 1090,
+      "origin_slot": 0,
+      "target_id": -20,
       "target_slot": 2,
       "type": "IMAGE"
      },
      {
-      "id": 1234,
-      "origin_id": -10,
-      "origin_slot": 2,
-      "target_id": 2003,
+      "id": 1236,
+      "origin_id": 1103,
+      "origin_slot": 0,
+      "target_id": -20,
       "target_slot": 3,
       "type": "IMAGE"
      }
