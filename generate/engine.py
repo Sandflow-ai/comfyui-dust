@@ -68,6 +68,15 @@ def fed_token_ids(clip, tokens):
     return ids
 
 
+def decode_exactly(tokenizer, ids):
+    """The text of the tokens, spaces untouched. ComfyUI 0.50's own tokenizer never cleans them up and has no
+    such option; the transformers one of earlier versions has to be told."""
+    try:
+        return tokenizer.decode(ids, skip_special_tokens=True, clean_up_tokenization_spaces=False)
+    except TypeError:
+        return tokenizer.decode(ids, skip_special_tokens=True)
+
+
 def generate(clip, tokens, text, head, max_tokens=MAX_TOKENS, capture=False, *, temperature=0.0, seed=0):
     """Decode up to `max_tokens` with the checkpoint's stop tokens -> (program, receipt)."""
     from comfy.text_encoders.token_stream import stream_generated_tokens
@@ -91,7 +100,7 @@ def generate(clip, tokens, text, head, max_tokens=MAX_TOKENS, capture=False, *, 
     ids = [int(token) for token in ids]
     finish = "stop" if ids and ids[-1] in stops else "length"
     body = ids[:-1] if finish == "stop" else ids
-    program = tokenizer.decode(body, skip_special_tokens=True, clean_up_tokenization_spaces=False)
+    program = decode_exactly(tokenizer, body)
     prefill = (first[0] if first else end) - start
     decode = end - (first[0] if first else end)
     fed = fed_token_ids(clip, tokens)
