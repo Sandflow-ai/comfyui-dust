@@ -1,9 +1,10 @@
-"""Render a GLB to a transparent-background PNG in the executor environment (Python 3.13, bpy). Fixed script.
+"""Render a GLB to transparent-background PNGs in the executor environment (Python 3.13, bpy). Fixed script.
 
     python -I render_worker.py <work_dir>
 
-Reads <work_dir>/request.json ({"size": int, "limits": {...}}) and <work_dir>/mesh.glb. Writes
-<work_dir>/render.png and <work_dir>/result.json ({"status": "OK" | "ERR_RENDER", "error": ...}).
+Reads <work_dir>/request.json ({"size": int, "views": [[azimuth, elevation], ...], "limits": {...}},
+angles in degrees) and <work_dir>/mesh.glb. Writes one <work_dir>/render_<i>.png per view and
+<work_dir>/result.json ({"status": "OK" | "ERR_RENDER", "error": ..., "parts": measure.describe()}).
 Runs in the same confined process as the program worker (sandbox.py), so a GLB that makes bpy fail
 ends the process, never ComfyUI.
 """
@@ -18,13 +19,12 @@ sys.path.insert(0, str(HERE))  # -I leaves the script's directory off sys.path.
 
 import worker  # noqa: E402  (apply_limits, pin_cpus: the same confinement as the program worker)
 
-AZIMUTH = math.radians(45)    # three-quarters view
-ELEVATION = math.radians(30)  # from above
 FOV_HALF = math.radians(20)   # 50 mm lens on a 36 mm sensor
 MARGIN = 1.15                 # room around the object, so it does not touch the frame edges
 SAMPLES = 64
 AMBIENT = 0.6
 SUN_ENERGY = 2.5
+SUN_OFFSET = -10              # degrees from the camera's azimuth, so that every view is lit from its front
 
 
 def mesh_objects():
@@ -42,22 +42,16 @@ def bounds(objects):
     return low, high
 
 
-def add_camera(center, radius):
+def add_camera():
     import bpy
-    from mathutils import Vector
 
-    direction = Vector((math.sin(AZIMUTH) * math.cos(ELEVATION),
-                        -math.cos(AZIMUTH) * math.cos(ELEVATION),
-                        math.sin(ELEVATION)))
-    distance = radius * MARGIN / math.sin(FOV_HALF)
     camera_data = bpy.data.cameras.new("render_camera")
     camera_data.lens = 50.0
     camera_data.sensor_width = 36.0
     camera = bpy.data.objects.new("render_camera", camera_data)
-    camera.location = center + direction * distance
-    camera.rotation_euler = (center - camera.location).to_track_quat("-Z", "Y").to_euler()
     bpy.context.scene.collection.objects.link(camera)
     bpy.context.scene.camera = camera
+    return camera
 
 
 def add_light(center, radius):
@@ -68,8 +62,19 @@ def add_light(center, radius):
     light_data.energy = SUN_ENERGY
     light = bpy.data.objects.new("render_sun", light_data)
     light.location = center + Vector((radius, -radius, 2 * radius))
-    light.rotation_euler = (math.radians(50), 0.0, math.radians(35))
     bpy.context.scene.collection.objects.link(light)
+    return light
+
+
+def aim(camera, light, center, radius, azimuth, elevation):
+    """Point the camera at the object. Azimuth 0 looks at its front (from -Y), 90 at its right side (from +X)."""
+    from mathutils import Vector
+
+    around, above = math.radians(azimuth), math.radians(elevation)
+    direction = Vector((math.sin(around) * math.cos(above), -math.cos(around) * math.cos(above), math.sin(above)))
+    camera.location = center + direction * radius * MARGIN / math.sin(FOV_HALF)
+    camera.rotation_euler = (center - camera.location).to_track_quat("-Z", "Y").to_euler()
+    light.rotation_euler = (math.radians(50), 0.0, math.radians(azimuth + SUN_OFFSET))
 
 
 def set_fill_world():
@@ -85,7 +90,7 @@ def set_fill_world():
     bpy.context.scene.world = world
 
 
-def configure(size, output):
+def configure(size):
     import bpy
 
     scene = bpy.context.scene
@@ -99,11 +104,11 @@ def configure(size, output):
     scene.render.image_settings.color_mode = "RGBA"
     scene.render.film_transparent = True
     scene.view_settings.view_transform = "Standard"
-    scene.render.filepath = str(output)
 
 
-def render(work, size):
+def render(work, size, views):
     import bpy
+    import measure  # after bpy, which brings mathutils
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(work / "mesh.glb"))
@@ -114,10 +119,17 @@ def render(work, size):
     center = (low + high) / 2
     radius = max((high - low).length / 2, 1e-6)
     set_fill_world()
-    add_light(center, radius)
-    add_camera(center, radius)
-    configure(size, work / "render.png")
-    bpy.ops.render.render(write_still=True)
+    light, camera = add_light(center, radius), add_camera()
+    configure(size)
+    for i, (azimuth, elevation) in enumerate(views):
+        aim(camera, light, center, radius, azimuth, elevation)
+        bpy.context.scene.render.filepath = str(work / f"render_{i}.png")
+        bpy.ops.render.render(write_still=True)
+    try:
+        return measure.describe(objects)
+    except Exception as error:  # noqa: BLE001  (the pictures are good without the measures)
+        traceback.print_exc()
+        return f"not measured: {type(error).__name__}: {error}"
 
 
 def write_result(work, row):
@@ -126,19 +138,19 @@ def write_result(work, row):
 
 def main(work):
     request = json.loads((work / "request.json").read_text(encoding="utf-8"))
-    size = int(request["size"])
+    size, views = int(request["size"]), request["views"]
     worker.pin_cpus(request["limits"].get("cpus"))
     worker.apply_limits(request["limits"])  # before bpy is imported, as in the program worker
     try:
-        render(work, size)
+        parts = render(work, size, views)
     except Exception as error:  # noqa: BLE001  (reported to the node, with the traceback in the log)
         traceback.print_exc()
         write_result(work, {"status": "ERR_RENDER", "error": f"{type(error).__name__}: {error}"})
         return 1
-    if not (work / "render.png").exists():
+    if not all((work / f"render_{i}.png").exists() for i in range(len(views))):
         write_result(work, {"status": "ERR_RENDER", "error": "Blender wrote no image"})
         return 1
-    write_result(work, {"status": "OK"})
+    write_result(work, {"status": "OK", "parts": parts})
     return 0
 
 
