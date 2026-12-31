@@ -1,23 +1,92 @@
 {
   "2": {
     "inputs": {
-      "value": "An acoustic guitar resting on a floor stand.\n\nGuitar\n\nA light orange wooden figure-eight body with a round sound hole, a dark bridge and a long dark neck with frets, a headstock with six golden tuning pegs, held upright by a small black metal stand.\n\nSimple low poly stylized shapes with bright flat colours, 1 m tall."
+      "value": "a light orange acoustic guitar with a round sound hole and a long dark neck, on a small black floor stand, 1 m tall"
     },
     "class_type": "PrimitiveStringMultiline",
     "_meta": {
-      "title": "Your request"
+      "title": "Your idea",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
   "3": {
+    "inputs": {
+      "value": "You turn a user's idea for a 3D object into a description for Dust, a model that builds the object as a 3D program.\n\nRules:\n- English only, whatever the language of the idea.\n- One object only: the main object of the idea. No scene, background, ground, lighting or camera.\n- Describe shapes: the main parts, their forms, their proportions and how they connect.\n- Colours and materials are fine. No textures, patterns, printed text or logos.\n- Keep every detail the user asked for. Invent only what makes the shape concrete.\n\nOutput exactly four short blocks, separated by one blank line, without labels:\n1. Purpose: one line, what the object is for.\n2. Name: one to three words.\n3. Shape: one or two sentences on the parts and their shapes.\n4. Style: one sentence on the overall look, proportions and colours.\n\nOutput only these four blocks: no title, no Markdown, no comment.\n\nExample. Idea: \"a cute teapot\". Output:\nA teapot for brewing tea\n\nTeapot\n\nA round bellied body with a domed lid and knob, a long curved spout on one side and a looped handle on the other.\n\nChunky rounded forms, simplified proportions and bright flat colours give it a toy-like appearance."
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "Rewrite instructions (system prompt)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "4": {
+    "inputs": {
+      "clip_name": "gemma4_e2b_it_int8_convrot.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load LLM (Load CLIP)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "5": {
+    "inputs": {
+      "prompt": [
+        "2",
+        0
+      ],
+      "max_length": 512,
+      "sampling_mode": "off",
+      "thinking": false,
+      "use_default_template": true,
+      "mtp": "auto",
+      "clip": [
+        "4",
+        0
+      ],
+      "system_prompt": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "TextGenerateV2",
+    "_meta": {
+      "title": "Rewrite the idea (Generate Text)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "6": {
+    "inputs": {
+      "source": [
+        "5",
+        0
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "Rewritten prompt",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "7": {
     "inputs": {
       "value": "You correct small Python programs that build 3D objects with the sand3d library. Another model wrote the program without ever seeing the result. You see it: four pictures (front, right side, back, three-quarters), the program, and the measures of each part.\n\nAxes, in millimetres: z is up. The FRONT of the object is towards -y, its back towards +y. +x is on the right of the front picture. In the right side picture the front of the object is on the left.\n\nHow to work:\n1. Look at the pictures first, and compare them with the request. Is each part there, with the right outline, size, place and colour? Find the two or three worst faults, the ones anyone sees at first glance: a wrong outline, a part that hides or pierces another, floats or is swallowed, something missing, something nobody asked for (a ground, scenery: take it out of the assembly). Gaps of a few millimetres do not matter.\n2. Correct them. Give a wrong outline a new shape. To move a part, use the measures: find the bounds it must reach on the three axes, x, y and z, from those of its neighbours, then change its placement by the difference with its present bounds. A detail on the face has its front y smaller than the front y of the head; a held object is at the height z of the hands, between them, in front of the body; everything touches its support.\n3. Write only the functions that change, each one complete, under its own name. They are added at the end of the program, and the last definition of a function replaces the earlier ones. The functions you do not write stay as they are. You may add new functions.\n\nRules for the code:\n- Only functions and arguments of the reference below. Imports: sand3d, math, random.\n- The first function of the program returns the finished s3d.assembly. No call at top level, no export, no print.\n- A local variable never has the name of a function of the program. A part given to at, join or group is used up: s3d.copy it first.\n- Keep the parameters of a function when you rewrite it.\n\nAnswer with 2 or 3 short lines, one per fault: what the pictures show, then the correction, with the present and the new bounds x, y, z of a part that moves, then the changed functions in one ```python block.\n\n# sand3d reference\n\n# sand3d\n\n`import sand3d as s3d`; mm, or `units(\"m\")` first. Makers take a name, return the solid; edits return\nit. Edges and faces go by their maker's names (top bottom side rim seam start end cut, tool names,\nplate.top).\n\n1. A placement is a frame plus values. `at` sets the values it is given and keeps the others; `on=`\n   changes the frame, and x, y, z then run along its axes; `transform` moves the whole thing, as a parent\n   would, mirror included.\n2. To repeat, pass a list of frames to `on=`: once per frame, in `at`, `hole` and `pocket`.\n3. A list of objects is worth its elements in verbs such as `join`; pass `*parts` to `blend`.\n4. What a verb uses up no longer exists. `copy` keeps it; always use what `at` returns.\n5. Every solid starts at z = 0, centred in x and y: `box` is the `extrude` of its `rect`; `extrude(both=True)`\n   centres one on its plane. A face's frame starts where the origin projects onto it: a vertical face's, at\n   its foot. A frame's Z is the face's normal; on a face whose normal is ±Z its X is +X, on any other\n   X is Z × normal: on a face looking +X, X is +Y and Y is up. A side, an edge or a corner of a box is\n   named by directions: `bbox(ob, \"+X\")` is the centre of that side of its bounding box, `\"+X-Y\"` the\n   middle of an edge, `\"+X-Y+Z\"` a corner, with the axes of a face looking the first way named, on a part\n   or a group; `at`'s `anchor` takes the same (\"-Z\", \"+Y-Z\"; its words top bottom left right front back\n   are +Z -Z -X +X -Y +Y).\n6. A joint lets a part move on another. Place the part first: `joint` does not move it, it says how it\n   moves — on the part its frame `on` was read on (`ob.face`, `bbox`, `local`, an assembly's anchor; it\n   stays read on it through `.move`, `.turn`, `.offset`), about or along `axis`: a direction (\"+Z\", \"-X\"…)\n   in the space the parent lives in, as in `face`, or \"normal\", `on`'s Z. A pivot given as numbers — a\n   source's joint origin, xyz and rpy — is `local(parent, x, y, z, rx, ry, rz)`, in the parent's own space:\n   `at(child, on=…)` places the child there, `joint` hangs it there. Positive values slide along the axis,\n   or turn by the right hand about it: about +Z, +X turns toward +Y — a door hinged on the -Y edge of a +X\n   face opens outward about \"-Z\". The range contains 0; a joint that follows another takes its range from\n   it. Everything is built at rest, every joint at 0; `pose(child, value)` moves the mechanism. A part with\n   no joint moves with its group; a jointed part moves by its joint, whatever group it is in; `on` is never\n   read on the child itself. Joints may come before or after `group`/`assembly`. `copy` copies a jointed\n   part's joints (it hangs on the same parent); `transform` moves the part with its pivot (a mirror image\n   moves as the image of the motion); `at` refuses it. Two joints on one child compose in order (a screw: a\n   turn, and a slide that follows it with `ratio=pitch / 360`).\n\n## Profiles and outlines\n\nA corner radius too large for its sides (`rect(r=)`, `poly(fillet=)`, `wire(fillet=)`) is\nclamped to the largest that fits and warns with `sand3d.edit.ClampedRadius`;\n`SAND3D_STRICT=1` or `with sand3d.edit.strict():` raises instead. A wire still raises when\na bend would be tighter than `d / 2`. A loft section whose outline crosses itself says where.\nIf the section still has one outline, loft warns and builds it (strict mode raises).\n\n```python\nrect(w, d, r=0, chamfer=0)  # Centred; corners rounded or cut\ncircle(d)  # Centred\nellipse(w, d)  # Centred\nslot(l, d)  # Round-ended slot along X\npolygon(n, d)  # Regular polygon, corner on +X\npoly(pts, fillet=0, chamfer=0)  # Outline through points, arcs, splines\narc(center=(0, 0), r=1, start=0, end=360, *, through=None, to=None)  # Arc from start to end, anticlockwise if end > start: a path, or a poly run\ntangent_arc(to)  # Poly run: arc leaving tangent\nspline(pts, closed=False, tangents=None, loop=False)  # Smooth curve; closed: a profile; loop: a ring path\nsuperellipse(w, d, n=2, taper=0)  # Ellipse (n=2) to box (n=4); taper narrows its +Y side, an egg\nstation(z, w, d, x=0, y=0, n=2, taper=0)  # Loft section at height z; n and taper as superellipse\ntext(s, size, font=None)  # Centred outline\noffset(p, t)  # Grown by t\nstroke(path, t)  # A band t wide along an open path, centred on it: a closed outline\nwrap(*profiles)  # Convex outline round profiles\nmirror(p, flip='x')  # Plus its image, flip negated\n```\n\n## Solids\n\n```python\nextrude(name, profile, h=None, taper=0, twist=0, both=False, h2=None, on=None, until=None)  # Prism up Z (taper > 0 narrows it upward), or until a plane or solid; on a face, by on\nrevolve(name, profile, angle=360)  # X radius, Y height, turned about Z\nsweep(name, profile, path, scale=1, twist=0, frenet=False, *, tip=\"round\", rings=0)  # Profile along a path; scale: end ratio or positive (sx, sy), linearly from one; scale and twist also take laws\nloft(name, *sections, follow=False, loop=False, tip=\"round\", rings=0)  # Through placed sections, capped; loop: a ring\nbody(name, plan, top, bottom, n=2)  # Solid along Y from its views, where they draw it: plan (y, width), side top and bottom (y, z) or numbers; superellipse sections\nwire(name, path, d, closed=None, fillet=0, *, tip=\"round\", rings=0)  # d also takes a diameter law, zero ends rounded; path: (x, y, z) points, a spline, an arc, a helix; fillet rounds the corners of points, d / 2 at least\nhull(name, points)  # Closed convex hull where points are given, no recentering; (x, y, z) or Frame origins; at least 4 distinct non-coplanar points, finite coordinates; unnamed planar faces (read by direction), edges rim\nfield(name, size, density, *, cell, level=0, min_component_cells=3)  # Closed isosurface: density(x,y,z) < level; size=(w,d,h), local coordinates, centred XY, Z=0..h; faces field\nfill(name, container, level, clearance=None)  # Bounded voids below a height or Frame; None: -0.04 mm overlap; 0: exact contact\nbox(name, w, d, h)  # On Z = 0, centred in X and Y\ncylinder(name, d, h)  # Along Z, from Z = 0\ntube(name, d, d_in, h)  # Along Z, from Z = 0\ncone(name, d, h, d2=0)  # Along Z, from Z = 0\nsphere(name, d)  # On Z = 0\nwedge(name, w, d, h, top=0)  # Box narrowed on top\ntorus(name, d, d_wire)  # Ring about Z, on Z = 0\ndome(name, d, h)  # Cap on Z = 0\n```\n\n## Paths and scalar fields\n\n```python\nhelix(d, pitch, h, left=False)  # Coil path up Z\nspiral(d, d2, turns, h=0, left=False)  # Open path about Z, diameter changes geometrically, height linearly\nwaves(wavelength, direction=None, centers=None, sharpness=0, spread=0, decay=None, phase=0, seed=0)  # Factory: bounded scalar/array f(x,y,z), local XY; lengths in program units, angles in degrees\nnoise(x, y, z, seed=0, kind=\"perlin\")  # Dimensionless scalar or broadcast arrays [-1,1]; perlin cells ridged turbulence; independent of displace\n```\n\n`poly` and `spline(points, closed=True)` are planar profiles. `wire` takes 3D points or a path:\n`spline(points)` (open), `spline(points, loop=True)` (closed); build the spline and the wire inside\nthe same `facets(...)` context. More `rings` cannot repair a self-crossing: reduce the diameter or\nsoften the curvature. Sweep and loft caps are `start`/`end`, not `bottom`/`top`.\n\n## Edits\n\n```python\ncut(ob, *tools)  # Subtract tools\njoin(ob, *others)  # Return fused ob, consume others; use the return value. ob's material wins\nintersect(ob, tool)  # Keep the common part\nsplit(ob, frame, keep='above')  # By a frame's plane\ndelete(ob)  # Remove it\ncopy(ob, name=None)  # Copy with joints. A string names a single object. Lists copy in order and accept only a dict to rename parts and joints\nhole(ob, d, on=(0, 0), depth=None, cbore=None, csk=None)  # On frames or points: through, or depth deep\npocket(ob, profile, depth=None, on=None)  # Profile cut in from a face\nmerge(*obs)  # Return one mesh without boolean, consume other inputs; use the return value\nscale(ob, s)  # Solid: s or (sx, sy, sz); group/assembly: one factor s > 0; about its own origin\nfillet(ob, r, edges='all')  # Round named edges\nchamfer(ob, d, edges='all', d2=None, angle=None)  # Bevel named edges\nsoften(ob, r, angle=30)  # Round all sharp edges\nshell(ob, t, open=None)  # Hollow; open named faces, or the flat faces looking \"+Y\", \"-X +X\"\ndent(ob, points, r, depth, *, coords=\"local\")  # Press hollows at points in the mesh's local space; parent: the space the part is in\nblend(ob, *others, r, step=None)  # Fuse others in, creases filled to about radius r on voxels of r / 5; its faces are all blend\ndisplace(ob, amount, size, noise='perlin', octaves=1, seed=0, direction='normal', fade=None, *, faces=None, coords='local', step=None)  # Push the surface out and in by up to amount, features size across: noise callable or perlin cells ridged turbulence; direction normal, radial or \"+Z\"…; fade=(z0, z1) along its own Z\nbend(ob, angle, axis=\"+Y\", toward=\"+Z\", *, step=None)  # Curl along its own axis toward a perpendicular direction; degrees, groups bend together\ntwist(ob, angle, axis=\"+Y\", *, step=None)  # Turn sections about its own axis, right handed; near end fixed, far end turned angle degrees\ntaper(ob, s, axis=\"+Y\")  # Scale across its own axis, from 1 at the near end to ratio s > 0 at the far end\nsmooth(ob, angle=55)  # Shade each descendant mesh by angle; 0 flat, 180 all smooth\nlay(ob, over, reach=None, *, step=None)  # Seat on a surface along own Z, retaining height above own Z=0\n```\n\n## Frames, placement and distributions\n\n`Frame.point(x,y,z)` returns a Vector (no `.origin`, no `.turn`); `Frame.move(x,y,z)` returns a Frame.\n\n```python\nFrame(origin=(0, 0, 0), normal=(0, 0, 1), up=None)  # A place to build on\n.offset(d) .turn(rx=0, ry=0, rz=0) .move(x=0, y=0, z=0) .point(x=0, y=0, z=0)\nFrames(iterable=(), /)  # A list of frames that moves, turns, offsets and jitters as one; what distributors return\nob.face(which)  # Frame of a named face, or furthest along \"+Z\"\nob.edge(which)  # Path along the edges named which, in the space ob is in: the longest run (as long: the one reaching furthest -X, then -Y, -Z), closed if it closes\nbbox(ob, which)  # Frame on its bounding box: a side \"+X\", an edge \"+X-Y\", a corner \"+X-Y+Z\"\nlocal(ob, x=0, y=0, z=0, rx=0, ry=0, rz=0)  # Frame at (x, y, z) of its own space, turned (rx, ry, rz) degrees\nat(ob, x=None, y=None, z=None, rx=None, ry=None, rz=None, on=None, anchor=None, *, scale=None)  # Scale about own origin, then place (anchor read after): set what is given, keep the rest; anchor: \"-Z\", \"+Y-Z\"…\ntransform(ob, x=0, y=0, z=0, rx=0, ry=0, rz=0, mirror=None)  # Move it by, as a parent would; its placement, not its mesh\ngrid(nx, ny=1, px=0, py=0, stagger=False, on=None)  # On a grid\nring(n, r, start=0, angle=360, on=None)  # On a circle\nalong(path, pitch=None, count=None, spin=0, span=(0, 1))  # Along a path\nphyllotaxis(n, d, h=0, angle=137.508, on=None)  # Frames on a disc, or facing out from a cylinder when h > 0\nbranches(length, d, levels=3, children=3, attach=(0.45, 0.9), angle=45, azimuth=137.508, length_ratio=0.55, diameter_ratio=0.55, tip_ratio=0.15, jitter=0, seed=0, on=None, wander=0, droop=0, *, step=None)  # Depth-first axes and leaf-tip frames, straight or smoothly curved\nFrames.jitter(rx=0, ry=0, rz=0, x=0, y=0, z=0, seed=0)  # Random turns and moves along own axes, bounded and bell-shaped\nvary(value, spread, n, seed=0)  # Values within spread of value, most near it\nscatter(n, size, seed=0, surface=False, on=None)  # size: ellipsoid diameters, or a mesh part / list of mesh parts for its surface\nsnap(targets, points, direction=None)  # Target first, probe points/frames second; nearest or ray direction \"-Z\", \"+X\"… or (x,y,z)\ntufts(name, sites, height, width, blades=5, lean=20, direction=None, shape='blade', seed=0)  # One mesh of pointed pieces rooted at Frames in their shared parent space\n```\n\n## Parts, materials, articulation, assembly, export\n\n```python\ngear(name, teeth, module, width, bore=0, angle=20)  # Involute spur gear\nknurl(name, d, h, pitch=None, straight=False)  # Knurled grip; pitch 1 mm by default\nthread(name, d, length, pitch, left=False)  # Threaded rod\nmaterial(ob, kind, color=None, roughness=None, metallic=None, opacity=None, emission=None, absorb=None, absorb_distance=None, thickness=\"auto\", ior=None, transmission=None, scatter=None, scatter_distance=None, scatter_anisotropy=None)  # Kind: oak walnut pine birch steel brushed_steel chrome aluminium brass copper painted_metal plastic glossy_plastic rubber glass ceramic fabric velvet leather marble concrete bark leaf moss grass rock soil sand water snow foam smoke fog light; color \"#rrggbb\" or color(x,y,z[,n[,u]])\nlight(name, kind='point', lm=None, lux=None, color='#ffffff', angle=None, blend=None, shadow=True, size=None)  # Kind: point spot sun ambient; lm lumens (point, spot; 800), lux (sun 100 000, ambient 10 000); spot angle: full opening in degrees, at least 1 and under 180 (default 45); shines along its own -Z\njoint(name, child, on, kind='revolute', axis='normal', range=None, follows=None, ratio=1)  # How child moves on the part on was read on: revolute (range in degrees), continuous (no range), prismatic (range in the unit), free (no axis, no range); follows: a child or a joint name, and this joint's value is ratio × its (degrees per unit, or units per degree), no range; returns child\npose(ob, value, joint=None)  # Move the mechanism: that joint to value (degrees or the unit), an error outside its range; what it carries follows; joint= when child has two\nseat(host, part)  # Take out of host the volume part fills, as it sits at rest; part untouched\ngroup(name, *children)  # Parent of children\nassembly(name, *children, **anchors)  # Parts and anchors\nattach(handle, name, *children)  # A detail, under a handle\nHandle(root, **anchors)  # Root and anchors\nexport(root, path, colors=\"material\", *, trace=None)  # Metres. GLB, URDF and USDA follow parenting and joints; IFC, OBJ and STL follow parenting only. GLB, IFC, OBJ and STL write the current pose; URDF and USDA write the mechanism at rest.\nempty_scene()  # Fresh scene\nfacets(n=None, smooth=...)  # Read count, or set segments per turn (integer >=3 or \"auto\") at any point; with facets(n): one part, then the previous count\nunits(name=None)  # Length unit: \"mm\" (default), \"cm\", \"m\"\nfingerprint()  # Digest of the source\n```\n\n## Worked examples\n\n```python\ndef bracket(w=80, d=40, t=6, hole_d=6.6, pitch=50):\n    plate = s3d.extrude(\"plate\", s3d.rect(w, d, r=4), t)\n    s3d.hole(plate, hole_d, on=s3d.grid(2, 1, pitch, 0))\n    s3d.fillet(plate, 1, edges=\"top\")\n    return plate\n\ndef lamp(stem_h=300):\n    base = s3d.revolve(\"base\", [(0, 0), (70, 0), (60, 20), (0, 20)])\n    stem = s3d.at(s3d.cylinder(\"stem\", 12, stem_h), on=base.face(\"top\"))\n    lamp = s3d.assembly(\"lamp\", base, stem, head=s3d.Frame((0, 0, 20 + stem_h)))\n    add_shade(lamp)\n    return lamp\n\ndef add_shade(lamp, d=180):\n    shade = s3d.shell(s3d.cone(\"shade\", d, 120, d2=d / 2), 1.5, open=\"top bottom\")\n    s3d.attach(lamp, \"shade\", s3d.at(shade, on=lamp.head))\n\ndef rack(n=4, pitch=30, depth=40, t=5):\n    base = s3d.extrude(\"base\", s3d.rect(n * pitch, depth, r=3), t)\n    pegs = s3d.at(s3d.cylinder(\"peg\", 6, 20), on=s3d.grid(n, 1, pitch), z=t)         # a copy per frame\n    hook = s3d.at(s3d.extrude(\"hook\", s3d.rect(4, 12), 12), x=n * pitch / 2 - 4, z=t)\n    image = s3d.transform(s3d.copy(hook), mirror=\"x\")                                # its image across x = 0\n    s3d.join(base, pegs, hook, image)                                                # a list is its elements\n    s3d.hole(base, 4, on=s3d.grid(2, 1, (n - 1) * pitch).move(y=depth / 2 - 6))\n    s3d.chamfer(base, 0.6, edges=\"peg\")\n    return base\n\ndef gate(w=750, h=1200, post=100):\n    l_post = s3d.at(s3d.box(\"post\", post, post, h + 300), x=-w - post / 2)\n    r_post = s3d.transform(s3d.copy(l_post), mirror=\"x\")\n    board = s3d.at(s3d.box(\"board\", w, 40, h), x=-w / 2, z=150)                    # from the post to x = 0\n    handle = s3d.at(s3d.cylinder(\"handle\", 20, 60), on=s3d.bbox(board, \"+Y\").move(x=60 - w / 2))  # near x = 0\n    leaf = s3d.group(\"leaf\", board, handle)                                        # the handle moves with it\n    s3d.joint(\"hinge\", leaf, s3d.bbox(l_post, \"+X+Y\"), axis=\"+Z\", range=(0, 90))   # the post's edge it opens toward: +X turns toward +Y\n    twin = s3d.transform(s3d.copy(leaf), mirror=\"x\")                               # its image, hinged at x = +w: opens toward +Y too\n    gate = s3d.assembly(\"gate\", l_post, r_post, leaf, twin)\n    s3d.pose(leaf, 60)   # shows the swing; a program returns at rest\n    return gate\n```\n\n## Placement and scale\n\n`at(..., scale=)` scales about the object's own origin, then places it (the anchor is read after). A\nsolid takes a number or `(sx, sy, sz)`, a group or handle one factor > 0. With a frame list, `at` uses\nup the prototype and returns its copies; `scale` is one number or axis tuple for every copy, or a list\nof exactly `len(on)` values (a list, even for three sites). With one frame or none, one value.\nProfiles and paths take no scale. This replaces copy, scale, place, delete loops; named anchors are\nattributes:\n\n```python\nsites = s3d.ring(12, 80)\nflowers = s3d.at(flower_part(), on=sites, scale=s3d.vary(1.0, .2, len(sites), seed=3))\npot = s3d.assembly(\"pot\", body, handle, rim=body.face(\"top\"))\ns3d.at(flower, on=pot.rim)\n```\n\n`scale` on a group or handle takes one factor s > 0 and scales everything under it about the group's\nown origin: each mesh's coordinates and each part's place in its parent are multiplied by s; the group\nstays where it is; turns, materials, `smooth` and vertex and face counts are kept; no object keeps a\nscale. A later `at` on a part keeps its scaled place; new lengths given to it are in program units. A\nsolid keeps its own `scale`, per axis included; its children do not move. **Frames, `Frames` and\nanchors read before any scaling do not follow** (number anchors stay as they were): read `bbox`, faces\nand `local` again, or rebuild the anchors, after scaling. Refused for now: a group holding a jointed\npart, carried by one, or that a joint outside hangs on or follows — scale before declaring joints, or\nbuild at size.\n\nA circle path is `arc(r=r)`. An irregular planar outline:\n`poly([tuple(f.origin)[:2] for f in ring(n, r).jitter(x=j, y=j, seed=3)])`. An organic blob: extrude or\nloft `superellipse(w, d, n=2)` sections, then `displace` at the outline's scale before fine grain.\n\n## Distributions\n\n`along` covers `span` of the path's arc length; `pitch` starts at the span's start; `count` leaves out\nthe repeated endpoint only on a full closed span. `spin` adds degrees per frame about the tangent:\nnonzero spin parallel-transports X along the path (a closed path may keep a roll jump at its seam);\nzero spin keeps X referenced to world Z.\n\n`Frames.jitter` and `vary` draw triangular values in [-a, a], mode 0, from their own seeded generators.\nJitter turns in degrees and moves in program units along each frame's original axes; jittered frames\nstay read on their part. `vary` returns floats `value + draw`: its spread is absolute, in the value's\nunit (`vary(24, 5, n)` lies in [19, 29]), so a value of zero varies too.\n\n`scatter` gives 0–4096 frames, each the best of 16 Mitchell candidates by spacing. With three ellipsoid\ndiameters, candidates are uniform in volume (in area with `surface=True`), normals radial, and `on`\nsets centre and axes. With a mesh part, a list of parts or a group (all its mesh descendants) instead,\ne.g. `scatter(420, fruit, seed=1)`, it samples their closed manifold surface by area, normals facing\nout, frames in the parts' shared parent space, as `snap` gives them; `surface` is implicit and `on`\nrefused. Overlapping parts keep their interior surfaces: `join` first for a union. An empty group\nraises. `snap` takes groups and lists the same way and drops ray misses: test `if hits:` before\n`hits[0]`. `group.face(...)` raises: use `bbox(group, \"+Z\")` or a part's `.face(...)`.\n\n`branches` returns its axes depth-first, each with `.path`, `.d` (a diameter law), `.level` (the root\nis 0), `.name` and `.parent` (`None` for the root); the list's `.tips` is a `Frames`, one per leaf\naxis. Leaf axes: `[a for a in axes if not any(b.parent is a for b in axes)]`. A child's diameter is\nrelative to its parent's base diameter; azimuth restarts at each parent. Paths and tips are already in\nthe frame carrying `on`: `wire(axis.name, axis.path, axis.d)`, without applying `on` again. At most\n4096 axes and 128 levels. `wander` bounds the random heading turn per segment, in degrees; `droop`\nturns toward `on`'s -Z by up to that many degrees over each axis (negative rises). Curved axes are\neight spline-smoothed segments, children attaching by arc length and facing the tangent; with both\nzero, axes are exact two-point segments. Curvature radii exceed twice the section radius, so axes\nbuild with `wire` or a matching `sweep` law. `jitter` varies lengths, lean and azimuth steps by up to\nits fraction.\n\n`tufts` builds one mesh for all sites, never an object per tuft. Each site (a Frame or `Frames` in one\nparent space, kept on the carrier) roots `blades` pieces exactly at its origin, growing along its Z by\ndefault. `height` and `width` (> 0) and `lean` (maximum deviation, degrees in [0, 85]) take a number or\nan `(x, y, z, n)` callback per site; `direction` a nonzero vector in the sites' space, or such a\ncallback (a tangent field combs fur). Vectorized callbacks get x, y, z of shape (N,) and n of shape\n(3, N), and return (N,), or (N, 3) for directions. `seed` is an integer ≥ 0. `shape=\"blade\"` is a flat\npointed ribbon, 2 triangles; `\"cone\"` a triangular double cone, 6; both widest at mid-height, pointed\nat tip and root. Triangles = sites × blades × 2 or 6, whatever `facets`. Empty sites give an empty\nmesh.\n\n## Laws, poles and tips\n\nLaws are lists of `(u, value)`, u strictly increasing from 0 to 1 by path length, interpolated by\nshape-preserving monotone cubics; sweep scale also takes `(sx, sy)` values. A plain `(sx, sy)` end\nscale, and numeric scale and twist, run linearly from the start. Laws on closed paths are refused.\nSize laws refuse interior zeros, partly zero pairs and all-zero laws. A zero end is a pole (one\noutline, no holes), capped by a monotone square-root profile that meets the body tangentially. Section\nsizes are never silently reduced: a crossing-ring error gives the path fraction, a section-radius limit\nin the program's unit and a uniform size factor to apply to the profile or every diameter.\n\nA zero-size first or last loft section gives only the pole's position (its rotation is ignored); the\nneighbouring section, after `follow` turns it, sets the pole's tangent plane, and the cap stays within\nthe end interval without overshooting the neighbouring sections.\n\n`tip` (loft, wire, sweep) is \"round\", \"sharp\" (the end span linear), \"flat\" (a zero end takes its\nneighbour's size, capped in the end plane), or a `(start, end)` pair; nonzero ends are always capped.\n`rings` adds that many rings per span. In a numeric sweep, if a span would turn at least 180°\nbetween rings, it keeps chord interpolation and emits `sand3d.solids.UndersampledTwist`\n(an error in strict mode). `wire` also takes explicit arc-length fractions strictly inside\n(0, 1). `wire(d=(width, thickness))` is a constant elliptical section; laws describe circular\ndiameters."
     },
     "class_type": "PrimitiveStringMultiline",
     "_meta": {
-      "title": "Refiner instructions (system prompt)"
+      "title": "Refiner instructions (system prompt)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "4": {
+  "8": {
     "inputs": {
       "clip_name": "qwen3.8_27b_wxa8_gptq.safetensors",
       "type": "stable_diffusion",
@@ -25,10 +94,12 @@
     },
     "class_type": "CLIPLoader",
     "_meta": {
-      "title": "Load vision LLM (Load CLIP)"
+      "title": "Load vision LLM (Load CLIP)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "5": {
+  "9": {
     "inputs": {
       "clip_name": "dust-research-v1-9b_int8_convrot.safetensors",
       "type": "stable_diffusion",
@@ -36,162 +107,188 @@
     },
     "class_type": "CLIPLoader",
     "_meta": {
-      "title": "Load Dust (Load CLIP)"
+      "title": "Load Dust (Load CLIP)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "6": {
+  "10": {
     "inputs": {
       "form": "parts",
       "joints": false,
       "max_tokens": 32768,
       "text": [
-        "2",
+        "5",
         0
       ],
       "temperature": 0,
       "seed": 0,
       "largest_dimension": 0,
       "clip": [
-        "5",
+        "9",
         0
       ]
     },
     "class_type": "DustGenerateText",
     "_meta": {
-      "title": "Dust Generate (Text)"
+      "title": "Dust Generate (Text)",
+      "cnr_id": "sandflow-dust",
+      "ver": "a4f8e0e18f60bc7d8d4996d1db7bd995ba20e2fc"
     }
   },
-  "12": {
+  "16": {
     "inputs": {
       "value": 0
     },
     "class_type": "PrimitiveInt",
     "_meta": {
-      "title": "Seed, pass 1"
+      "title": "Seed, pass 1",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "49": {
+  "53": {
     "inputs": {
       "filename_prefix": "3d/dust_refined",
       "mesh": [
-        "59:45",
+        "63:49",
         0
       ]
     },
     "class_type": "SaveGLB",
     "_meta": {
-      "title": "Save 3D Model"
+      "title": "Save 3D Model",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "60": {
+  "64": {
     "inputs": {
       "value": 1
     },
     "class_type": "PrimitiveInt",
     "_meta": {
-      "title": "Seed, pass 2"
-    }
-  },
-  "61": {
-    "inputs": {
-      "images": [
-        "57:10",
-        0
-      ]
-    },
-    "class_type": "PreviewImage",
-    "_meta": {
-      "title": "Before: Dust alone"
-    }
-  },
-  "62": {
-    "inputs": {
-      "images": [
-        "58:46",
-        0
-      ]
-    },
-    "class_type": "PreviewImage",
-    "_meta": {
-      "title": "After pass 1"
-    }
-  },
-  "63": {
-    "inputs": {
-      "images": [
-        "59:46",
-        0
-      ]
-    },
-    "class_type": "PreviewImage",
-    "_meta": {
-      "title": "After pass 2"
-    }
-  },
-  "64": {
-    "inputs": {
-      "source": [
-        "58:14",
-        0
-      ]
-    },
-    "class_type": "PreviewAny",
-    "_meta": {
-      "title": "What pass 1 changed"
+      "title": "Seed, pass 2",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
   "65": {
     "inputs": {
-      "source": [
-        "58:34",
+      "images": [
+        "61:14",
         0
       ]
     },
-    "class_type": "PreviewAny",
+    "class_type": "PreviewImage",
     "_meta": {
-      "title": "Verdict on pass 1"
+      "title": "Before: Dust alone",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
   "66": {
     "inputs": {
-      "source": [
-        "59:14",
+      "images": [
+        "62:50",
         0
       ]
     },
-    "class_type": "PreviewAny",
+    "class_type": "PreviewImage",
     "_meta": {
-      "title": "What pass 2 changed"
+      "title": "After pass 1",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
   "67": {
     "inputs": {
-      "source": [
-        "59:34",
+      "images": [
+        "63:50",
         0
       ]
     },
-    "class_type": "PreviewAny",
+    "class_type": "PreviewImage",
     "_meta": {
-      "title": "Verdict on pass 2"
+      "title": "After pass 2",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
   "68": {
     "inputs": {
       "source": [
-        "59:44",
+        "62:18",
         0
       ]
     },
     "class_type": "PreviewAny",
     "_meta": {
-      "title": "Final program"
+      "title": "What pass 1 changed",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "57:7": {
+  "69": {
+    "inputs": {
+      "source": [
+        "62:38",
+        0
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "Verdict on pass 1",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "70": {
+    "inputs": {
+      "source": [
+        "63:18",
+        0
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "What pass 2 changed",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "71": {
+    "inputs": {
+      "source": [
+        "63:38",
+        0
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "Verdict on pass 2",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "72": {
+    "inputs": {
+      "source": [
+        "63:48",
+        0
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "Final program",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
+    }
+  },
+  "61:11": {
     "inputs": {
       "program": [
-        "6",
+        "10",
         0
       ],
       "form": "auto",
@@ -204,13 +301,15 @@
     },
     "class_type": "DustSand3DExecute",
     "_meta": {
-      "title": "Sand3D Execute"
+      "title": "Sand3D Execute",
+      "cnr_id": "sandflow-dust",
+      "ver": "a4f8e0e18f60bc7d8d4996d1db7bd995ba20e2fc"
     }
   },
-  "57:8": {
+  "61:12": {
     "inputs": {
       "string": [
-        "57:7",
+        "61:11",
         1
       ],
       "substring": "status: OK",
@@ -218,86 +317,96 @@
     },
     "class_type": "StringContains",
     "_meta": {
-      "title": "Does it run?"
+      "title": "Does it run?",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "57:9": {
+  "61:13": {
     "inputs": {
       "size": 512,
       "timeout_s": 180,
       "fail_on_error": false,
       "views": "front, side, back, three-quarters",
       "GLB": [
-        "57:7",
+        "61:11",
         0
       ]
     },
     "class_type": "DustRenderGLB",
     "_meta": {
-      "title": "Look at it from four sides"
+      "title": "Look at it from four sides",
+      "cnr_id": "sandflow-dust",
+      "ver": "a4f8e0e18f60bc7d8d4996d1db7bd995ba20e2fc"
     }
   },
-  "57:10": {
+  "61:14": {
     "inputs": {
       "switch": [
-        "57:8",
+        "61:12",
         0
       ],
       "on_true": [
-        "57:9",
+        "61:13",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Pictures"
+      "title": "Pictures",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "57:11": {
+  "61:15": {
     "inputs": {
       "switch": [
-        "57:8",
+        "61:12",
         0
       ],
       "on_false": [
-        "57:7",
+        "61:11",
         1
       ],
       "on_true": [
-        "57:9",
+        "61:13",
         2
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Measures, or the error"
+      "title": "Measures, or the error",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:13": {
+  "62:17": {
     "inputs": {
       "f_string": "REQUEST\n{a}\n\nPROGRAM\n```python\n{b}\n```\n\nMEASURES OF THE RESULT (or the error, when the program does not run)\n{c}\n\nReminder: the front is -y. To bring a part forward, make its y smaller; what is behind the body has a large y.",
       "values.a": [
-        "2",
+        "5",
         0
       ],
       "values.b": [
-        "6",
+        "10",
         0
       ],
       "values.c": [
-        "57:11",
+        "61:15",
         0
       ]
     },
     "class_type": "StringFormat",
     "_meta": {
-      "title": "What the refiner reads"
+      "title": "What the refiner reads",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:14": {
+  "62:18": {
     "inputs": {
       "prompt": [
-        "58:13",
+        "62:17",
         0
       ],
       "max_length": 4000,
@@ -309,34 +418,36 @@
       "sampling_mode.repetition_penalty": 1,
       "sampling_mode.presence_penalty": 0,
       "sampling_mode.seed": [
-        "12",
+        "16",
         0
       ],
       "thinking": false,
       "use_default_template": true,
       "mtp": "auto",
       "clip": [
-        "4",
+        "8",
         0
       ],
       "images.image1": [
-        "57:10",
+        "61:14",
         0
       ],
       "system_prompt": [
-        "3",
+        "7",
         0
       ]
     },
     "class_type": "TextGenerateV2",
     "_meta": {
-      "title": "Refine (Generate Text)"
+      "title": "Refine (Generate Text)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:15": {
+  "62:19": {
     "inputs": {
       "string": [
-        "58:14",
+        "62:18",
         0
       ],
       "regex_pattern": "```(?:python)?\\s*\\n(.*?)```",
@@ -348,30 +459,34 @@
     },
     "class_type": "RegexExtract",
     "_meta": {
-      "title": "Changed functions"
+      "title": "Changed functions",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:16": {
+  "62:20": {
     "inputs": {
       "string_a": [
-        "6",
+        "10",
         0
       ],
       "string_b": [
-        "58:15",
+        "62:19",
         0
       ],
       "delimiter": "\n\n"
     },
     "class_type": "StringConcatenate",
     "_meta": {
-      "title": "Add them to the program"
+      "title": "Add them to the program",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:17": {
+  "62:21": {
     "inputs": {
       "program": [
-        "58:16",
+        "62:20",
         0
       ],
       "form": "auto",
@@ -384,13 +499,15 @@
     },
     "class_type": "DustSand3DExecute",
     "_meta": {
-      "title": "Sand3D Execute"
+      "title": "Sand3D Execute",
+      "cnr_id": "sandflow-dust",
+      "ver": "a4f8e0e18f60bc7d8d4996d1db7bd995ba20e2fc"
     }
   },
-  "58:18": {
+  "62:22": {
     "inputs": {
       "string": [
-        "58:17",
+        "62:21",
         1
       ],
       "substring": "status: OK",
@@ -398,82 +515,92 @@
     },
     "class_type": "StringContains",
     "_meta": {
-      "title": "Does it run?"
+      "title": "Does it run?",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:19": {
+  "62:23": {
     "inputs": {
       "size": 512,
       "timeout_s": 180,
       "fail_on_error": false,
       "views": "front, side, back, three-quarters",
       "GLB": [
-        "58:17",
+        "62:21",
         0
       ]
     },
     "class_type": "DustRenderGLB",
     "_meta": {
-      "title": "Look at it from four sides"
+      "title": "Look at it from four sides",
+      "cnr_id": "sandflow-dust",
+      "ver": "a4f8e0e18f60bc7d8d4996d1db7bd995ba20e2fc"
     }
   },
-  "58:20": {
+  "62:24": {
     "inputs": {
       "switch": [
-        "58:18",
+        "62:22",
         0
       ],
       "on_true": [
-        "58:19",
+        "62:23",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Pictures"
+      "title": "Pictures",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:21": {
+  "62:25": {
     "inputs": {
       "switch": [
-        "58:18",
+        "62:22",
         0
       ],
       "on_false": [
-        "58:17",
+        "62:21",
         1
       ],
       "on_true": [
-        "58:19",
+        "62:23",
         2
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Measures, or the error"
+      "title": "Measures, or the error",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:22": {
+  "62:26": {
     "inputs": {
       "f_string": "This program does not run. Correct the cause of the error and nothing else. Answer with only the functions to change, each one complete, in one ```python block: they are added at the end of the program, and the last definition of a function replaces the earlier ones.\n\nPROGRAM\n```python\n{a}\n```\n\nERROR\n{b}",
       "values.a": [
-        "58:16",
+        "62:20",
         0
       ],
       "values.b": [
-        "58:21",
+        "62:25",
         0
       ]
     },
     "class_type": "StringFormat",
     "_meta": {
-      "title": "What a repair reads"
+      "title": "What a repair reads",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:23": {
+  "62:27": {
     "inputs": {
       "prompt": [
-        "58:22",
+        "62:26",
         0
       ],
       "max_length": 4000,
@@ -485,30 +612,32 @@
       "sampling_mode.repetition_penalty": 1,
       "sampling_mode.presence_penalty": 0,
       "sampling_mode.seed": [
-        "12",
+        "16",
         0
       ],
       "thinking": false,
       "use_default_template": true,
       "mtp": "auto",
       "clip": [
-        "4",
+        "8",
         0
       ],
       "system_prompt": [
-        "3",
+        "7",
         0
       ]
     },
     "class_type": "TextGenerateV2",
     "_meta": {
-      "title": "Repair, only if it fails"
+      "title": "Repair, only if it fails",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:24": {
+  "62:28": {
     "inputs": {
       "string": [
-        "58:23",
+        "62:27",
         0
       ],
       "regex_pattern": "```(?:python)?\\s*\\n(.*?)```",
@@ -520,30 +649,34 @@
     },
     "class_type": "RegexExtract",
     "_meta": {
-      "title": "Changed functions"
+      "title": "Changed functions",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:25": {
+  "62:29": {
     "inputs": {
       "string_a": [
-        "58:16",
+        "62:20",
         0
       ],
       "string_b": [
-        "58:24",
+        "62:28",
         0
       ],
       "delimiter": "\n\n"
     },
     "class_type": "StringConcatenate",
     "_meta": {
-      "title": "Add them to the program"
+      "title": "Add them to the program",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:26": {
+  "62:30": {
     "inputs": {
       "program": [
-        "58:25",
+        "62:29",
         0
       ],
       "form": "auto",
@@ -556,13 +689,15 @@
     },
     "class_type": "DustSand3DExecute",
     "_meta": {
-      "title": "Sand3D Execute"
+      "title": "Sand3D Execute",
+      "cnr_id": "sandflow-dust",
+      "ver": "a4f8e0e18f60bc7d8d4996d1db7bd995ba20e2fc"
     }
   },
-  "58:27": {
+  "62:31": {
     "inputs": {
       "string": [
-        "58:26",
+        "62:30",
         1
       ],
       "substring": "status: OK",
@@ -570,101 +705,113 @@
     },
     "class_type": "StringContains",
     "_meta": {
-      "title": "Does it run?"
+      "title": "Does it run?",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:28": {
+  "62:32": {
     "inputs": {
       "size": 512,
       "timeout_s": 180,
       "fail_on_error": false,
       "views": "front, side, back, three-quarters",
       "GLB": [
-        "58:26",
+        "62:30",
         0
       ]
     },
     "class_type": "DustRenderGLB",
     "_meta": {
-      "title": "Look at it from four sides"
+      "title": "Look at it from four sides",
+      "cnr_id": "sandflow-dust",
+      "ver": "a4f8e0e18f60bc7d8d4996d1db7bd995ba20e2fc"
     }
   },
-  "58:29": {
+  "62:33": {
     "inputs": {
       "switch": [
-        "58:27",
+        "62:31",
         0
       ],
       "on_true": [
-        "58:28",
+        "62:32",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Pictures"
+      "title": "Pictures",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:30": {
+  "62:34": {
     "inputs": {
       "switch": [
-        "58:27",
+        "62:31",
         0
       ],
       "on_false": [
-        "58:26",
+        "62:30",
         1
       ],
       "on_true": [
-        "58:28",
+        "62:32",
         2
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Measures, or the error"
+      "title": "Measures, or the error",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:35": {
+  "62:39": {
     "inputs": {
       "image1": [
-        "57:10",
+        "61:14",
         0
       ],
       "image2": [
-        "58:38",
+        "62:42",
         0
       ]
     },
     "class_type": "ImageBatch",
     "_meta": {
-      "title": "Before (1-4) and after (5-8)"
+      "title": "Before (1-4) and after (5-8)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:43": {
+  "62:47": {
     "inputs": {
       "switch": [
-        "57:8",
+        "61:12",
         0
       ],
       "on_false": [
-        "57:8",
+        "61:12",
         0
       ],
       "on_true": [
-        "58:40",
+        "62:44",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Do both run?"
+      "title": "Do both run?",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:31": {
+  "62:35": {
     "inputs": {
       "prompt": [
-        "2",
+        "5",
         0
       ],
       "max_length": 300,
@@ -680,36 +827,40 @@
       "use_default_template": true,
       "mtp": "auto",
       "clip": [
-        "4",
+        "8",
         0
       ],
       "images.image1": [
-        "58:35",
+        "62:39",
         0
       ],
       "system_prompt": [
-        "58:32",
+        "62:36",
         0
       ]
     },
     "class_type": "TextGenerateV2",
     "_meta": {
-      "title": "Judge: before or after?"
+      "title": "Judge: before or after?",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:32": {
+  "62:36": {
     "inputs": {
       "value": "You compare two versions of a 3D object made for the same request. Pictures 1 to 4 show version A (front, right side, back, three-quarters). Pictures 5 to 8 show version B, from the same sides.\nJudge what a person sees: is the object recognisable and faithful to the request, are the parts at the right place and attached, are the proportions and colours right? More complicated is not better.\nAnswer with one short sentence on version A, one on version B, then a last line: \"WINNER: A\" or \"WINNER: B\"."
     },
     "class_type": "PrimitiveStringMultiline",
     "_meta": {
-      "title": "Judge instructions"
+      "title": "Judge instructions",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:33": {
+  "62:37": {
     "inputs": {
       "string": [
-        "58:31",
+        "62:35",
         0
       ],
       "substring": "WINNER: B",
@@ -717,294 +868,324 @@
     },
     "class_type": "StringContains",
     "_meta": {
-      "title": "Is the new one better?"
+      "title": "Is the new one better?",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:34": {
+  "62:38": {
     "inputs": {
       "switch": [
-        "58:43",
+        "62:47",
         0
       ],
       "on_false": [
-        "58:39",
+        "62:43",
         0
       ],
       "on_true": [
-        "58:31",
+        "62:35",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Verdict"
+      "title": "Verdict",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:36": {
+  "62:40": {
     "inputs": {
       "switch": [
-        "58:18",
+        "62:22",
         0
       ],
       "on_false": [
-        "58:25",
+        "62:29",
         0
       ],
       "on_true": [
-        "58:16",
+        "62:20",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "program"
+      "title": "program",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:37": {
+  "62:41": {
     "inputs": {
       "switch": [
-        "58:18",
+        "62:22",
         0
       ],
       "on_false": [
-        "58:26",
+        "62:30",
         0
       ],
       "on_true": [
-        "58:17",
+        "62:21",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "GLB"
+      "title": "GLB",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:38": {
+  "62:42": {
     "inputs": {
       "switch": [
-        "58:18",
+        "62:22",
         0
       ],
       "on_false": [
-        "58:29",
+        "62:33",
         0
       ],
       "on_true": [
-        "58:20",
+        "62:24",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "images"
+      "title": "images",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:39": {
+  "62:43": {
     "inputs": {
       "switch": [
-        "58:18",
+        "62:22",
         0
       ],
       "on_false": [
-        "58:30",
+        "62:34",
         0
       ],
       "on_true": [
-        "58:21",
+        "62:25",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "measures"
+      "title": "measures",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:40": {
+  "62:44": {
     "inputs": {
       "switch": [
-        "58:18",
+        "62:22",
         0
       ],
       "on_false": [
-        "58:27",
+        "62:31",
         0
       ],
       "on_true": [
-        "58:18",
+        "62:22",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "runs"
+      "title": "runs",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:44": {
+  "62:48": {
     "inputs": {
       "switch": [
-        "58:42",
+        "62:46",
         0
       ],
       "on_false": [
-        "6",
+        "10",
         0
       ],
       "on_true": [
-        "58:36",
+        "62:40",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "program"
+      "title": "program",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:45": {
+  "62:49": {
     "inputs": {
       "switch": [
-        "58:42",
+        "62:46",
         0
       ],
       "on_false": [
-        "57:7",
+        "61:11",
         0
       ],
       "on_true": [
-        "58:37",
+        "62:41",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "GLB"
+      "title": "GLB",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:46": {
+  "62:50": {
     "inputs": {
       "switch": [
-        "58:42",
+        "62:46",
         0
       ],
       "on_false": [
-        "57:10",
+        "61:14",
         0
       ],
       "on_true": [
-        "58:38",
+        "62:42",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "images"
+      "title": "images",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:47": {
+  "62:51": {
     "inputs": {
       "switch": [
-        "58:42",
+        "62:46",
         0
       ],
       "on_false": [
-        "57:11",
+        "61:15",
         0
       ],
       "on_true": [
-        "58:39",
+        "62:43",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "measures"
+      "title": "measures",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:48": {
+  "62:52": {
     "inputs": {
       "switch": [
-        "58:42",
+        "62:46",
         0
       ],
       "on_false": [
-        "57:8",
+        "61:12",
         0
       ],
       "on_true": [
-        "58:40",
+        "62:44",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "runs"
+      "title": "runs",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:41": {
+  "62:45": {
     "inputs": {
       "switch": [
-        "57:8",
+        "61:12",
         0
       ],
       "on_false": [
-        "58:40",
+        "62:44",
         0
       ],
       "on_true": [
-        "58:33",
+        "62:37",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Better, or the only one that runs"
+      "title": "Better, or the only one that runs",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "58:42": {
+  "62:46": {
     "inputs": {
       "switch": [
-        "58:40",
+        "62:44",
         0
       ],
       "on_false": [
-        "58:40",
+        "62:44",
         0
       ],
       "on_true": [
-        "58:41",
+        "62:45",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Keep the new one?"
+      "title": "Keep the new one?",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:13": {
+  "63:17": {
     "inputs": {
       "f_string": "REQUEST\n{a}\n\nPROGRAM\n```python\n{b}\n```\n\nMEASURES OF THE RESULT (or the error, when the program does not run)\n{c}\n\nReminder: the front is -y. To bring a part forward, make its y smaller; what is behind the body has a large y.",
       "values.a": [
-        "2",
+        "5",
         0
       ],
       "values.b": [
-        "58:44",
+        "62:48",
         0
       ],
       "values.c": [
-        "58:47",
+        "62:51",
         0
       ]
     },
     "class_type": "StringFormat",
     "_meta": {
-      "title": "What the refiner reads"
+      "title": "What the refiner reads",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:14": {
+  "63:18": {
     "inputs": {
       "prompt": [
-        "59:13",
+        "63:17",
         0
       ],
       "max_length": 4000,
@@ -1016,34 +1197,36 @@
       "sampling_mode.repetition_penalty": 1,
       "sampling_mode.presence_penalty": 0,
       "sampling_mode.seed": [
-        "60",
+        "64",
         0
       ],
       "thinking": false,
       "use_default_template": true,
       "mtp": "auto",
       "clip": [
-        "4",
+        "8",
         0
       ],
       "images.image1": [
-        "58:46",
+        "62:50",
         0
       ],
       "system_prompt": [
-        "3",
+        "7",
         0
       ]
     },
     "class_type": "TextGenerateV2",
     "_meta": {
-      "title": "Refine (Generate Text)"
+      "title": "Refine (Generate Text)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:15": {
+  "63:19": {
     "inputs": {
       "string": [
-        "59:14",
+        "63:18",
         0
       ],
       "regex_pattern": "```(?:python)?\\s*\\n(.*?)```",
@@ -1055,30 +1238,34 @@
     },
     "class_type": "RegexExtract",
     "_meta": {
-      "title": "Changed functions"
+      "title": "Changed functions",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:16": {
+  "63:20": {
     "inputs": {
       "string_a": [
-        "58:44",
+        "62:48",
         0
       ],
       "string_b": [
-        "59:15",
+        "63:19",
         0
       ],
       "delimiter": "\n\n"
     },
     "class_type": "StringConcatenate",
     "_meta": {
-      "title": "Add them to the program"
+      "title": "Add them to the program",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:17": {
+  "63:21": {
     "inputs": {
       "program": [
-        "59:16",
+        "63:20",
         0
       ],
       "form": "auto",
@@ -1091,13 +1278,15 @@
     },
     "class_type": "DustSand3DExecute",
     "_meta": {
-      "title": "Sand3D Execute"
+      "title": "Sand3D Execute",
+      "cnr_id": "sandflow-dust",
+      "ver": "a4f8e0e18f60bc7d8d4996d1db7bd995ba20e2fc"
     }
   },
-  "59:18": {
+  "63:22": {
     "inputs": {
       "string": [
-        "59:17",
+        "63:21",
         1
       ],
       "substring": "status: OK",
@@ -1105,82 +1294,92 @@
     },
     "class_type": "StringContains",
     "_meta": {
-      "title": "Does it run?"
+      "title": "Does it run?",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:19": {
+  "63:23": {
     "inputs": {
       "size": 512,
       "timeout_s": 180,
       "fail_on_error": false,
       "views": "front, side, back, three-quarters",
       "GLB": [
-        "59:17",
+        "63:21",
         0
       ]
     },
     "class_type": "DustRenderGLB",
     "_meta": {
-      "title": "Look at it from four sides"
+      "title": "Look at it from four sides",
+      "cnr_id": "sandflow-dust",
+      "ver": "a4f8e0e18f60bc7d8d4996d1db7bd995ba20e2fc"
     }
   },
-  "59:20": {
+  "63:24": {
     "inputs": {
       "switch": [
-        "59:18",
+        "63:22",
         0
       ],
       "on_true": [
-        "59:19",
+        "63:23",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Pictures"
+      "title": "Pictures",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:21": {
+  "63:25": {
     "inputs": {
       "switch": [
-        "59:18",
+        "63:22",
         0
       ],
       "on_false": [
-        "59:17",
+        "63:21",
         1
       ],
       "on_true": [
-        "59:19",
+        "63:23",
         2
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Measures, or the error"
+      "title": "Measures, or the error",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:22": {
+  "63:26": {
     "inputs": {
       "f_string": "This program does not run. Correct the cause of the error and nothing else. Answer with only the functions to change, each one complete, in one ```python block: they are added at the end of the program, and the last definition of a function replaces the earlier ones.\n\nPROGRAM\n```python\n{a}\n```\n\nERROR\n{b}",
       "values.a": [
-        "59:16",
+        "63:20",
         0
       ],
       "values.b": [
-        "59:21",
+        "63:25",
         0
       ]
     },
     "class_type": "StringFormat",
     "_meta": {
-      "title": "What a repair reads"
+      "title": "What a repair reads",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:23": {
+  "63:27": {
     "inputs": {
       "prompt": [
-        "59:22",
+        "63:26",
         0
       ],
       "max_length": 4000,
@@ -1192,30 +1391,32 @@
       "sampling_mode.repetition_penalty": 1,
       "sampling_mode.presence_penalty": 0,
       "sampling_mode.seed": [
-        "60",
+        "64",
         0
       ],
       "thinking": false,
       "use_default_template": true,
       "mtp": "auto",
       "clip": [
-        "4",
+        "8",
         0
       ],
       "system_prompt": [
-        "3",
+        "7",
         0
       ]
     },
     "class_type": "TextGenerateV2",
     "_meta": {
-      "title": "Repair, only if it fails"
+      "title": "Repair, only if it fails",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:24": {
+  "63:28": {
     "inputs": {
       "string": [
-        "59:23",
+        "63:27",
         0
       ],
       "regex_pattern": "```(?:python)?\\s*\\n(.*?)```",
@@ -1227,30 +1428,34 @@
     },
     "class_type": "RegexExtract",
     "_meta": {
-      "title": "Changed functions"
+      "title": "Changed functions",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:25": {
+  "63:29": {
     "inputs": {
       "string_a": [
-        "59:16",
+        "63:20",
         0
       ],
       "string_b": [
-        "59:24",
+        "63:28",
         0
       ],
       "delimiter": "\n\n"
     },
     "class_type": "StringConcatenate",
     "_meta": {
-      "title": "Add them to the program"
+      "title": "Add them to the program",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:26": {
+  "63:30": {
     "inputs": {
       "program": [
-        "59:25",
+        "63:29",
         0
       ],
       "form": "auto",
@@ -1263,13 +1468,15 @@
     },
     "class_type": "DustSand3DExecute",
     "_meta": {
-      "title": "Sand3D Execute"
+      "title": "Sand3D Execute",
+      "cnr_id": "sandflow-dust",
+      "ver": "a4f8e0e18f60bc7d8d4996d1db7bd995ba20e2fc"
     }
   },
-  "59:27": {
+  "63:31": {
     "inputs": {
       "string": [
-        "59:26",
+        "63:30",
         1
       ],
       "substring": "status: OK",
@@ -1277,101 +1484,113 @@
     },
     "class_type": "StringContains",
     "_meta": {
-      "title": "Does it run?"
+      "title": "Does it run?",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:28": {
+  "63:32": {
     "inputs": {
       "size": 512,
       "timeout_s": 180,
       "fail_on_error": false,
       "views": "front, side, back, three-quarters",
       "GLB": [
-        "59:26",
+        "63:30",
         0
       ]
     },
     "class_type": "DustRenderGLB",
     "_meta": {
-      "title": "Look at it from four sides"
+      "title": "Look at it from four sides",
+      "cnr_id": "sandflow-dust",
+      "ver": "a4f8e0e18f60bc7d8d4996d1db7bd995ba20e2fc"
     }
   },
-  "59:29": {
+  "63:33": {
     "inputs": {
       "switch": [
-        "59:27",
+        "63:31",
         0
       ],
       "on_true": [
-        "59:28",
+        "63:32",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Pictures"
+      "title": "Pictures",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:30": {
+  "63:34": {
     "inputs": {
       "switch": [
-        "59:27",
+        "63:31",
         0
       ],
       "on_false": [
-        "59:26",
+        "63:30",
         1
       ],
       "on_true": [
-        "59:28",
+        "63:32",
         2
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Measures, or the error"
+      "title": "Measures, or the error",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:35": {
+  "63:39": {
     "inputs": {
       "image1": [
-        "58:46",
+        "62:50",
         0
       ],
       "image2": [
-        "59:38",
+        "63:42",
         0
       ]
     },
     "class_type": "ImageBatch",
     "_meta": {
-      "title": "Before (1-4) and after (5-8)"
+      "title": "Before (1-4) and after (5-8)",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:43": {
+  "63:47": {
     "inputs": {
       "switch": [
-        "58:48",
+        "62:52",
         0
       ],
       "on_false": [
-        "58:48",
+        "62:52",
         0
       ],
       "on_true": [
-        "59:40",
+        "63:44",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Do both run?"
+      "title": "Do both run?",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:31": {
+  "63:35": {
     "inputs": {
       "prompt": [
-        "2",
+        "5",
         0
       ],
       "max_length": 300,
@@ -1387,36 +1606,40 @@
       "use_default_template": true,
       "mtp": "auto",
       "clip": [
-        "4",
+        "8",
         0
       ],
       "images.image1": [
-        "59:35",
+        "63:39",
         0
       ],
       "system_prompt": [
-        "59:32",
+        "63:36",
         0
       ]
     },
     "class_type": "TextGenerateV2",
     "_meta": {
-      "title": "Judge: before or after?"
+      "title": "Judge: before or after?",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:32": {
+  "63:36": {
     "inputs": {
       "value": "You compare two versions of a 3D object made for the same request. Pictures 1 to 4 show version A (front, right side, back, three-quarters). Pictures 5 to 8 show version B, from the same sides.\nJudge what a person sees: is the object recognisable and faithful to the request, are the parts at the right place and attached, are the proportions and colours right? More complicated is not better.\nAnswer with one short sentence on version A, one on version B, then a last line: \"WINNER: A\" or \"WINNER: B\"."
     },
     "class_type": "PrimitiveStringMultiline",
     "_meta": {
-      "title": "Judge instructions"
+      "title": "Judge instructions",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:33": {
+  "63:37": {
     "inputs": {
       "string": [
-        "59:31",
+        "63:35",
         0
       ],
       "substring": "WINNER: B",
@@ -1424,267 +1647,295 @@
     },
     "class_type": "StringContains",
     "_meta": {
-      "title": "Is the new one better?"
+      "title": "Is the new one better?",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:34": {
+  "63:38": {
     "inputs": {
       "switch": [
-        "59:43",
+        "63:47",
         0
       ],
       "on_false": [
-        "59:39",
+        "63:43",
         0
       ],
       "on_true": [
-        "59:31",
+        "63:35",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Verdict"
+      "title": "Verdict",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:36": {
+  "63:40": {
     "inputs": {
       "switch": [
-        "59:18",
+        "63:22",
         0
       ],
       "on_false": [
-        "59:25",
+        "63:29",
         0
       ],
       "on_true": [
-        "59:16",
+        "63:20",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "program"
+      "title": "program",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:37": {
+  "63:41": {
     "inputs": {
       "switch": [
-        "59:18",
+        "63:22",
         0
       ],
       "on_false": [
-        "59:26",
+        "63:30",
         0
       ],
       "on_true": [
-        "59:17",
+        "63:21",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "GLB"
+      "title": "GLB",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:38": {
+  "63:42": {
     "inputs": {
       "switch": [
-        "59:18",
+        "63:22",
         0
       ],
       "on_false": [
-        "59:29",
+        "63:33",
         0
       ],
       "on_true": [
-        "59:20",
+        "63:24",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "images"
+      "title": "images",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:39": {
+  "63:43": {
     "inputs": {
       "switch": [
-        "59:18",
+        "63:22",
         0
       ],
       "on_false": [
-        "59:30",
+        "63:34",
         0
       ],
       "on_true": [
-        "59:21",
+        "63:25",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "measures"
+      "title": "measures",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:40": {
+  "63:44": {
     "inputs": {
       "switch": [
-        "59:18",
+        "63:22",
         0
       ],
       "on_false": [
-        "59:27",
+        "63:31",
         0
       ],
       "on_true": [
-        "59:18",
+        "63:22",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "runs"
+      "title": "runs",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:44": {
+  "63:48": {
     "inputs": {
       "switch": [
-        "59:42",
+        "63:46",
         0
       ],
       "on_false": [
-        "58:44",
+        "62:48",
         0
       ],
       "on_true": [
-        "59:36",
+        "63:40",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "program"
+      "title": "program",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:45": {
+  "63:49": {
     "inputs": {
       "switch": [
-        "59:42",
+        "63:46",
         0
       ],
       "on_false": [
-        "58:45",
+        "62:49",
         0
       ],
       "on_true": [
-        "59:37",
+        "63:41",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "GLB"
+      "title": "GLB",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:46": {
+  "63:50": {
     "inputs": {
       "switch": [
-        "59:42",
+        "63:46",
         0
       ],
       "on_false": [
-        "58:46",
+        "62:50",
         0
       ],
       "on_true": [
-        "59:38",
+        "63:42",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "images"
+      "title": "images",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:47": {
+  "63:51": {
     "inputs": {
       "switch": [
-        "59:42",
+        "63:46",
         0
       ],
       "on_false": [
-        "58:47",
+        "62:51",
         0
       ],
       "on_true": [
-        "59:39",
+        "63:43",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "measures"
+      "title": "measures",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:48": {
+  "63:52": {
     "inputs": {
       "switch": [
-        "59:42",
+        "63:46",
         0
       ],
       "on_false": [
-        "58:48",
+        "62:52",
         0
       ],
       "on_true": [
-        "59:40",
+        "63:44",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "runs"
+      "title": "runs",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:41": {
+  "63:45": {
     "inputs": {
       "switch": [
-        "58:48",
+        "62:52",
         0
       ],
       "on_false": [
-        "59:40",
+        "63:44",
         0
       ],
       "on_true": [
-        "59:33",
+        "63:37",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Better, or the only one that runs"
+      "title": "Better, or the only one that runs",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   },
-  "59:42": {
+  "63:46": {
     "inputs": {
       "switch": [
-        "59:40",
+        "63:44",
         0
       ],
       "on_false": [
-        "59:40",
+        "63:44",
         0
       ],
       "on_true": [
-        "59:41",
+        "63:45",
         0
       ]
     },
     "class_type": "ComfySwitchNode",
     "_meta": {
-      "title": "Keep the new one?"
+      "title": "Keep the new one?",
+      "cnr_id": "comfy-core",
+      "ver": "0.50.0"
     }
   }
 }

@@ -109,8 +109,8 @@ Chunky rounded forms, simplified proportions and bright flat colours give it a t
 To get this format from a loose idea in any language, use the **dust_text_llm_to_glb** template: a local
 LLM (Qwen 3.5, Qwen3-VL, Gemma 4, Llama or Qwen3, through **Generate Text**) rewrites it first.
 
-**To correct the result**, use the **dust_text_vlm_refine_to_glb** template. Dust never sees what it builds;
-there a vision LLM looks at the object from four sides, with the measures of its parts, and rewrites the
+**To correct the result**, use the **dust_text_vlm_refine_to_glb** template. It starts from a loose idea,
+rewritten in the same way. Dust never sees what it builds; there a vision LLM looks at the object from four sides, with the measures of its parts, and rewrites the
 functions that are wrong. It then compares before and after, and a worse version is dropped. Two passes by
 default, with [`qwen3.8_27b_wxa8_gptq.safetensors`](https://huggingface.co/Comfy-Org/Qwen3.8-27B/resolve/main/text_encoders/qwen3.8_27b_wxa8_gptq.safetensors)
 in `text_encoders/`. Count several minutes per pass on a 12 GB GPU.
